@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة DET — واجهة تفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+      --blue: #0284c7;
+      --warn: #ea580c;
+      --danger: #dc2626;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 197, 94, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    body.focus-mode {
+      background: #0b1120;
+      color: #f8fafc;
+    }
+
+    body.focus-mode .topbar,
+    body.focus-mode .bento-grid,
+    body.focus-mode .section-title {
+      display: none;
+    }
+
+    .shell {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.18);
+    }
+
+    .live-score {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface-solid);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(22, 163, 74, 0.28);
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* Interactive Word Widget */
+    .word-stage {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .word-display {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 10px 0 18px;
+      color: var(--ink);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Score Slider */
+    .score-num {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 16px 0;
+      cursor: pointer;
+    }
+
+    .plan-pill {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.12);
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Audio Waveform */
+    .wave-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      flex: 1;
+    }
+
+    .bars span {
+      flex: 1;
+      height: 35%;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: height 0.25s ease, background 0.25s ease;
+    }
+
+    .bars.playing span {
+      background: linear-gradient(180deg, #22c55e, #0ea5e9);
+      animation: wave 0.9s infinite ease-in-out;
+    }
+
+    .bars.playing span:nth-child(2n) { animation-delay: 0.15s; }
+    .bars.playing span:nth-child(3n) { animation-delay: 0.3s; }
+
+    @keyframes wave {
+      0%, 100% { height: 25%; }
+      50% { height: 100%; }
+    }
+
+    /* Radar Bars */
+    .skill-row {
+      margin-bottom: 12px;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .meter > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #16a34a, #0284c7);
+    }
+
+    /* Exam Canvas (Focus Mode) */
+    .exam-canvas {
+      display: none;
+      max-width: 720px;
+      margin: 48px auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+      border: 4px solid #22c55e;
+      transition: border-color 0.3s ease;
+    }
+
+    body.focus-mode .exam-canvas {
+      display: block;
+    }
+
+    .exam-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .timer-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 18px;
+      border: 1px solid #cbd5e1;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+      margin: 14px 0 18px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #16a34a;
+    }
+
+    @media (max-width: 900px) {
+      .col-7, .col-5, .col-6, .col-4, .col-8 { grid-column: span 12; }
+      .topbar { border-radius: 24px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>منصة DET التفاعلية</span>
+      </div>
+      <div class="live-score">
+        <span>الدرجة التقديرية:</span>
+        <span id="liveScore">115</span>
+      </div>
+      <button class="btn btn-primary" id="enterFocusBtn">وضع العزل للاختبار</button>
+    </header>
+
+    <main class="bento-grid">
+      <!-- Hero + Live Word Card -->
+      <section class="card col-7">
+        <div class="eyebrow">تجربة فورية • REAL VS FAKE</div>
+        <h1>اختبر سرعة أذنك وعينك قبل أن تسجل</h1>
+        <p class="lead">واجهة مبنية على شبكة Bento وبطاقات زجاجية خفيفة تحاكي إيقاع اختبار دولينجو بدون ازدحام.</p>
+
+        <div class="word-stage">
+          <div class="eyebrow" id="wordCounter">السؤال 1 من 4</div>
+          <div class="word-display" id="wordText">ambiguous</div>
+          <div class="choice-row">
+            <button class="choice-btn" onclick="answerWord(true)">كلمة حقيقية</button>
+            <button class="choice-btn" onclick="answerWord(false)">كلمة وهمية</button>
+          </div>
+          <div class="feedback" id="wordFeedback"></div>
+        </div>
+      </section>
+
+      <!-- Target Score Simulator -->
+      <section class="card col-5">
+        <div class="eyebrow">محاكي الهدف</div>
+        <div class="score-num" id="targetScore">125</div>
+        <input type="range" id="scoreSlider" min="90" max="155" step="5" value="125" />
+        <p class="lead" id="targetDesc">مناسبة لمعظم الجامعات الدولية • تركيز متوسط على المفردات الأكاديمية.</p>
+        <span class="plan-pill" id="targetEta">الخطة المقترحة: 3 أسابيع</span>
+      </section>
+
+      <!-- Audio Waveform Card -->
+      <section class="card col-6">
+        <div class="eyebrow">الاستماع البصري</div>
+        <h3>موجات صوتية متزامنة</h3>
+        <div class="wave-box">
+          <button class="btn btn-accent" id="playWaveBtn">تشغيل</button>
+          <div class="bars" id="waveBars">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Breakdown -->
+      <section class="card col-6">
+        <div class="eyebrow">خريطة المهارات</div>
+        <h3>توزيع الأداء الحالي</h3>
+        <div style="margin-top: 14px;">
+          <div class="skill-row">
+            <div class="skill-meta"><span>Literacy</span><span>120</span></div>
+            <div class="meter"><i style="width: 75%"></i></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span>Comprehension</span><span>115</span></div>
+            <div class="meter"><i style="width: 70%"></i></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span>Conversation</span><span>110</span></div>
+            <div class="meter"><i style="width: 65%"></i></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span>Production</span><span>118</span></div>
+            <div class="meter"><i style="width: 72%"></i></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Distraction-Free Exam Canvas -->
+    <section class="exam-canvas" id="examCanvas">
+      <div class="exam-top">
+        <span>Write About the Photo • محاكاة</span>
+        <span class="timer-badge" id="examTimer">01:00</span>
+      </div>
+      <p>اكتب وصفاً واضحاً ومختصراً للمشهد خلال دقيقة واحدة، مع التركيز على الروابط والزمن المضارع.</p>
+      <textarea id="examText" placeholder="Start typing your response here..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span id="wordCount" style="font-weight:600; color:#475569;">عدد الكلمات: 0</span>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="exitFocusBtn">خروج من العزل</button>
+          <button class="btn btn-accent" id="submitExamBtn">إنهاء المحاولة</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const words = [
+      { term: 'ambiguous', real: true },
+      { term: 'gloribund', real: false },
+      { term: 'mitigate', real: true },
+      { term: 'trancify', real: false }
+    ];
+    let wordIndex = 0;
+    let score = 115;
+
+    const wordText = document.getElementById('wordText');
+    const wordCounter = document.getElementById('wordCounter');
+    const wordFeedback = document.getElementById('wordFeedback');
+    const liveScore = document.getElementById('liveScore');
+
+    function renderWord() {
+      const current = words[wordIndex % words.length];
+      wordText.textContent = current.term;
+      wordCounter.textContent = `السؤال ${(wordIndex % words.length) + 1} من ${words.length}`;
+    }
+
+    function answerWord(userChoice) {
+      const current = words[wordIndex % words.length];
+      if (userChoice === current.real) {
+        score = Math.min(160, score + 5);
+        wordFeedback.textContent = 'إجابة صحيحة • ارتفعت درجتك التقديرية (+5)';
+        wordFeedback.style.color = '#16a34a';
+      } else {
+        score = Math.max(10, score - 5);
+        wordFeedback.textContent = current.real ? 'هذه كلمة حقيقية وليست وهمية' : 'هذه كلمة وهمية وليست حقيقية';
+        wordFeedback.style.color = '#dc2626';
+      }
+      liveScore.textContent = score;
+      wordIndex++;
+      setTimeout(() => {
+        wordFeedback.textContent = '';
+        renderWord();
+      }, 900);
+    }
+
+    // Score Slider
+    const slider = document.getElementById('scoreSlider');
+    const targetScore = document.getElementById('targetScore');
+    const targetDesc = document.getElementById('targetDesc');
+    const targetEta = document.getElementById('targetEta');
+
+    slider.addEventListener('input', () => {
+      const val = Number(slider.value);
+      targetScore.textContent = val;
+      if (val >= 140) {
+        targetDesc.textContent = 'مستوى متقدم جداً • يتطلب مفردات دقيقة وصياغة مرنة تحت ضغط الوقت.';
+        targetEta.textContent = 'الخطة المقترحة: 6 أسابيع مكثفة';
+      } else if (val >= 120) {
+        targetDesc.textContent = 'مناسبة لمعظم الجامعات الدولية • تركيز متوازن على القراءة والكتابة.';
+        targetEta.textContent = 'الخطة المقترحة: 3 أسابيع';
+      } else {
+        targetDesc.textContent = 'نقطة انطلاق جيدة لبناء الثقة وتثبيت أساسيات الاستماع والنطق.';
+        targetEta.textContent = 'الخطة المقترحة: أسبوعان';
+      }
+    });
+
+    // Audio Waveform Toggle
+    const playWaveBtn = document.getElementById('playWaveBtn');
+    const waveBars = document.getElementById('waveBars');
+    let waveTimer = null;
+
+    playWaveBtn.addEventListener('click', () => {
+      const playing = waveBars.classList.toggle('playing');
+      playWaveBtn.textContent = playing ? 'إيقاف' : 'تشغيل';
+      clearTimeout(waveTimer);
+      if (playing) {
+        waveTimer = setTimeout(() => {
+          waveBars.classList.remove('playing');
+          playWaveBtn.textContent = 'تشغيل';
+        }, 3500);
+      }
+    });
+
+    // Focus Exam Mode + Visual Border Timer
+    const enterFocusBtn = document.getElementById('enterFocusBtn');
+    const exitFocusBtn = document.getElementById('exitFocusBtn');
+    const submitExamBtn = document.getElementById('submitExamBtn');
+    const examCanvas = document.getElementById('examCanvas');
+    const examTimer = document.getElementById('examTimer');
+    const examText = document.getElementById('examText');
+    const wordCount = document.getElementById('wordCount');
+
+    let secondsLeft = 60;
+    let countdown = null;
+
+    function startTimer() {
+      clearInterval(countdown);
+      secondsLeft = 60;
+      updateTimerUI();
+      countdown = setInterval(() => {
+        secondsLeft--;
+        updateTimerUI();
+        if (secondsLeft <= 0) {
+          clearInterval(countdown);
+          alert('انتهى الوقت! راجع عدد الكلمات والصياغة.');
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const secs = String(secondsLeft % 60).padStart(2, '0');
+      examTimer.textContent = `${mins}:${secs}`;
+      if (secondsLeft <= 10) {
+        examCanvas.style.borderColor = '#dc2626';
+      } else if (secondsLeft <= 25) {
+        examCanvas.style.borderColor = '#ea580c';
+      } else {
+        examCanvas.style.borderColor = '#22c55e';
+      }
+    }
+
+    enterFocusBtn.addEventListener('click', () => {
+      document.body.classList.add('focus-mode');
+      startTimer();
+    });
+
+    function exitFocus() {
+      clearInterval(countdown);
+      document.body.classList.remove('focus-mode');
+    }
+
+    exitFocusBtn.addEventListener('click', exitFocus);
+    submitExamBtn.addEventListener('click', () => {
+      const wordsTyped = examText.value.trim().split(/\s+/).filter(Boolean).length;
+      alert(`تم حفظ محاولتك (${wordsTyped} كلمة).`);
+      exitFocus();
+    });
+
+    examText.addEventListener('input', () => {
+      const count = examText.value.trim().split(/\s+/).filter(Boolean).length;
+      wordCount.textContent = `عدد الكلمات: ${count}`;
+    });
+
+    renderWord();
+  </script>
+</body>
+</html>
