@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLUENCY | نسخة تجريبية مطورة لمتجر سلة</title>
+  <title>FLUENCY | نسخة تحويلية مطورة لمتجر سلة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,9 +28,9 @@
       background: var(--salla-bg);
       color: var(--salla-ink);
       line-height: 1.6;
+      padding-bottom: 54px;
     }
 
-    /* Announcement Bar (Salla style + interactive hint) */
     .top-announcement {
       background: var(--salla-ink);
       color: #fff;
@@ -38,17 +38,24 @@
       padding: 8px 16px;
       text-align: center;
       font-weight: 500;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .countdown-pill {
+      background: rgba(94, 234, 212, 0.18);
+      color: #99f6e4;
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
-    /* Salla Header */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
     .salla-header {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--salla-border);
       position: sticky;
@@ -65,331 +72,173 @@
       flex-wrap: wrap;
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--salla-ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.9rem;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--salla-ink); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
     }
-
     .brand-name { font-weight: 700; font-size: 1.12rem; }
     .brand-sub { font-size: 0.76rem; color: var(--salla-muted); display: block; }
 
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav-pill {
-      border: 1px solid var(--salla-border);
-      background: #fff;
-      color: var(--salla-ink);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.18s ease;
+      border: 1px solid var(--salla-border); background: #fff; color: var(--salla-ink);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.18s ease;
     }
-
-    .nav-pill.active,
-    .nav-pill:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-pill.active, .nav-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .btn-salla {
-      border: none;
-      background: var(--salla-ink);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      border: none; background: var(--salla-ink); color: #fff;
+      padding: 9px 16px; border-radius: 10px; font-family: inherit;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
     }
-
     .btn-outline {
-      border: 1px solid var(--salla-border);
-      background: #fff;
-      color: var(--salla-ink);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
+      border: 1px solid var(--salla-border); background: #fff; color: var(--salla-ink);
+      padding: 9px 14px; border-radius: 10px; font-family: inherit;
+      font-weight: 600; font-size: 0.86rem; cursor: pointer;
     }
 
-    /* Hero Banner (Salla store feel + creative live score matcher) */
     .hero-banner {
       margin-top: 18px;
       background: linear-gradient(125deg, #0f172a 0%, #134e4a 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 34px 28px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 22px;
-      align-items: center;
+      color: #fff; border-radius: 22px; padding: 34px 28px;
+      display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; align-items: center;
       box-shadow: var(--shadow);
     }
-
     .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      display: inline-block; background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
     }
-
     .hero-banner h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.25; margin-bottom: 10px; }
-    .hero-banner p { color: rgba(255, 255, 255, 0.86); font-size: 0.98rem; margin-bottom: 18px; }
+    .hero-banner p { color: rgba(255, 255, 255, 0.88); font-size: 0.98rem; margin-bottom: 16px; }
+
+    /* Mode Selector inside Hero */
+    .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mode-btn {
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08);
+      color: #fff; padding: 6px 12px; border-radius: 999px; font-family: inherit;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .mode-btn.active { background: #5eead4; color: #0f172a; border-color: #5eead4; }
 
     .hero-widget {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 20px;
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 18px; padding: 20px;
     }
+    .hero-widget input[type="range"] { width: 100%; accent-color: #5eead4; margin: 12px 0; }
 
-    .hero-widget input[type="range"] {
-      width: 100%;
-      accent-color: #5eead4;
-      margin: 12px 0;
-    }
-
-    /* Trust Strip */
     .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 18px 0 26px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 26px;
     }
-
     .trust-box {
-      background: var(--salla-card);
-      border: 1px solid var(--salla-border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      background: var(--salla-card); border: 1px solid var(--salla-border);
+      border-radius: var(--radius); padding: 14px 16px; font-size: 0.88rem; font-weight: 600;
     }
 
-    /* Sections */
+    /* Before/After Conversion Card */
+    .ba-card {
+      background: var(--salla-card); border: 1px solid var(--salla-border);
+      border-radius: 20px; padding: 22px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: center;
+    }
+    .ba-box {
+      background: var(--salla-bg); border: 1px solid var(--salla-border);
+      border-radius: 14px; padding: 16px;
+    }
+    .ba-label { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+
+    /* Cost Anchor Bar */
+    .anchor-strip {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 26px 0 14px;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 24px 0 14px; gap: 10px; flex-wrap: wrap;
     }
 
-    .section-head h2 { font-size: 1.25rem; }
-    .section-head span { color: var(--salla-muted); font-size: 0.88rem; }
-
-    /* Products Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .product-card {
-      background: var(--salla-card);
-      border: 1px solid var(--salla-border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--salla-card); border: 1px solid var(--salla-border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
+    .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
     .product-thumb {
-      height: 156px;
-      padding: 18px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
+      height: 150px; padding: 18px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-
     .thumb-1 { background: linear-gradient(135deg, #0f172a, #0f766e); }
     .thumb-2 { background: linear-gradient(135deg, #1e293b, #334155); }
     .thumb-3 { background: linear-gradient(135deg, #065f46, #10b981); }
-
     .tag-pill {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      align-self: flex-start; background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
     }
-
     .product-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .product-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
     .product-desc { color: var(--salla-muted); font-size: 0.88rem; }
-
     .product-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--salla-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 10px; border-top: 1px solid var(--salla-border);
     }
-
     .price-now { font-weight: 700; color: var(--accent); font-size: 1.02rem; }
     .price-old { font-size: 0.8rem; color: var(--salla-muted); text-decoration: line-through; margin-right: 4px; }
 
-    /* Creative Add-on: Interactive Trap Strip */
     .creative-strip {
-      margin-top: 28px;
-      background: var(--salla-card);
-      border: 1px solid var(--salla-border);
-      border-radius: 20px;
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 18px;
-      align-items: center;
+      margin-top: 26px; background: var(--salla-card); border: 1px solid var(--salla-border);
+      border-radius: 20px; padding: 22px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center;
     }
-
     .trap-box {
-      background: var(--accent-soft);
-      border: 1px solid #99f6e4;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
+      background: var(--accent-soft); border: 1px solid #99f6e4; border-radius: 16px; padding: 18px; text-align: center;
     }
-
-    .trap-word { font-size: 1.7rem; font-weight: 700; margin: 6px 0 12px; color: var(--salla-ink); }
+    .trap-word { font-size: 1.7rem; font-weight: 700; margin: 6px 0 12px; }
     .trap-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Reviews */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    /* Subtle Social Proof Toast */
+    .social-toast {
+      position: fixed; bottom: 16px; right: 16px; z-index: 65;
+      background: #fff; border: 1px solid var(--salla-border); border-radius: 14px;
+      padding: 11px 15px; box-shadow: var(--shadow); font-size: 0.84rem;
+      display: flex; align-items: center; gap: 8px;
     }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 
-    .review-card {
-      background: var(--salla-card);
-      border: 1px solid var(--salla-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      font-size: 0.9rem;
-    }
-
-    .stars { color: var(--gold); font-size: 0.88rem; margin-bottom: 6px; }
-
-    /* Footer */
-    .salla-footer {
-      margin-top: 38px;
-      background: #fff;
-      border-top: 1px solid var(--salla-border);
-      padding: 26px 0;
-      color: var(--salla-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Drawer Cart */
     .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: min(92vw, 380px);
-      height: 100vh;
-      background: #fff;
-      box-shadow: 18px 0 50px rgba(0, 0, 0, 0.16);
-      z-index: 70;
-      padding: 22px;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
+      position: fixed; top: 0; left: 0; width: min(92vw, 380px); height: 100vh;
+      background: #fff; box-shadow: 18px 0 50px rgba(0, 0, 0, 0.16); z-index: 70;
+      padding: 22px; display: none; flex-direction: column; justify-content: space-between;
     }
-
     .drawer.open { display: flex; }
-
     .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--salla-bg);
-      margin-bottom: 8px;
-      font-size: 0.9rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px; background: var(--salla-bg); margin-bottom: 8px; font-size: 0.9rem;
     }
 
-    /* Modal */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      place-items: center;
-      z-index: 80;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; place-items: center; z-index: 80; padding: 16px;
     }
-
     .modal-bg.open { display: grid; }
-    .modal-box {
-      background: #fff;
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      padding: 24px;
-    }
+    .modal-box { background: #fff; border-radius: 20px; max-width: 520px; width: 100%; padding: 24px; }
 
     @media (max-width: 900px) {
-      .hero-banner, .products-grid, .creative-strip, .reviews-grid { grid-template-columns: 1fr; }
+      .hero-banner, .products-grid, .creative-strip, .ba-card { grid-template-columns: 1fr; }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="top-announcement">
-    FLUENCY • نسخة تخيلية لتطوير متجرك على سلة — تسليم فوري للملفات الرقمية وضمان تجربة واضحة
+    <span>FLUENCY • تسليم فوري لملف «دليلك إلى اختبار الدولينجو»</span>
+    <span class="countdown-pill" id="offerTimer">ينتهي سعر الإطلاق خلال 02:14:35</span>
   </div>
 
   <header class="salla-header">
@@ -409,37 +258,40 @@
         <button class="nav-pill" data-cat="gifts">الإهداء والباقات</button>
       </nav>
 
-      <div class="header-actions">
-        <button class="btn-outline" id="themeToggleBtn" onclick="toggleAccentTheme()">تغيير الطابع</button>
-        <button class="btn-salla" onclick="openCart(true)">
-          <span>السلة</span>
-          <span id="cartBadge">0</span>
-        </button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" onclick="toggleAccentTheme()">تغيير الطابع</button>
+        <button class="btn-salla" onclick="openCart(true)">السلة <span id="cartBadge">0</span></button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Banner + Creative Score Matcher -->
     <section class="hero-banner">
       <div>
-        <span class="hero-badge">إصدار تجريبي مطوّر من متجرك</span>
-        <h1>دليلك إلى اختبار الدولينجو — بتجربة متجر أسرع وأوضح</h1>
-        <p>
-          نفس روح متجر FLUENCY في سلة، لكن بإضافة مطابقة الدرجة الفورية، معاينة داخل الملف، وفخ الكلمات التفاعلي لرفع نسبة الشراء.
+        <span class="hero-badge" id="modeBadge">وضع: مذاكرة سريعة</span>
+        <h1>دليلك إلى اختبار الدولينجو — صُمم ليختصر عليك الأسابيع</h1>
+        <p id="modeCopy">
+          اختر طريقتك في الاستفادة من الملف: قوالب جاهزة تبدأ بها فوراً، خطة مراجعة مركزة، أو إهداء رقمي أنيق.
         </p>
+
+        <div class="mode-tabs">
+          <button class="mode-btn active" onclick="setMode('fast', this)">مذاكرة سريعة</button>
+          <button class="mode-btn" onclick="setMode('night', this)">ليلة الاختبار</button>
+          <button class="mode-btn" onclick="setMode('gift', this)">إهداء لصديق</button>
+        </div>
+
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-salla" style="background:#fff; color:#0f172a;" onclick="addItem('det-guide', 'دليلك إلى اختبار الدولينجو', 59)">
+          <button class="btn-salla" style="background:#fff; color:#0f172a;" id="heroCtaBtn" onclick="addItem('det-guide', 'دليلك إلى اختبار الدولينجو', 59)">
             أضف الدليل للسلة • 59 ر.س
           </button>
           <button class="btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.35);" onclick="openPreview()">
-            معاينة صفحات الدليل
+            معاينة داخل الملف
           </button>
         </div>
       </div>
 
       <div class="hero-widget">
-        <div style="font-size:0.82rem; opacity:0.85; font-weight:600;">اختر درجتك المستهدفة في DET</div>
+        <div style="font-size:0.82rem; opacity:0.85; font-weight:600;">محاكي الدرجة المستهدفة</div>
         <div style="font-size:2.2rem; font-weight:700; line-height:1.15;" id="goalNum">125</div>
         <input type="range" id="goalSlider" min="95" max="150" step="5" value="125" />
         <div id="goalText" style="font-size:0.9rem; color:#ccfbf1;">
@@ -448,7 +300,6 @@
       </div>
     </section>
 
-    <!-- Trust Strip -->
     <section class="trust-grid">
       <div class="trust-box">⚡ تحميل فوري بعد الدفع</div>
       <div class="trust-box">📘 قوالب جاهزة ومجربة</div>
@@ -456,7 +307,36 @@
       <div class="trust-box">💳 دفع آمن عبر سلة</div>
     </section>
 
-    <!-- Products -->
+    <!-- Cost Anchor -->
+    <div class="anchor-strip">
+      <div>
+        <strong>لماذا يشتري الطلاب الدليل قبل الاختبار؟</strong>
+        إعادة الاختبار أو التشتت يكلّفك وقتاً ومبالغ أكبر بكثير من سعر ملف واحد يرتب لك الصورة.
+      </div>
+      <button class="btn-salla" onclick="addItem('det-guide', 'دليلك إلى اختبار الدولينجو', 59)">احجز نسختك • 59 ر.س</button>
+    </div>
+
+    <!-- Before / After Conversion Widget -->
+    <section class="ba-card">
+      <div>
+        <span class="tag-pill" style="background:var(--accent-soft); color:var(--accent); display:inline-block; margin-bottom:8px;">أثر القوالب داخل الدليل</span>
+        <h2 style="font-size:1.25rem; margin-bottom:6px;">شاهد الفرق في صياغة إجابتك</h2>
+        <p style="color:var(--salla-muted); font-size:0.92rem; margin-bottom:12px;">
+          بدّل بين الصياغة العادية والصياغة المحسّنة لتعرف كيف يرفع ترتيب الجملة انطباع التقييم.
+        </p>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-pill active" id="btnAfter" onclick="switchSample('after')">صياغة الدليل (+DET)</button>
+          <button class="nav-pill" id="btnBefore" onclick="switchSample('before')">صياغة عشوائية</button>
+        </div>
+      </div>
+      <div class="ba-box">
+        <div class="ba-label" id="sampleLabel">مقتطف من قوالب الكتابة والتحدث</div>
+        <p id="sampleText" style="font-size:0.96rem; font-weight:500;">
+          "This scene highlights a clear shift in daily routines, while reflecting how adaptable environments shape human focus."
+        </p>
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>منتجات المتجر</h2>
       <span id="prodCountLabel">عرض جميع المنتجات</span>
@@ -527,13 +407,12 @@
       </article>
     </section>
 
-    <!-- Creative Interactive Feature inside Store -->
     <section class="creative-strip">
       <div>
-        <span class="tag-pill" style="background:var(--accent-soft); color:var(--accent); margin-bottom:8px; display:inline-block;">ميزة إبداعية داخل المتجر</span>
+        <span class="tag-pill" style="background:var(--accent-soft); color:var(--accent); margin-bottom:8px; display:inline-block;">اختبار فوري داخل المتجر</span>
         <h2 style="font-size:1.3rem; margin-bottom:6px;">اختبر فخ الكلمات قبل ما تشتري</h2>
         <p style="color:var(--salla-muted); font-size:0.94rem;">
-          بدل الوصف الطويل فقط، الزائر يجرّب سؤالاً حقيقياً من نمط الدولينجو ويكتشف بسرعة ليش يحتاج قوالب ومفردات منظمة.
+          الزائر يجرّب سؤالاً حقيقياً من نمط الدولينجو ويكتشف بسرعة لماذا يحتاج قوالب ومفردات منظمة.
         </p>
       </div>
       <div class="trap-box">
@@ -546,36 +425,13 @@
         <div id="trapFeedback" style="margin-top:8px; font-size:0.86rem; font-weight:600; min-height:22px;"></div>
       </div>
     </section>
-
-    <!-- Reviews -->
-    <div class="section-head">
-      <h2>تجارب العملاء</h2>
-      <span>موثوقية وسرعة وصول</span>
-    </div>
-    <section class="reviews-grid">
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>القوالب اختصرت عليّ وقت الكتابة والتحدث، والملف مرتب جداً.</p>
-      </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>واضح ومباشر بدون حشو، وفادني في ترتيب أولوياتي قبل الاختبار.</p>
-      </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>التحميل وصل مباشرة بعد الطلب، والتنبيهات عن شروط الاختبار مهمة.</p>
-      </div>
-    </section>
   </main>
 
-  <footer class="salla-footer">
-    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <span>FLUENCY — واجهة تجريبية لمتجر سلة</span>
-      <span>اربط أرقام المنتجات في SALLA_MAP عند النقل الفعلي</span>
-    </div>
-  </footer>
+  <div class="social-toast" id="socialToast">
+    <span class="live-dot"></span>
+    <span id="socialText">تم تحميل «دليلك إلى اختبار الدولينجو» من الرياض قبل دقائق</span>
+  </div>
 
-  <!-- Cart Drawer -->
   <aside class="drawer" id="cartDrawer">
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -589,11 +445,10 @@
         <span>الإجمالي</span>
         <span id="cartTotal">0 ر.س</span>
       </div>
-      <button class="btn-salla" style="width:100%; justify-content:center;" onclick="checkout()">إتمام الطلب</button>
+      <button class="btn-salla" style="width:100%; justify-content:center;" onclick="checkout()">إتمام الطلب عبر سلة</button>
     </div>
   </aside>
 
-  <!-- Preview Modal -->
   <div class="modal-bg" id="previewModal" onclick="if(event.target===this)closePreview()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -612,14 +467,56 @@
   </div>
 
   <script>
-    // Filter categories
-    const labels = {
-      all: 'عرض جميع المنتجات',
-      det: 'قسم اختبار الدولينجو',
-      skills: 'قسم تطوير الإنجليزي',
-      gifts: 'قسم الإهداء والباقات'
+    // Mode switcher
+    const modes = {
+      fast: {
+        badge: 'وضع: مذاكرة سريعة',
+        copy: 'خطة مختصرة وقوالب جاهزة ترفع جاهزيتك خلال أيام بدون حشو.',
+        cta: 'أضف الدليل للسلة • 59 ر.س',
+        id: 'det-guide', title: 'دليلك إلى اختبار الدولينجو', price: 59
+      },
+      night: {
+        badge: 'وضع: ليلة الاختبار',
+        copy: 'قائمة فحص الكاميرا والصوت والتركيز لتفادي إلغاء النتيجة في اللحظة الأخيرة.',
+        cta: 'احصل على الدليل الآن • 59 ر.س',
+        id: 'det-guide', title: 'دليلك إلى اختبار الدولينجو', price: 59
+      },
+      gift: {
+        badge: 'وضع: إهداء لصديق',
+        copy: 'أهدِ نسخة «دليلك إلى اختبار الدولينجو» لمن يستعد للقبول الجامعي أو الابتعاث.',
+        cta: 'أضف بطاقة الإهداء • 65 ر.س',
+        id: 'gift-det', title: 'بطاقة إهداء ملف الدولينجو', price: 65
+      }
     };
+    let activeMode = modes.fast;
+    function setMode(key, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeMode = modes[key];
+      document.getElementById('modeBadge').textContent = activeMode.badge;
+      document.getElementById('modeCopy').textContent = activeMode.copy;
+      const cta = document.getElementById('heroCtaBtn');
+      cta.textContent = activeMode.cta;
+      cta.onclick = () => addItem(activeMode.id, activeMode.title, activeMode.price);
+    }
 
+    // Before/After sample toggle
+    function switchSample(type) {
+      document.getElementById('btnAfter').classList.toggle('active', type === 'after');
+      document.getElementById('btnBefore').classList.toggle('active', type === 'before');
+      document.getElementById('sampleLabel').textContent =
+        type === 'after' ? 'مقتطف من قوالب الكتابة والتحدث' : 'صياغة غير منظمة تحت ضغط الوقت';
+      document.getElementById('sampleText').textContent =
+        type === 'after'
+          ? '"This scene highlights a clear shift in daily routines, while reflecting how adaptable environments shape human focus."'
+          : '"In this picture there are people doing things and it is nice maybe they are working or something."';
+    }
+
+    // Category Filter
+    const labels = {
+      all: 'عرض جميع المنتجات', det: 'قسم اختبار الدولينجو',
+      skills: 'قسم تطوير الإنجليزي', gifts: 'قسم الإهداء والباقات'
+    };
     document.querySelectorAll('#catNav .nav-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#catNav .nav-pill').forEach(b => b.classList.remove('active'));
@@ -638,14 +535,12 @@
       const v = Number(goalSlider.value);
       document.getElementById('goalNum').textContent = v;
       document.getElementById('goalText').textContent =
-        v >= 135
-          ? 'الأنسب لك: دليلك إلى الدولينجو + تركيز مضاعف على المفردات والربط.'
-          : v >= 115
-            ? 'الأنسب لك: دليلك إلى الدولينجو + التركيز على قوالب الكتابة والتحدث.'
-            : 'ابدأ بملف مصادر تطوير الإنجليزي ثم انتقل للدليل لتثبيت الأساس.';
+        v >= 135 ? 'الأنسب لك: دليلك إلى الدولينجو + تركيز مضاعف على المفردات والربط.'
+        : v >= 115 ? 'الأنسب لك: دليلك إلى الدولينجو + التركيز على قوالب الكتابة والتحدث.'
+        : 'ابدأ بملف مصادر تطوير الإنجليزي ثم انتقل للدليل لتثبيت الأساس.';
     });
 
-    // Toggle accent palette for rapid visual testing
+    // Accent toggle
     let altAccent = false;
     function toggleAccentTheme() {
       altAccent = !altAccent;
@@ -654,29 +549,43 @@
     }
 
     // Trap game
-    const trapBank = [
-      { w: 'ambiguous', real: true },
-      { w: 'gloribund', real: false },
-      { w: 'mitigate', real: true }
-    ];
+    const trapBank = [{ w: 'ambiguous', real: true }, { w: 'gloribund', real: false }, { w: 'mitigate', real: true }];
     let tIndex = 0;
     function answerTrap(choice) {
       const item = trapBank[tIndex % trapBank.length];
       const fb = document.getElementById('trapFeedback');
       if (choice === item.real) {
-        fb.style.color = '#0f766e';
-        fb.textContent = 'ممتاز! إجابة صحيحة.';
+        fb.style.color = '#0f766e'; fb.textContent = 'ممتاز! إجابة صحيحة.';
       } else {
-        fb.style.color = '#b91c1c';
-        fb.textContent = item.real ? 'كلمة حقيقية — مشروحة في الدليل.' : 'كلمة وهمية — فخ شائع.';
+        fb.style.color = '#b91c1c'; fb.textContent = item.real ? 'كلمة حقيقية — مشروحة في الدليل.' : 'كلمة وهمية — فخ شائع.';
       }
       tIndex++;
-      setTimeout(() => {
-        document.getElementById('trapWord').textContent = trapBank[tIndex % trapBank.length].w;
-      }, 1200);
+      setTimeout(() => { document.getElementById('trapWord').textContent = trapBank[tIndex % trapBank.length].w; }, 1200);
     }
 
-    // Cart + Salla hook placeholder
+    // Subtle countdown
+    let rem = 2 * 3600 + 14 * 60 + 35;
+    setInterval(() => {
+      rem = rem > 0 ? rem - 1 : 0;
+      const h = String(Math.floor(rem / 3600)).padStart(2, '0');
+      const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
+      const s = String(rem % 60).padStart(2, '0');
+      document.getElementById('offerTimer').textContent = `ينتهي سعر الإطلاق خلال ${h}:${m}:${s}`;
+    }, 1000);
+
+    // Subtle social toast rotation
+    const msgs = [
+      'تم تحميل «دليلك إلى اختبار الدولينجو» من الرياض قبل دقائق',
+      'تم طلب بطاقة إهداء ملف الدولينجو من جدة',
+      'تمت إضافة ملف مصادر تطوير الإنجليزي من حائل'
+    ];
+    let sIdx = 0;
+    setInterval(() => {
+      sIdx = (sIdx + 1) % msgs.length;
+      document.getElementById('socialText').textContent = msgs[sIdx];
+    }, 5500);
+
+    // Cart + Salla hook
     const cart = [];
     const SALLA_MAP = {
       'det-guide': 'REPLACE_WITH_SALLA_PRODUCT_ID',
@@ -704,21 +613,12 @@
         : '<p style="color:var(--salla-muted); font-size:0.9rem;">السلة فارغة.</p>';
     }
 
-    function openCart(show) {
-      document.getElementById('cartDrawer').classList.toggle('open', show);
-    }
-
-    function openPreview() {
-      document.getElementById('previewModal').classList.add('open');
-    }
-
-    function closePreview() {
-      document.getElementById('previewModal').classList.remove('open');
-    }
-
+    function openCart(show) { document.getElementById('cartDrawer').classList.toggle('open', show); }
+    function openPreview() { document.getElementById('previewModal').classList.add('open'); }
+    function closePreview() { document.getElementById('previewModal').classList.remove('open'); }
     function checkout() {
       if (!cart.length) return;
-      alert('النسخة جاهزة للربط مع سلة: حدّث SALLA_MAP بأرقام منتجاتك الفعلية.');
+      alert('جاهز للربط مع سلة: حدّث SALLA_MAP بأرقام منتجاتك الفعلية.');
     }
 
     renderCart();
