@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليلك إلى الدولينجو — المرجع العملي لاجتياز DET</title>
+  <title>متجر الدولينجو — بأسلوب FLUENCY + لمسات إبداعية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fa;
-      --card: rgba(255, 255, 255, 0.9);
+      --bg: #f7f8fa;
+      --surface: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
-      --line: rgba(15, 23, 42, 0.08);
-      --green: #16a34a;
-      --green-soft: rgba(22, 163, 74, 0.12);
+      --line: rgba(15, 23, 42, 0.09);
+      --brand: #111827;
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.12);
       --sky: #0284c7;
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,121 +28,274 @@
     body {
       font-family: 'IBM Plex Sans Arabic', sans-serif;
       background:
-        radial-gradient(circle at 15% 8%, rgba(34, 197, 94, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 16%, rgba(2, 132, 199, 0.12), transparent 40%),
+        radial-gradient(circle at 10% 0%, rgba(22, 163, 74, 0.11), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(2, 132, 199, 0.1), transparent 38%),
         var(--bg);
       color: var(--ink);
-      padding: 20px 16px 88px;
       line-height: 1.65;
+      padding-bottom: 48px;
     }
 
-    .wrap {
-      max-width: 1080px;
+    /* Guarantee Strip (inspired by store trust hooks) */
+    .trust-bar {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1140px;
       margin: 0 auto;
+      padding: 0 18px;
     }
 
-    /* Bento Layout */
-    .grid {
+    /* Store Header */
+    header.store-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      margin: 14px auto 22px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--sky));
+      color: #fff;
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .cart-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero + Creative Goal Match */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
       gap: 18px;
+      margin-bottom: 26px;
     }
 
     .card {
-      background: var(--card);
-      backdrop-filter: blur(18px);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       padding: 26px;
       box-shadow: var(--shadow);
     }
 
-    .c-7 { grid-column: span 7; }
-    .c-5 { grid-column: span 5; }
-    .c-6 { grid-column: span 6; }
-    .c-4 { grid-column: span 4; }
-    .c-8 { grid-column: span 8; }
-    .c-12 { grid-column: span 12; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+    .kicker {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
       line-height: 1.25;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-    }
-
-    .sub {
+    .lead {
       color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    /* CTA Buttons */
-    .cta-row {
+    .cta-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn-buy {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 10px;
-      background: var(--ink);
-      color: #fff;
-      text-decoration: none;
-      padding: 14px 26px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 1rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-buy:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
-    }
-
-    .price-tag {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-    }
-
-    .trust-strip {
-      display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
     }
 
-    /* Mini Hook Quiz */
-    .quiz-box {
+    .btn-dark {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Creative Matcher Widget */
+    .matcher-score {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin: 14px 0;
+    }
+
+    .match-box {
+      background: #f8fafc;
+      border: 1px dashed rgba(2, 132, 199, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 28px 0 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .prod-card:hover { transform: translateY(-3px); }
+
+    .prod-cover {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      color: #fff;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-det { background: linear-gradient(135deg, #0f172a, #16a34a); }
+    .cover-free { background: linear-gradient(135deg, #0369a1, #38bdf8); }
+    .cover-gift { background: linear-gradient(135deg, #334155, #0f172a); }
+
+    .prod-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .prod-title { font-size: 1.12rem; font-weight: 700; }
+    .prod-desc { color: var(--muted); font-size: 0.92rem; }
+
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price { font-weight: 700; font-size: 1.05rem; }
+
+    /* Creative Mini Trap Card */
+    .trap-card {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .word-box {
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -149,313 +303,342 @@
       text-align: center;
     }
 
-    .word-pill {
-      font-size: 1.85rem;
-      font-weight: 700;
-      margin: 10px 0 16px;
-      letter-spacing: 0.02em;
+    .word-big { font-size: 1.8rem; font-weight: 700; margin: 8px 0 14px; }
+
+    .ans-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Drawer / Cart */
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(92vw, 390px);
+      height: 100vh;
+      background: #fff;
+      box-shadow: 20px 0 60px rgba(15, 23, 42, 0.18);
+      z-index: 60;
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .quiz-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .drawer.open { display: flex; }
 
-    .q-btn {
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .q-btn:hover {
-      border-color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .quiz-msg {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 40px;
-    }
-
-    /* Interactive Inside Preview Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    .preview-sheet {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      min-height: 170px;
-    }
-
-    .page-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--sky);
-      margin-bottom: 6px;
-    }
-
-    /* Goal Calculator */
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--green);
-      margin: 14px 0;
-    }
-
-    .goal-num {
-      font-size: 2.3rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    /* Comparison */
-    .list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.95rem;
-    }
-
-    .list li {
-      padding: 10px 14px;
-      border-radius: 14px;
       background: #f8fafc;
-      border: 1px solid var(--line);
-    }
-
-    /* Sticky Bottom Bar for Mobile */
-    .sticky-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(94%, 640px);
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      backdrop-filter: blur(14px);
-      padding: 12px 18px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-      z-index: 50;
-    }
-
-    .sticky-bar .btn-buy {
-      background: #22c55e;
-      color: #052e16;
-      padding: 10px 20px;
+      margin-bottom: 10px;
       font-size: 0.92rem;
     }
 
-    @media (max-width: 860px) {
-      .c-7, .c-5, .c-6, .c-4, .c-8 { grid-column: span 12; }
+    /* Modal Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 70;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      max-width: 540px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    footer.store-footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .products-grid, .trap-card { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="grid">
-      <!-- Hero Section -->
-      <section class="card c-7">
-        <span class="badge">ملف رقمي PDF • تحميل فوري بعد الدفع</span>
-        <h1>دليلك إلى الدولينجو: الطريق المختصر لدرجة +120 بدون تشتت</h1>
-        <p class="sub">
-          كل ما تحتاجه لاجتياز اختبار Duolingo English Test من المنزل: قوالب جاهزة للكتابة والتحدث، أسرار خوارزمية التصحيح، وخطة مذاكرة يومية واضحة.
-        </p>
-        <div class="cta-row">
-          <!-- استبدلي الرابط برابط المنتج أو إضافة للسلة في متجرك على سلة -->
-          <a href="#buy-now" class="btn-buy" onclick="handleSallaBuy(event)">
-            <span>احصل على نسختك الآن</span>
-            <span class="price-tag">49 ر.س</span>
-          </a>
-        </div>
-        <div class="trust-strip">
-          <span>✓ تسليم فوري عبر سلة</span>
-          <span>✓ مناسب للمبتدئ والمتوسط</span>
-          <span>✓ تحديثات مجانية</span>
-        </div>
-      </section>
-
-      <!-- Interactive Mini Trap -->
-      <section class="card c-5">
-        <div class="quiz-box">
-          <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">اختبر نفسك في 5 ثوانٍ</div>
-          <div class="word-pill" id="hookWord">acquiesce</div>
-          <div class="quiz-btns">
-            <button class="q-btn" onclick="checkHook(true)">كلمة حقيقية</button>
-            <button class="q-btn" onclick="checkHook(false)">كلمة وهمية</button>
-          </div>
-          <div class="quiz-msg" id="hookResult">هل تعرف إذا كانت هذه الكلمة معتمدة في دولينجو؟</div>
-        </div>
-      </section>
-
-      <!-- Interactive Inside Preview -->
-      <section class="card c-7">
-        <h2>تصفح مقتطفات من داخل الدليل</h2>
-        <p class="sub" style="margin-bottom:14px;">اضغط على أي قسم لمعاينة أسلوب الشرح والقوالب الجاهزة:</p>
-        <div class="tabs">
-          <button class="tab-btn active" onclick="showPreview(0, this)">قالب وصف الصورة</button>
-          <button class="tab-btn" onclick="showPreview(1, this)">خطة الـ 7 أيام</button>
-          <button class="tab-btn" onclick="showPreview(2, this)">تجنب إلغاء الاختبار</button>
-        </div>
-        <div class="preview-sheet" id="previewSheet"></div>
-      </section>
-
-      <!-- Score Target Calculator -->
-      <section class="card c-5">
-        <h2>كم الدرجة التي تطمح لها؟</h2>
-        <div class="goal-num" id="goalVal">125</div>
-        <input type="range" id="goalRange" min="95" max="150" step="5" value="125" />
-        <p id="goalAdvice" style="color:var(--muted); font-size:0.94rem;">
-          للوصول إلى 125: ركز على قسم <strong>قوالب الكتابة المتقدمة</strong> وقائمة الـ 150 كلمة الأكاديمية داخل الدليل.
-        </p>
-      </section>
-
-      <!-- Before vs After -->
-      <section class="card c-6">
-        <h2>بدون الدليل</h2>
-        <ul class="list">
-          <li>تشتت بين عشرات المقاطع والملفات غير المحدثة</li>
-          <li>ارتباك أمام مؤقت الـ 60 ثانية في التحدث والكتابة</li>
-          <li>احتمالية إلغاء النتيجة بسبب أخطاء تقنية بسيطة</li>
-        </ul>
-      </section>
-
-      <section class="card c-6" style="border-color: rgba(22, 163, 74, 0.35);">
-        <h2 style="color:var(--green);">مع «دليلك إلى الدولينجو»</h2>
-        <ul class="list">
-          <li>هياكل جمل جاهزة تضمن لك البداية القوية في أول 5 ثوانٍ</li>
-          <li>شرح مبسط لكل نوع سؤال مع أمثلة محلولة</li>
-          <li>قائمة فحص قبل الاختبار تضمن اعتماد درجتك من أول مرة</li>
-        </ul>
-      </section>
-    </div>
+  <div class="trust-bar">
+    ملف «دليلك إلى الدولينجو» • تسليم فوري عبر سلة • استشارات وتحديثات مجانية
   </div>
 
-  <!-- Sticky Purchase Bar -->
-  <div class="sticky-bar">
-    <div>
-      <strong style="display:block; font-size:0.95rem;">دليلك إلى الدولينجو (PDF)</strong>
-      <span style="font-size:0.8rem; color:#cbd5e1;">تحميل مباشر وفوري بعد الطلب</span>
+  <div class="container">
+    <header class="store-nav">
+      <div class="logo">
+        <span class="logo-badge">DET</span>
+        <span>متجر الدولينجو</span>
+      </div>
+
+      <div class="nav-pills" id="filterPills">
+        <button class="pill-btn active" data-filter="all">الكل</button>
+        <button class="pill-btn" data-filter="det">ملفات DET</button>
+        <button class="pill-btn" data-filter="free">مصادر مجانية</button>
+        <button class="pill-btn" data-filter="gift">قسم الإهداء</button>
+      </div>
+
+      <button class="cart-btn" onclick="toggleDrawer(true)">
+        <span>السلة</span>
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <!-- Hero + Goal Matcher -->
+    <section class="hero-grid">
+      <div class="card">
+        <span class="kicker">مبني على تجربة متاجر سلة الرقمية</span>
+        <h1>دليلك إلى الدولينجو — واجهة متجر تفاعلية</h1>
+        <p class="lead">
+          جمعنا لك بساطة عرض المنتجات في متاجر سلة مع أدوات تفاعلية تختصر وقت الطالب: معاينة حية لصفحات الملف، فلترة سريعة، ومطابقة تلقائية لدرجتك المستهدفة.
+        </p>
+        <div class="cta-group">
+          <button class="btn-dark" onclick="addToCart('det-guide', 'دليلك إلى الدولينجو (PDF)', 49)">
+            أضف «دليلك إلى الدولينجو» • 49 ر.س
+          </button>
+          <button class="btn-soft" onclick="openPreview()">معاينة داخل الملف</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">مُطابق الدرجة الذكي</div>
+        <div class="matcher-score" id="goalScore">125</div>
+        <input type="range" id="goalSlider" min="95" max="150" step="5" value="125" />
+        <div class="match-box" id="goalMatch">
+          الترشيح الأنسب: <strong>دليلك إلى الدولينجو</strong> + مراجعة قوالب الكتابة والتحدث.
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="sec-head">
+      <h2>منتجات المتجر</h2>
+      <span style="color:var(--muted); font-size:0.9rem;">جاهزة للربط مع سلة</span>
     </div>
-    <a href="#buy-now" class="btn-buy" onclick="handleSallaBuy(event)">شراء الآن • 49 ر.س</a>
+
+    <section class="products-grid" id="productsGrid">
+      <article class="prod-card" data-cat="det">
+        <div>
+          <div class="prod-cover cover-det">
+            <span class="prod-tag">الأكثر مبيعاً</span>
+            <strong>DET GUIDE</strong>
+          </div>
+          <h3 class="prod-title" style="margin-top:14px;">دليلك إلى اختبار الدولينجو</h3>
+          <p class="prod-desc">المرجع الكامل للوصول إلى +120: قوالب جاهزة، خطة 7 أيام، وشرح فخاخ التصحيح.</p>
+        </div>
+        <div class="prod-foot">
+          <span class="price">49 ر.س</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-soft" style="padding:8px 12px;" onclick="openPreview()">معاينة</button>
+            <button class="btn-dark" style="padding:8px 14px;" onclick="addToCart('det-guide', 'دليلك إلى الدولينجو (PDF)', 49)">أضف</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="free">
+        <div>
+          <div class="prod-cover cover-free">
+            <span class="prod-tag">مجاني</span>
+            <strong>FREE PACK</strong>
+          </div>
+          <h3 class="prod-title" style="margin-top:14px;">ملف مصادر تطوير الإنجليزي</h3>
+          <p class="prod-desc">تجميعة مرتبة لمواقع الاستماع والقراءة والتحدث والكتابة لتأسيس سريع قبل الاختبار.</p>
+        </div>
+        <div class="prod-foot">
+          <span class="price">مجاني</span>
+          <button class="btn-dark" style="padding:8px 14px;" onclick="addToCart('free-pack', 'ملف مصادر تطوير الإنجليزي', 0)">تحميل للسلة</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="gift">
+        <div>
+          <div class="prod-cover cover-gift">
+            <span class="prod-tag">إهداء</span>
+            <strong>GIFT BUNDLE</strong>
+          </div>
+          <h3 class="prod-title" style="margin-top:14px;">بطاقة إهداء «دليلك إلى الدولينجو»</h3>
+          <p class="prod-desc">أهدِ صديقك أو زميلك نسخة الدليل مع رسالة تهنئة مخصصة لاجتياز الاختبار.</p>
+        </div>
+        <div class="prod-foot">
+          <span class="price">55 ر.س</span>
+          <button class="btn-dark" style="padding:8px 14px;" onclick="addToCart('gift-bundle', 'بطاقة إهداء الدليل', 55)">أضف</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Creative Interactive Trap -->
+    <section class="card trap-card">
+      <div>
+        <span class="kicker">لمسة إبداعية داخل المتجر</span>
+        <h2>جرّب فخ الكلمات قبل ما تشتري</h2>
+        <p class="lead" style="margin-bottom:0;">
+          في اختبار الدولينجو تفرق كلمة واحدة بين 110 و130. جرّب تخمين الكلمة التالية، وإذا احتجت القاعدة الكاملة ستجدها داخل الملف.
+        </p>
+      </div>
+      <div class="word-box">
+        <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">REAL OR FAKE</div>
+        <div class="word-big" id="trapWord">mitigate</div>
+        <div class="ans-row">
+          <button class="pill-btn" onclick="checkTrap(true)">حقيقية</button>
+          <button class="pill-btn" onclick="checkTrap(false)">وهمية</button>
+        </div>
+        <div id="trapMsg" style="margin-top:10px; font-size:0.88rem; font-weight:600; min-height:24px;"></div>
+      </div>
+    </section>
+
+    <footer class="store-footer">
+      تصميم واجهة متجر رقمي على سلة • استبدل أرقام المنتجات في دالة Salla لإتمام الربط الفعلي.
+    </footer>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3>سلة الطلبات</h3>
+        <button class="pill-btn" onclick="toggleDrawer(false)">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ر.س</span>
+      </div>
+      <button class="btn-dark" style="width:100%;" onclick="checkoutSalla()">إتمام الطلب عبر سلة</button>
+    </div>
+  </aside>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this)closePreview()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>معاينة سريعة من «دليلك إلى الدولينجو»</h3>
+        <button class="pill-btn" onclick="closePreview()">✕</button>
+      </div>
+      <p style="color:var(--muted); margin-bottom:12px;">
+        • الفصل 1: الفروقات العملية وقواعد اعتماد الاختبار.<br />
+        • الفصل 2: قوالب جاهزة لـ Write & Speak About the Photo.<br />
+        • الفصل 3: خطة 7 أيام + قائمة الكلمات المتكررة.
+      </p>
+      <button class="btn-dark" style="width:100%;" onclick="closePreview(); addToCart('det-guide', 'دليلك إلى الدولينجو (PDF)', 49)">
+        إضافة النسخة الكاملة للسلة • 49 ر.س
+      </button>
+    </div>
   </div>
 
   <script>
-    // 1. Mini Quiz Hook
-    const hookQuestions = [
-      { word: 'acquiesce', real: true, tip: 'صحيح! كلمة حقيقية عالية المستوى ترفع درجتك في الإنتاج اللغوي.' },
-      { word: 'prevaricate', real: true, tip: 'كلمة حقيقية! في الدليل ستجد قائمة بأهم الكلمات الأكاديمية المتكررة.' },
-      { word: 'fluctuate', real: true, tip: 'ممتاز! فهم الجذور اللغوية يساعدك على تمييزها خلال ثانية.' }
-    ];
-    let qIdx = 0;
+    // Category Filter
+    document.querySelectorAll('#filterPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterPills .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#productsGrid .prod-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
 
-    function checkHook(ans) {
-      const item = hookQuestions[qIdx % hookQuestions.length];
-      const res = document.getElementById('hookResult');
-      if (ans === item.real) {
-        res.style.color = '#16a34a';
-        res.textContent = item.tip;
+    // Goal Matcher
+    const goalSlider = document.getElementById('goalSlider');
+    goalSlider.addEventListener('input', () => {
+      const val = Number(goalSlider.value);
+      document.getElementById('goalScore').textContent = val;
+      const box = document.getElementById('goalMatch');
+      if (val >= 135) {
+        box.innerHTML = 'الترشيح الأنسب: <strong>دليلك إلى الدولينجو</strong> + تركيز مضاعف على القوالب المتقدمة.';
+      } else if (val >= 115) {
+        box.innerHTML = 'الترشيح الأنسب: <strong>دليلك إلى الدولينجو</strong> + مراجعة قوالب الكتابة والتحدث.';
       } else {
-        res.style.color = '#dc2626';
-        res.textContent = 'هذه كلمة حقيقية! ستجد في الدليل قاعدة كشف الكلمات الوهمية بسهولة.';
-      }
-      qIdx++;
-      setTimeout(() => {
-        document.getElementById('hookWord').textContent = hookQuestions[qIdx % hookQuestions.length].word;
-      }, 1600);
-    }
-
-    // 2. Inside Preview Tabs
-    const previews = [
-      {
-        label: 'مقتطف من الفصل الثالث • Write About the Photo',
-        title: 'قاعدة الـ 3 طبقات لوصف أي صورة خلال 60 ثانية',
-        body: 'ابدأ بالمشهد العام (This image captures...) ثم انتقل للتفاصيل في المنتصف باستخدام المضارع المستمر، واختم باستنتاج منطقي يربط العناصر ببعضها لرفع درجة المفردات.'
-      },
-      {
-        label: 'مقتطف من الفصل الخامس • خطة الإنقاذ السريعة',
-        title: 'جدول الـ 7 أيام قبل موعد اختبارك',
-        body: 'اليوم 1-2: إتقان أسئلة القراءة والاستماع • اليوم 3-4: حفظ قوالب الكتابة والتحدث • اليوم 5-6: حل اختبارات محاكاة بوقت حقيقي • اليوم 7: مراجعة الأخطاء وتجهيز الغرفة.'
-      },
-      {
-        label: 'مقتطف من الفصل الأول • قواعد الاعتماد',
-        title: '7 أسباب تؤدي لإلغاء اختبارك وكيف تتفاداها',
-        body: 'يشمل ضبط زاوية الإضاءة، إغلاق الإضافات الخلفية في المتصفح، وثبات النظر نحو الشاشة أثناء الكتابة لتجنب إعادة الاختبار.'
-      }
-    ];
-
-    function showPreview(index, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const p = previews[index];
-      document.getElementById('previewSheet').innerHTML = `
-        <div class="page-label">${p.label}</div>
-        <h3 style="margin-bottom:8px;">${p.title}</h3>
-        <p style="color:var(--muted); font-size:0.95rem;">${p.body}</p>
-      `;
-    }
-
-    // 3. Goal Calculator
-    const goalRange = document.getElementById('goalRange');
-    goalRange.addEventListener('input', () => {
-      const v = Number(goalRange.value);
-      document.getElementById('goalVal').textContent = v;
-      const advice = document.getElementById('goalAdvice');
-      if (v >= 135) {
-        advice.innerHTML = `للوصول إلى <strong>${v}</strong>: طبق قوالب الربط المتقدمة وتدرب على التحدث المتواصل لمدة 90 ثانية من الفصل الرابع.`;
-      } else if (v >= 115) {
-        advice.innerHTML = `للوصول إلى <strong>${v}</strong>: ركز على قسم قوالب الكتابة وقائمة الكلمات الأكاديمية المتكررة داخل الدليل.`;
-      } else {
-        advice.innerHTML = `للوصول إلى <strong>${v}</strong>: ابدأ بخطة الأساسيات في الفصل الثاني لضمان نقاط القراءة والاستماع بسهولة.`;
+        box.innerHTML = 'ابدأ بـ <strong>ملف مصادر تطوير الإنجليزي</strong> ثم انتقل للدليل لتثبيت الأساس.';
       }
     });
 
-    // 4. Salla Cart Integration Hook
-    function handleSallaBuy(e) {
-      // في حال تركيب الكود داخل سلة، ضعي رقم المنتج (Product ID) هنا:
-      const SALLA_PRODUCT_ID = 'PUT_YOUR_PRODUCT_ID_HERE';
-      if (window.salla && window.salla.cart && SALLA_PRODUCT_ID !== 'PUT_YOUR_PRODUCT_ID_HERE') {
-        e.preventDefault();
-        window.salla.cart.addItem({ id: SALLA_PRODUCT_ID, quantity: 1 });
+    // Interactive Trap
+    const traps = [
+      { word: 'mitigate', real: true },
+      { word: 'gloribund', real: false },
+      { word: 'ambiguous', real: true }
+    ];
+    let tIdx = 0;
+    function checkTrap(choice) {
+      const cur = traps[tIdx % traps.length];
+      const msg = document.getElementById('trapMsg');
+      if (choice === cur.real) {
+        msg.style.color = '#16a34a';
+        msg.textContent = 'ممتاز! إجابتك دقيقة.';
+      } else {
+        msg.style.color = '#dc2626';
+        msg.textContent = cur.real ? 'كلمة حقيقية — مشروحة في الدليل.' : 'كلمة وهمية — فخ شائع في الاختبار.';
+      }
+      tIdx++;
+      setTimeout(() => {
+        document.getElementById('trapWord').textContent = traps[tIdx % traps.length].word;
+      }, 1300);
+    }
+
+    // Cart + Salla Hook
+    const cart = [];
+    const SALLA_IDS = {
+      'det-guide': 'PUT_DET_PRODUCT_ID',
+      'free-pack': 'PUT_FREE_PRODUCT_ID',
+      'gift-bundle': 'PUT_GIFT_PRODUCT_ID'
+    };
+
+    function addToCart(id, title, price) {
+      cart.push({ id, title, price });
+      renderCart();
+      toggleDrawer(true);
+      if (window.salla && window.salla.cart && SALLA_IDS[id] && !SALLA_IDS[id].startsWith('PUT_')) {
+        window.salla.cart.addItem({ id: SALLA_IDS[id], quantity: 1 });
       }
     }
 
-    showPreview(0);
+    function renderCart() {
+      const list = document.getElementById('cartItems');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('cartTotal').textContent = `${total} ر.س`;
+      list.innerHTML = cart.length
+        ? cart.map((item, i) => `
+            <div class="cart-item">
+              <span>${item.title}</span>
+              <strong>${item.price ? item.price + ' ر.س' : 'مجاني'}</strong>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted); font-size:0.9rem;">السلة فارغة حالياً.</p>';
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+    }
+
+    function openPreview() {
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function checkoutSalla() {
+      if (!cart.length) return;
+      alert('جاهز للربط مع سلة: استبدل أرقام المنتجات في SALLA_IDS لتوجيه العميل مباشرة للسلة.');
+    }
+
+    renderCart();
   </script>
 </body>
 </html>
