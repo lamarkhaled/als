@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLUENCY | واجهة سلة قابلة للتعديل + أفكار كرييتف</title>
+  <title>FLUENCY | أفكار كرييتف إضافية على واجهة سلة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #14532d;
@@ -17,387 +17,263 @@
       --ink: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --radius: 14px;
-      --font: 'IBM Plex Sans Arabic', sans-serif;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--font);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
+      padding-bottom: 48px;
     }
 
-    /* Classic Salla Announcement */
-    .salla-top {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.84rem;
-      padding: 8px 16px;
-      text-align: center;
-      font-weight: 500;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-    /* Classic Salla Header */
-    .salla-header {
+    .bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin-bottom: 20px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
     }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-
-    .header-row {
+    .bar-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 0;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .store-brand { font-weight: 700; font-size: 1.2rem; color: var(--primary); }
-    .store-cats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; font-weight: 600; }
-    .store-cats a { color: var(--ink); text-decoration: none; }
-    .store-cats a:hover { color: var(--accent); }
-
-    .header-btns { display: flex; gap: 8px; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       padding: 8px 14px;
-      border-radius: var(--radius);
+      border-radius: 12px;
       font-family: inherit;
       font-weight: 600;
       font-size: 0.86rem;
       cursor: pointer;
     }
+
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    /* Main + Customizer Layout */
-    .workspace {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 18px;
-      margin-top: 18px;
-      align-items: start;
-    }
-    .workspace.hide-panel { grid-template-columns: 1fr; }
-    .workspace.hide-panel .customizer { display: none; }
-
-    /* Live Customizer Panel */
-    .customizer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      position: sticky;
-      top: 76px;
-      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.05);
-    }
-    .customizer h3 { font-size: 1rem; margin-bottom: 12px; }
-    .ctrl { margin-bottom: 14px; font-size: 0.86rem; }
-    .ctrl label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
-    .swatches { display: flex; gap: 8px; }
-    .swatch {
-      width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff;
-      box-shadow: 0 0 0 1px var(--border); cursor: pointer;
-    }
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 0; border-top: 1px solid var(--border); font-size: 0.86rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(120deg, var(--primary) 0%, #0f172a 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 36px 28px;
-      margin-bottom: 18px;
-    }
-    .hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin-bottom: 8px; }
-    .hero p { color: rgba(255,255,255,0.88); max-width: 600px; margin-bottom: 18px; }
-
-    /* Creative Strip (Toggleable) */
-    .creative-box {
-      background: var(--primary-soft);
-      border: 1px solid rgba(22, 163, 74, 0.28);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .creative-box.hidden { display: none; }
-
-    /* Salla Product Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .p-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .p-img {
-      height: 140px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .p-body { padding: 14px; }
-    .p-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
-    .p-sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 12px; }
-    .p-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
-    .p-price { font-weight: 700; color: var(--primary); }
-
-    /* Mini Trap Widget (Toggleable) */
-    .trap-card {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
       padding: 20px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-      align-items: center;
     }
-    .trap-card.hidden { display: none; }
-    .word-box {
-      background: var(--bg);
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h2 { font-size: 1.12rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .preview-box {
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      text-align: center;
+      background: #f8fafc;
+      margin-top: 10px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Footer */
-    .salla-footer {
-      margin-top: 32px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
+    .preview-box.dark {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #1e293b;
     }
 
-    @media (max-width: 960px) {
-      .workspace, .grid-3, .trap-card { grid-template-columns: 1fr; }
-      .customizer { position: static; }
+    .upsell {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px dashed var(--accent);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .upsell.show { display: flex; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      margin: 10px 0;
+    }
+
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .step {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .steps-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="salla-top" id="announcementBar">
-    ملف «دليلك إلى اختبار الدولينجو» • تسليم فوري عبر سلة
-  </div>
-
-  <header class="salla-header">
-    <div class="container header-row">
-      <div class="store-brand" id="storeTitle">FLUENCY</div>
-      <nav class="store-cats">
-        <a href="#products">الرئيسية</a>
-        <a href="#products">اختبار الدولينجو</a>
-        <a href="#products">المصادر</a>
-        <a href="#products">الإهداء</a>
-      </nav>
-      <div class="header-btns">
-        <button class="btn" onclick="togglePanel()">لوحة التعديل</button>
-        <button class="btn btn-primary" onclick="alert('جاهز للربط مع سلة')">السلة (<span id="cartN">0</span>)</button>
+  <header class="bar">
+    <div class="container bar-row">
+      <strong>FLUENCY • أفكار إضافية لمتجر سلة</strong>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="muted" id="bagStatus">السلة: 0 ر.س</span>
+        <button class="btn btn-primary" onclick="addGuide()">إضافة الدليل • 59 ر.س</button>
       </div>
     </div>
   </header>
 
-  <div class="container workspace" id="workspace">
-    <main>
-      <section class="hero">
-        <h1 id="heroTitle">دليلك إلى اختبار الدولينجو</h1>
-        <p id="heroDesc">واجهة متجر سلة الكلاسيكية بعد إضافة لمسات تفاعلية تساعد الطالب يختار بثقة ويشتري بسرعة.</p>
-        <button class="btn" style="background:#fff; color:var(--primary); font-weight:700;" onclick="addCart()">
-          أضف للسلة • 59 ر.س
-        </button>
-      </section>
-
-      <!-- Creative Strip 1: Quick Goal Matcher -->
-      <section class="creative-box" id="creativeMatcher">
-        <div>
-          <strong style="color:var(--primary);">فكرة كرييتف: مطابقة الدرجة السريعة</strong>
-          <div style="font-size:0.88rem; color:var(--muted);" id="matcherText">الهدف 125 ← التركيز على القوالب الجاهزة والمفردات.</div>
+  <main class="container">
+    <div class="grid-2">
+      <!-- 1. Audio Anxiety -->
+      <section class="card">
+        <span class="tag">فكرة إضافية • كسر رهبة التحدث</span>
+        <h2>مقياس قلق التحدث في الدولينجو</h2>
+        <p class="muted">اختر اللحظة التي يعلق فيها لسانك لتظهر لك صياغة افتتاحية من الدليل.</p>
+        <div class="chips" id="speakChips">
+          <button class="chip active" data-line='"To start with, this scene centers on..."'>أول 3 ثوانٍ</button>
+          <button class="chip" data-line='"Looking closer at the background, we can notice..."'>وصف التفاصيل</button>
+          <button class="chip" data-line='"Overall, it reflects a practical shift in..."'>الختام السريع</button>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <input type="range" min="100" max="150" step="5" value="125" oninput="updateMatcher(this.value)" />
-          <strong id="matcherVal">125</strong>
+        <div class="preview-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <code id="speakLine">"To start with, this scene centers on..."</code>
+          <button class="btn" onclick="copyLine()">نسخ</button>
         </div>
       </section>
 
-      <!-- Salla Products -->
-      <section class="grid-3" id="products">
-        <article class="p-card">
-          <div class="p-img">
-            <span style="font-size:0.75rem; opacity:0.85;">الأكثر مبيعاً</span>
-            <strong>دليلك إلى اختبار الدولينجو</strong>
-          </div>
-          <div class="p-body">
-            <div class="p-title">دليلك إلى اختبار الدولينجو</div>
-            <div class="p-sub">قوالب جاهزة، خطة مراجعة، وتنبيهات اعتماد الاختبار.</div>
-            <div class="p-foot">
-              <span class="p-price">59 ر.س</span>
-              <button class="btn btn-primary" onclick="addCart()">أضف</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="p-card">
-          <div class="p-img" style="background:linear-gradient(135deg,#0f172a,#334155);">
-            <span style="font-size:0.75rem; opacity:0.85;">مجاني</span>
-            <strong>مصادر تطوير الإنجليزي</strong>
-          </div>
-          <div class="p-body">
-            <div class="p-title">ملف مصادر تطوير الإنجليزي</div>
-            <div class="p-sub">منصات وأدوات للاستماع والقراءة والتحدث.</div>
-            <div class="p-foot">
-              <span class="p-price">مجاني</span>
-              <button class="btn btn-primary" onclick="addCart()">أضف</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="p-card">
-          <div class="p-img" style="background:linear-gradient(135deg,#065f46,#0d9488);">
-            <span style="font-size:0.75rem; opacity:0.85;">إهداء</span>
-            <strong>إهداء ملف الدولينجو</strong>
-          </div>
-          <div class="p-body">
-            <div class="p-title">بطاقة إهداء «دليلك إلى الدولينجو»</div>
-            <div class="p-sub">إهداء رقمي جاهز لصديق يستعد للاختبار.</div>
-            <div class="p-foot">
-              <span class="p-price">65 ر.س</span>
-              <button class="btn btn-primary" onclick="addCart()">أضف</button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Creative Strip 2: Word Trap -->
-      <section class="trap-card" id="creativeTrap">
-        <div>
-          <strong style="color:var(--primary); font-size:1.05rem;">فكرة كرييتف: فخ الكلمات داخل المتجر</strong>
-          <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;">
-            يختبر العميل نفسه في ثوانٍ قبل الشراء، فيحس بقيمة القوالب والمفردات المنظمة.
+      <!-- 2. Dark Reader Peek -->
+      <section class="card">
+        <span class="tag">فكرة إضافية • معاينة القراءة</span>
+        <h2>جرّب وضوح الملف على الجوال والآيباد</h2>
+        <p class="muted">تبديل سريع بين الوضع الفاتح والداكن لمعاينة راحة العين قبل الشراء.</p>
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="document.getElementById('readerBox').classList.toggle('dark')">تبديل وضع القراءة</button>
+        </div>
+        <div class="preview-box" id="readerBox">
+          <strong>الفصل 3: قوالب الكتابة السريعة</strong>
+          <p style="font-size:0.88rem; margin-top:4px;">
+            هياكل مرنة تحفظ لك الوقت وتمنع التكرار دون الاعتماد على نصوص محفوظة جامدة.
           </p>
         </div>
-        <div class="word-box">
-          <div style="font-size:1.45rem; font-weight:700; margin-bottom:10px;" id="trapW">ambiguous</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <button class="btn btn-primary" onclick="checkW(true)">حقيقية</button>
-            <button class="btn" onclick="checkW(false)">وهمية</button>
-          </div>
-          <div id="trapRes" style="margin-top:8px; font-size:0.84rem; font-weight:600; min-height:20px;"></div>
+      </section>
+
+      <!-- 3. Gift Note Live -->
+      <section class="card">
+        <span class="tag">فكرة إضافية • تخصيص الإهداء</span>
+        <h2>معاينة بطاقة إهداء «دليلك إلى الدولينجو»</h2>
+        <input type="text" id="giftInput" placeholder="اكتب عبارة الإهداء هنا..." value="بالتوفيق في اختبارك، خطوة وتعديها!" oninput="updateGift()" />
+        <div class="preview-box">
+          <small class="muted">شكل الإهداء للعميل:</small>
+          <div style="font-weight:700; margin-top:4px;" id="giftPreview">بالتوفيق في اختبارك، خطوة وتعديها!</div>
         </div>
       </section>
-    </main>
 
-    <!-- Live Customizer (Salla Theme Editor Feel) -->
-    <aside class="customizer">
-      <h3>تعديل الواجهة مباشرة</h3>
-
-      <div class="ctrl">
-        <label>لون الهوية</label>
-        <div class="swatches">
-          <button class="swatch" style="background:#14532d;" onclick="setPalette('#14532d','#f0fdf4','#16a34a')"></button>
-          <button class="swatch" style="background:#0f172a;" onclick="setPalette('#0f172a','#f1f5f9','#0284c7')"></button>
-          <button class="swatch" style="background:#6d28d9;" onclick="setPalette('#6d28d9','#f5f3ff','#7c3aed')"></button>
-          <button class="swatch" style="background:#9a3412;" onclick="setPalette('#9a3412','#fff7ed','#ea580c')"></button>
+      <!-- 4. Soft Upsell + 3 Steps -->
+      <section class="card">
+        <span class="tag">فكرة إضافية • ترقية ناعمة + وضوح ما بعد الشراء</span>
+        <h2>ماذا يحدث بعد الضغط على «أضف للسلة»؟</h2>
+        <div class="steps-3">
+          <div class="step"><strong>1. تحميل فوري</strong><div class="muted">يفتح PDF مباشرة</div></div>
+          <div class="step"><strong>2. اختيار المسار</strong><div class="muted">قوالب أو خطة</div></div>
+          <div class="step"><strong>3. تطبيق سريع</strong><div class="muted">قبل موعد الاختبار</div></div>
         </div>
-      </div>
-
-      <div class="ctrl">
-        <label>استدارة الزوايا</label>
-        <input type="range" min="4" max="26" value="14" oninput="document.documentElement.style.setProperty('--radius', this.value+'px')" />
-      </div>
-
-      <div class="ctrl">
-        <label>الخط</label>
-        <select class="btn" style="width:100%;" onchange="document.documentElement.style.setProperty('--font', this.value)">
-          <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
-          <option value="'Readex Pro', sans-serif">Readex Pro</option>
-        </select>
-      </div>
-
-      <div class="toggle-row">
-        <span>مطابقة الدرجة السريعة</span>
-        <input type="checkbox" checked onchange="document.getElementById('creativeMatcher').classList.toggle('hidden', !this.checked)" />
-      </div>
-
-      <div class="toggle-row">
-        <span>لعبة فخ الكلمات</span>
-        <input type="checkbox" checked onchange="document.getElementById('creativeTrap').classList.toggle('hidden', !this.checked)" />
-      </div>
-
-      <div class="toggle-row">
-        <span>الشريط العلوي</span>
-        <input type="checkbox" checked onchange="document.getElementById('announcementBar').style.display = this.checked ? 'block' : 'none'" />
-      </div>
-    </aside>
-  </div>
-
-  <footer class="salla-footer">
-    <div class="container">FLUENCY • نموذج تعديل واجهة سلة بملف واحد</div>
-  </footer>
+        <div class="upsell" id="upsellBox">
+          <span>تمت إضافة الدليل — هل ترغب بإضافة <strong>بطاقة إهداء</strong>؟</span>
+          <button class="btn btn-primary" onclick="addGift()">أضف الإهداء +35 ر.س</button>
+        </div>
+      </section>
+    </div>
+  </main>
 
   <script>
-    let cartN = 0;
-    function addCart() {
-      cartN++;
-      document.getElementById('cartN').textContent = cartN;
+    let total = 0;
+
+    function renderBag() {
+      document.getElementById('bagStatus').textContent = `السلة: ${total} ر.س`;
     }
 
-    function togglePanel() {
-      document.getElementById('workspace').classList.toggle('hide-panel');
+    function addGuide() {
+      total += 59;
+      renderBag();
+      document.getElementById('upsellBox').classList.add('show');
     }
 
-    function setPalette(primary, soft, accent) {
-      const r = document.documentElement.style;
-      r.setProperty('--primary', primary);
-      r.setProperty('--primary-soft', soft);
-      r.setProperty('--accent', accent);
+    function addGift() {
+      total += 35;
+      renderBag();
     }
 
-    function updateMatcher(v) {
-      document.getElementById('matcherVal').textContent = v;
-      document.getElementById('matcherText').textContent =
-        v >= 135 ? `الهدف ${v} ← تركيز مضاعف على المفردات والربط.` : `الهدف ${v} ← التركيز على القوالب الجاهزة والمفردات.`;
+    document.querySelectorAll('#speakChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#speakChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('speakLine').textContent = btn.dataset.line;
+      });
+    });
+
+    function copyLine() {
+      const txt = document.getElementById('speakLine').textContent;
+      navigator.clipboard?.writeText(txt);
+      alert('تم نسخ الصياغة');
     }
 
-    const bank = [{ w: 'ambiguous', real: true }, { w: 'gloribund', real: false }, { w: 'mitigate', real: true }];
-    let idx = 0;
-    function checkW(c) {
-      const cur = bank[idx % bank.length];
-      const res = document.getElementById('trapRes');
-      res.style.color = c === cur.real ? '#16a34a' : '#dc2626';
-      res.textContent = c === cur.real ? 'صحيح!' : (cur.real ? 'كلمة حقيقية' : 'كلمة وهمية');
-      idx++;
-      setTimeout(() => { document.getElementById('trapW').textContent = bank[idx % bank.length].w; }, 1000);
+    function updateGift() {
+      const v = document.getElementById('giftInput').value.trim();
+      document.getElementById('giftPreview').textContent = v || 'إهداء رقمي: دليلك إلى اختبار الدولينجو';
     }
   </script>
 </body>
