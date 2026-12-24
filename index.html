@@ -3,234 +3,574 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قمرة 2027 — لمار الرحيلي</title>
+  <title>قمرتي 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Cairo:wght@400;600;700&family=Figtree:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cairo:wght@400;600;700&family=Figtree:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf6f8;
-      --bg-2: #f7e8ee;
-      --card: rgba(255, 255, 255, 0.8);
-      --ink: #2b1d24;
-      --muted: #7a5c69;
-      --line: rgba(168, 92, 124, 0.16);
-      --rose: #c96b92;
-      --rose-soft: rgba(201, 107, 146, 0.14);
-      --radius: 24px;
+      --bg: #fdf5f7;
+      --bg-grad: linear-gradient(145deg, #fff8fa 0%, #f8e8ef 52%, #f4e6ec 100%);
+      --sidebar: rgba(255, 255, 255, 0.72);
+      --card: rgba(255, 255, 255, 0.84);
+      --ink: #2c1b23;
+      --muted: #846573;
+      --line: rgba(185, 118, 146, 0.18);
+      --rose: #c7648d;
+      --rose-deep: #a44970;
+      --rose-soft: rgba(199, 100, 141, 0.12);
+      --blush: #f6dce7;
+      --cream: #fff9f5;
+      --shadow: 0 14px 40px rgba(154, 88, 118, 0.08);
+      --radius: 26px;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Tajawal", "Figtree", "Cairo", sans-serif;
       color: var(--ink);
-      min-height: 100vh;
       background:
-        radial-gradient(circle at 10% 10%, rgba(235, 168, 195, 0.36), transparent 42%),
-        radial-gradient(circle at 90% 15%, rgba(243, 213, 200, 0.45), transparent 45%),
-        linear-gradient(180deg, var(--bg), var(--bg-2));
+        radial-gradient(circle at 8% 12%, rgba(244, 194, 215, 0.55), transparent 38%),
+        radial-gradient(circle at 92% 8%, rgba(252, 224, 211, 0.6), transparent 40%),
+        var(--bg-grad);
     }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 70px; }
-    .top {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 20px 24px; border-radius: var(--radius); background: var(--card);
-      backdrop-filter: blur(18px); border: 1px solid var(--line); margin-bottom: 18px;
+
+    .shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+      max-width: 1420px;
+      margin: 0 auto;
     }
-    .title { margin: 0; font-family: "Bodoni Moda", "Cairo", serif; font-size: 1.65rem; }
-    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
-    .xp-box {
-      background: var(--rose-soft); color: var(--rose); padding: 10px 18px;
-      border-radius: 999px; font-weight: 700; border: 1px solid var(--line);
+
+    /* الشريط الجانبي المطابق لتصميم Cockpit */
+    .sidebar {
+      background: var(--sidebar);
+      backdrop-filter: blur(22px);
+      border-left: 1px solid var(--line);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
-    .nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
-    .nav button {
-      border: 1px solid var(--line); background: var(--card); color: var(--muted);
-      padding: 10px 16px; border-radius: 999px; font-family: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+
+    .brand {
+      padding: 6px 10px 16px;
+      border-bottom: 1px solid var(--line);
     }
-    .nav button.active { background: var(--rose); color: #fff; border-color: var(--rose); }
-    .section { display: none; }
-    .section.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+    .brand .en {
+      font-family: "Bodoni Moda", serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    .brand h1 {
+      margin: 4px 0 2px;
+      font-family: "Bodoni Moda", "Cairo", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .menu button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-radius: 16px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s ease;
+    }
+
+    .menu button:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+    }
+
+    .menu button.active {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(199, 100, 141, 0.28);
+    }
+
+    .xp-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .xp-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 8px;
+    }
+
+    .xp-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--blush);
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), #e495b5);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* المحتوى الرئيسي */
+    .main {
+      padding: 30px 28px 60px;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-family: "Bodoni Moda", "Cairo", serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .date-chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
     .card {
-      background: var(--card); backdrop-filter: blur(16px); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 20px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
-    .card h3 { margin: 0 0 12px; font-family: "Bodoni Moda", "Cairo", serif; font-size: 1.15rem; }
-    .metric { font-size: 1.85rem; font-weight: 700; color: var(--rose); margin-bottom: 10px; }
-    .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-family: "Bodoni Moda", "Cairo", serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .kpi {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin: 4px 0;
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
     input, select, textarea {
-      width: 100%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.92);
-      color: var(--ink); border-radius: 14px; padding: 10px 12px; font-family: inherit;
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
     }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rose);
+    }
+
     .btn {
-      border: none; background: var(--rose); color: #fff; padding: 10px 16px;
-      border-radius: 14px; font-family: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
     }
-    .btn.soft { background: var(--rose-soft); color: var(--rose); }
-    ul.list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-    .li {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--line);
+
+    .btn:hover { background: var(--rose-deep); }
+
+    .btn.soft {
+      background: var(--rose-soft);
+      color: var(--rose-deep);
     }
-    .li label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
-    .done { text-decoration: line-through; opacity: 0.55; }
-    .pill { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose); font-weight: 600; }
+
+    ul.list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+    }
+
+    .item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .done { text-decoration: line-through; opacity: 0.52; }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     #stage3d {
-      width: 100%; height: 280px; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--line); background: radial-gradient(circle at 50% 35%, #fff5f8, #f4dce5);
+      width: 100%;
+      height: 290px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 35%, #fff6f9 0%, #f3d7e3 100%);
     }
-    .hint { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mood-tile {
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fff, #fbe9f1);
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .toast {
-      position: fixed; bottom: 20px; left: 20px; background: var(--ink); color: #fff;
-      padding: 10px 16px; border-radius: 12px; opacity: 0; transform: translateY(8px); transition: 0.25s ease; pointer-events: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      pointer-events: none;
+      z-index: 99;
     }
+
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-left: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+      .menu button { white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <div>
-        <h1 class="title">قمرة 2027 — لمار</h1>
-        <p class="sub">أكاديمية سبيان • وتيرة • متاجر سلة • لوحة 3D تفاعلية</p>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="en">Mon Cockpit</div>
+        <h1>قمرتي 2027</h1>
+        <p>لوحة حياتك وأعمالك</p>
       </div>
-      <div class="xp-box">المستوى <span id="lvl">1</span> • <span id="xp">0</span> XP</div>
-    </header>
 
-    <nav class="nav" id="nav">
-      <button class="active" data-sec="cockpit">القمرة</button>
-      <button data-sec="business">الأعمال</button>
-      <button data-sec="body">الجسم</button>
-      <button data-sec="week">الأسبوع</button>
-      <button data-sec="dreams">أحلام 2027</button>
-      <button data-sec="notes">الملاحظات</button>
-      <button data-sec="settings">الإعدادات</button>
-    </nav>
+      <nav class="menu" id="menu">
+        <button class="active" data-tab="cockpit" data-title="القمرة">القمرة</button>
+        <button data-tab="business" data-title="الأعمال">الأعمال</button>
+        <button data-tab="body" data-title="الجسم">الجسم</button>
+        <button data-tab="week" data-title="الأسبوع">الأسبوع</button>
+        <button data-tab="dreams" data-title="أحلام 2027">أحلام 2027</button>
+        <button data-tab="coaches" data-title="المدربون">المدربون</button>
+        <button data-tab="notes" data-title="الملاحظات">الملاحظات</button>
+        <button data-tab="settings" data-title="الإعدادات">الإعدادات</button>
+      </nav>
 
-    <section id="cockpit" class="section active">
-      <div class="grid">
-        <div class="card">
-          <h3>مهام اليوم</h3>
-          <div class="metric" id="taskStat">0 / 0</div>
-          <div class="row">
-            <input id="taskIn" placeholder="مهمة جديدة (مثال: مراجعة متجر أديب)" />
-            <button class="btn" id="addTask">إضافة</button>
-          </div>
-          <ul class="list" id="taskList"></ul>
+      <div class="xp-card">
+        <div class="xp-top">
+          <span>المستوى <span id="lvl">1</span></span>
+          <span><span id="xp">0</span> XP</span>
         </div>
-
-        <div class="card">
-          <h3>الميزانية والحسابات</h3>
-          <div class="metric" id="balance">0 ر.س</div>
-          <div class="row">
-            <input id="txName" placeholder="البند (باقة سلة / اشتراك)" />
-            <input id="txAmt" type="number" placeholder="المبلغ" style="max-width:105px" />
-            <select id="txKind" style="max-width:100px">
-              <option value="in">دخل</option>
-              <option value="out">مصروف</option>
-            </select>
-            <button class="btn" id="addTx">حفظ</button>
-          </div>
-          <ul class="list" id="txList"></ul>
-        </div>
-
-        <div class="card">
-          <h3>المشهد ثلاثي الأبعاد (3D)</h3>
-          <div id="stage3d"></div>
-          <div class="hint" id="modelHint">اسحبي بالماوس لتدوير المجسم • أو ارفعي ملف GLB/GLTF من جهازك</div>
-          <div class="row">
-            <button class="btn soft" id="pickGlb">رفع نموذج 3D</button>
-            <button class="btn soft" id="reset3d">إعادة الافتراضي</button>
-            <button class="btn" id="saveBackup">نسخة احتياطية</button>
-            <input type="file" id="glbInput" accept=".glb,.gltf" hidden />
-          </div>
-        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
       </div>
-    </section>
+    </aside>
 
-    <section id="business" class="section">
-      <div class="grid">
+    <main class="main">
+      <header class="hero">
+        <div>
+          <h2 id="pageTitle">القمرة</h2>
+          <p>ملخص يومك، مشاريعك، ميزانيتك، والمشهد ثلاثي الأبعاد</p>
+        </div>
+        <div class="date-chip" id="todayLabel"></div>
+      </header>
+
+      <!-- القمرة -->
+      <section id="cockpit" class="panel active">
+        <div class="grid-3">
+          <div class="card">
+            <div class="kpi-label">المهام المنجزة</div>
+            <div class="kpi" id="kpiTasks">0 / 0</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">صافي الميزانية</div>
+            <div class="kpi" id="kpiBalance">0 ر.س</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">الماء اليومي</div>
+            <div class="kpi" id="kpiWater">0 / 8</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>مهام اليوم</h3>
+            <div class="row">
+              <input id="taskIn" placeholder="أضيفي مهمة جديدة..." />
+              <button class="btn" id="addTask">إضافة</button>
+            </div>
+            <ul class="list" id="taskList"></ul>
+          </div>
+
+          <div class="card">
+            <h3>المجسم ثلاثي الأبعاد (3D)</h3>
+            <div id="stage3d"></div>
+            <div class="hint" id="modelHint">اسحبي بالماوس للتدوير • يدعم رفع ملفات GLB/GLTF عبر GLTFLoader.js</div>
+            <div class="row">
+              <button class="btn soft" id="pickGlb">رفع نموذج GLB</button>
+              <button class="btn soft" id="reset3d">الافتراضي</button>
+              <button class="btn" id="backupBtn">نسخة احتياطية</button>
+              <input type="file" id="glbInput" accept=".glb,.gltf" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأعمال -->
+      <section id="business" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>الميزانية والمحاسبة</h3>
+            <div class="row">
+              <input id="txName" placeholder="البند (مشروع / اشتراك / عميل)" />
+              <input id="txAmt" type="number" placeholder="المبلغ" style="max-width:110px" />
+              <select id="txKind" style="max-width:105px">
+                <option value="in">دخل</option>
+                <option value="out">مصروف</option>
+              </select>
+              <button class="btn" id="addTx">حفظ</button>
+            </div>
+            <ul class="list" id="txList"></ul>
+          </div>
+
+          <div class="card">
+            <h3>لوحة الأعمال والتوريد</h3>
+            <p class="kpi-label">تابعي مشاريعك، منتجاتك، وحالات الطلبات في مكان واحد.</p>
+            <ul class="list">
+              <li class="item"><span>إطلاق الهوية والمتجر</span><span class="badge">قيد التنفيذ</span></li>
+              <li class="item"><span>محتوى التسويق والبنرات</span><span class="badge">جاهز</span></li>
+              <li class="item"><span>التوريد والربط اللوجستي</span><span class="badge">مخطط</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- الجسم -->
+      <section id="body" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>الماء والنشاط</h3>
+            <div class="kpi"><span id="waterVal">0</span> / 8 أكواب</div>
+            <div class="row">
+              <button class="btn" id="wPlus">+ كوب ماء</button>
+              <button class="btn soft" id="wReset">تصفير</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>العادات والفيتامينات</h3>
+            <ul class="list">
+              <li class="item"><label><input type="checkbox" data-v="iron" /> الحديد</label><span class="badge">+15 XP</span></li>
+              <li class="item"><label><input type="checkbox" data-v="d" /> فيتامين د</label><span class="badge">+15 XP</span></li>
+              <li class="item"><label><input type="checkbox" data-v="col" /> الكولاجين</label><span class="badge">+15 XP</span></li>
+              <li class="item"><label><input type="checkbox" data-v="walk" /> تمرين أو مشي</label><span class="badge">+20 XP</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأسبوع -->
+      <section id="week" class="panel">
         <div class="card">
-          <h3>مشاريعك وعملاؤك</h3>
+          <h3>الجدول الأسبوعي</h3>
           <ul class="list">
-            <li class="li"><span>lamar.sayan.pro</span><span class="pill">أكاديمية</span></li>
-            <li class="li"><span>وتيرة (wateerah.vercel.app)</span><span class="pill">منتج</span></li>
-            <li class="li"><span>أديب (saifparfums.com)</span><span class="pill">سلة</span></li>
-            <li class="li"><span>القوين للعود &amp; الدانة</span><span class="pill">هوية</span></li>
+            <li class="item"><span>السبت – الأحد</span><span class="badge">تخطيط وبناء المشاريع</span></li>
+            <li class="item"><span>الاثنين – الأربعاء</span><span class="badge">تنفيذ وتسليم العملاء</span></li>
+            <li class="item"><span>الخميس – الجمعة</span><span class="badge">مراجعة مالية وراحة</span></li>
           </ul>
         </div>
+      </section>
+
+      <!-- أحلام 2027 -->
+      <section id="dreams" class="panel">
         <div class="card">
-          <h3>الباقات والمدفوعات</h3>
-          <p class="sub">وثيقة العمل الحر • مدى، فيزا، stc bank، تابي، تمارا</p>
+          <h3>لوحة الرؤية وأحلام 2027</h3>
           <div class="row">
-            <span class="pill">350 ر.س</span>
-            <span class="pill">550 ر.س</span>
-            <span class="pill">1,200 ر.س</span>
+            <input id="dreamIn" placeholder="أضيفي حلماً أو هدفاً لعام 2027..." />
+            <button class="btn" id="addDream">إضافة</button>
+          </div>
+          <div class="mood-grid" id="dreamGrid"></div>
+        </div>
+      </section>
+
+      <!-- المدربون -->
+      <section id="coaches" class="panel">
+        <div class="grid-3">
+          <div class="card"><h3>مدربة الأعمال</h3><p class="kpi-label">تنظيم الباقات، التسعير، ومضاعفة الدخل الشهري.</p></div>
+          <div class="card"><h3>مدربة اللياقة</h3><p class="kpi-label">جدول تمارين مرن، شرب الماء، والالتزام اليومي.</p></div>
+          <div class="card"><h3>مدربة التوازن</h3><p class="kpi-label">مراجعة العادات، النوم، وتقليل التشتت.</p></div>
+        </div>
+      </section>
+
+      <!-- الملاحظات -->
+      <section id="notes" class="panel">
+        <div class="card">
+          <h3>الملاحظات اليومية</h3>
+          <textarea id="notesArea" rows="9" placeholder="دوّني أفكارك وملاحظاتك هنا..."></textarea>
+        </div>
+      </section>
+
+      <!-- الإعدادات -->
+      <section id="settings" class="panel">
+        <div class="card">
+          <h3>البيانات والنسخ الاحتياطي</h3>
+          <p class="kpi-label">تُحفظ بياناتك تلقائياً في المتصفح (localStorage) ويمكنك تصديرها أو استيرادها.</p>
+          <div class="row">
+            <button class="btn" id="exportBtn">تصدير JSON</button>
+            <button class="btn soft" id="importBtn">استيراد JSON</button>
+            <button class="btn soft" id="clearBtn">إعادة ضبط</button>
+            <input type="file" id="importFile" accept="application/json" hidden />
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="body" class="section">
-      <div class="grid">
-        <div class="card">
-          <h3>الماء اليومي</h3>
-          <div class="metric"><span id="water">0</span> / 8 أكواب</div>
-          <div class="row">
-            <button class="btn" id="wPlus">+ كوب</button>
-            <button class="btn soft" id="wReset">تصفير</button>
-          </div>
-        </div>
-        <div class="card">
-          <h3>الفيتامينات</h3>
-          <ul class="list">
-            <li class="li"><label><input type="checkbox" data-v="iron" /> حديد</label><span class="pill">+15 XP</span></li>
-            <li class="li"><label><input type="checkbox" data-v="d" /> فيتامين د</label><span class="pill">+15 XP</span></li>
-            <li class="li"><label><input type="checkbox" data-v="col" /> كولاجين</label><span class="pill">+15 XP</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="week" class="section">
-      <div class="card">
-        <h3>الجدول الأسبوعي</h3>
-        <ul class="list">
-          <li class="li"><span>السبت – الأحد</span><span class="pill">تطوير وتيرة والدروس</span></li>
-          <li class="li"><span>الاثنين – الأربعاء</span><span class="pill">متاجر سلة والبنرات</span></li>
-          <li class="li"><span>الخميس – الجمعة</span><span class="pill">مراجعة مالية وراحة</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="dreams" class="section">
-      <div class="card">
-        <h3>أحلام 2027</h3>
-        <div class="row">
-          <input id="dreamIn" placeholder="أضف هدفاً لعام 2027" />
-          <button class="btn" id="addDream">إضافة</button>
-        </div>
-        <ul class="list" id="dreamList"></ul>
-      </div>
-    </section>
-
-    <section id="notes" class="section">
-      <div class="card">
-        <h3>الملاحظات</h3>
-        <textarea id="notes" rows="7" placeholder="اكتبي ملاحظاتك هنا..."></textarea>
-      </div>
-    </section>
-
-    <section id="settings" class="section">
-      <div class="card">
-        <h3>البيانات والنسخ الاحتياطي</h3>
-        <div class="row">
-          <button class="btn" id="exportJson">تصدير JSON</button>
-          <button class="btn soft" id="importJson">استيراد JSON</button>
-          <input type="file" id="jsonFile" accept="application/json" hidden />
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -238,137 +578,181 @@
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="./GLTFLoader.js"></script>
   <script>
-    const KEY = "cockpit_2027_rose_lamar";
-    const initial = {
-      xp: 0, water: 0, notes: "",
+    const KEY = "mon_cockpit_2027_ar_v1";
+    const defaults = {
+      xp: 0,
+      water: 0,
+      notes: "",
       tasks: [
-        { id: 1, title: "مراجعة واجهة متجر أديب", done: false },
-        { id: 2, title: "رفع درس جديد في lamar.sayan.pro", done: false }
+        { id: 1, title: "مراجعة أولويات الأسبوع", done: false },
+        { id: 2, title: "تحديث لوحة الرؤية 2027", done: false }
       ],
       txs: [],
       dreams: [
-        { id: 1, title: "توسيع مشتركين وتيرة", pct: 45 },
-        { id: 2, title: "إطلاق منصة التدريب المستقلة", pct: 25 }
+        { id: 1, title: "استقرار مالي ونمو الأعمال", tag: "الأعمال" },
+        { id: 2, title: "روتين صحة ولياقة ثابت", tag: "الجسم" }
       ],
-      v: { iron: false, d: false, col: false }
+      v: { iron: false, d: false, col: false, walk: false }
     };
 
-    let db = (() => {
-      try { return { ...initial, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
-      catch { return structuredClone(initial); }
+    let state = (() => {
+      try { return { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+      catch { return structuredClone(defaults); }
     })();
 
-    const save = () => localStorage.setItem(KEY, JSON.stringify(db));
-    const notify = (m) => {
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+    const notify = (msg) => {
       const t = document.getElementById("toast");
-      t.textContent = m; t.classList.add("show");
+      t.textContent = msg;
+      t.classList.add("show");
       clearTimeout(window.__t);
       window.__t = setTimeout(() => t.classList.remove("show"), 2200);
     };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function backup() {
       save();
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `cockpit-2027-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click(); URL.revokeObjectURL(url);
+      a.download = `cockpit-2027-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
       notify("تم تحميل النسخة الاحتياطية");
     }
 
-    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
     function render() {
-      document.getElementById("xp").textContent = db.xp;
-      document.getElementById("lvl").textContent = Math.floor(db.xp / 100) + 1;
-      document.getElementById("water").textContent = db.water;
-      document.getElementById("notes").value = db.notes || "";
+      const lvl = Math.floor(state.xp / 100) + 1;
+      const pct = state.xp % 100;
+      document.getElementById("xp").textContent = state.xp;
+      document.getElementById("lvl").textContent = lvl;
+      document.getElementById("xpFill").style.width = pct + "%";
+      document.getElementById("waterVal").textContent = state.water;
+      document.getElementById("kpiWater").textContent = `${state.water} / 8`;
+      document.getElementById("notesArea").value = state.notes || "";
 
-      const tl = document.getElementById("taskList"); tl.innerHTML = "";
+      const tl = document.getElementById("taskList");
+      tl.innerHTML = "";
       let done = 0;
-      db.tasks.forEach((t) => {
+      state.tasks.forEach((t) => {
         if (t.done) done++;
-        const li = document.createElement("li"); li.className = "li";
+        const li = document.createElement("li");
+        li.className = "item";
         li.innerHTML = `<label><input type="checkbox" ${t.done ? "checked" : ""}/><span class="${t.done ? "done" : ""}">${esc(t.title)}</span></label><button class="btn soft" style="padding:4px 10px">حذف</button>`;
-        li.querySelector("input").onchange = () => { t.done = !t.done; db.xp = Math.max(0, db.xp + (t.done ? 20 : -20)); save(); render(); };
-        li.querySelector("button").onclick = () => { db.tasks = db.tasks.filter((x) => x.id !== t.id); save(); render(); };
+        li.querySelector("input").onchange = () => {
+          t.done = !t.done;
+          state.xp = Math.max(0, state.xp + (t.done ? 20 : -20));
+          save(); render();
+        };
+        li.querySelector("button").onclick = () => {
+          state.tasks = state.tasks.filter((x) => x.id !== t.id);
+          save(); render();
+        };
         tl.appendChild(li);
       });
-      document.getElementById("taskStat").textContent = `${done} / ${db.tasks.length}`;
+      document.getElementById("kpiTasks").textContent = `${done} / ${state.tasks.length}`;
 
-      const txl = document.getElementById("txList"); txl.innerHTML = "";
+      const txl = document.getElementById("txList");
+      txl.innerHTML = "";
       let sum = 0;
-      db.txs.forEach((tx) => {
+      state.txs.forEach((tx) => {
         sum += tx.kind === "in" ? tx.amt : -tx.amt;
-        const li = document.createElement("li"); li.className = "li";
-        li.innerHTML = `<span>${esc(tx.name)}</span><span class="pill">${tx.kind === "in" ? "+" : "-"}${tx.amt} ر.س</span>`;
+        const li = document.createElement("li");
+        li.className = "item";
+        li.innerHTML = `<span>${esc(tx.name)}</span><span class="badge">${tx.kind === "in" ? "+" : "-"}${tx.amt} ر.س</span>`;
         txl.appendChild(li);
       });
-      document.getElementById("balance").textContent = `${sum} ر.س`;
+      document.getElementById("kpiBalance").textContent = `${sum} ر.س`;
 
-      const dl = document.getElementById("dreamList"); dl.innerHTML = "";
-      db.dreams.forEach((d) => {
-        const li = document.createElement("li"); li.className = "li";
-        li.innerHTML = `<span>${esc(d.title)}</span><span class="pill">${d.pct}%</span>`;
-        dl.appendChild(li);
+      const dg = document.getElementById("dreamGrid");
+      dg.innerHTML = "";
+      state.dreams.forEach((d) => {
+        const div = document.createElement("div");
+        div.className = "mood-tile";
+        div.innerHTML = `<strong>${esc(d.title)}</strong><span class="badge" style="width:fit-content">${esc(d.tag || "2027")}</span>`;
+        dg.appendChild(div);
       });
-      document.querySelectorAll("[data-v]").forEach((cb) => { cb.checked = Boolean(db.v?.[cb.dataset.v]); });
+
+      document.querySelectorAll("[data-v]").forEach((cb) => {
+        cb.checked = Boolean(state.v?.[cb.dataset.v]);
+      });
     }
 
-    document.querySelectorAll("#nav button").forEach((b) => {
+    document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
+    document.querySelectorAll("#menu button").forEach((b) => {
       b.onclick = () => {
-        document.querySelectorAll("#nav button").forEach((x) => x.classList.remove("active"));
-        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        document.querySelectorAll("#menu button").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         b.classList.add("active");
-        document.getElementById(b.dataset.sec).classList.add("active");
+        document.getElementById(b.dataset.tab).classList.add("active");
+        document.getElementById("pageTitle").textContent = b.dataset.title;
       };
     });
 
     document.getElementById("addTask").onclick = () => {
-      const i = document.getElementById("taskIn"); if (!i.value.trim()) return;
-      db.tasks.unshift({ id: Date.now(), title: i.value.trim(), done: false }); i.value = ""; save(); render();
+      const i = document.getElementById("taskIn");
+      if (!i.value.trim()) return;
+      state.tasks.unshift({ id: Date.now(), title: i.value.trim(), done: false });
+      i.value = ""; save(); render();
     };
+
     document.getElementById("addTx").onclick = () => {
       const name = document.getElementById("txName").value.trim();
       const amt = Number(document.getElementById("txAmt").value);
       const kind = document.getElementById("txKind").value;
       if (!name || !amt) return;
-      db.txs.unshift({ id: Date.now(), name, amt, kind });
-      document.getElementById("txName").value = ""; document.getElementById("txAmt").value = ""; save(); render();
-    };
-    document.getElementById("addDream").onclick = () => {
-      const i = document.getElementById("dreamIn"); if (!i.value.trim()) return;
-      db.dreams.unshift({ id: Date.now(), title: i.value.trim(), pct: 0 }); i.value = ""; save(); render();
-    };
-    document.getElementById("wPlus").onclick = () => { db.water++; db.xp += 10; save(); render(); };
-    document.getElementById("wReset").onclick = () => { db.water = 0; save(); render(); };
-    document.querySelectorAll("[data-v]").forEach((cb) => {
-      cb.onchange = () => { db.v[cb.dataset.v] = cb.checked; db.xp = Math.max(0, db.xp + (cb.checked ? 15 : -15)); save(); render(); };
-    });
-    document.getElementById("notes").oninput = (e) => { db.notes = e.target.value; save(); };
-    document.getElementById("saveBackup").onclick = backup;
-    document.getElementById("exportJson").onclick = backup;
-    document.getElementById("importJson").onclick = () => document.getElementById("jsonFile").click();
-    document.getElementById("jsonFile").onchange = async (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      try { db = { ...initial, ...JSON.parse(await f.text()) }; save(); render(); notify("تم الاستيراد"); }
-      catch { notify("ملف غير صالح"); }
+      state.txs.unshift({ id: Date.now(), name, amt, kind });
+      document.getElementById("txName").value = "";
+      document.getElementById("txAmt").value = "";
+      save(); render();
     };
 
-    /* مشهد 3D تفاعلي + دعم GLTFLoader */
+    document.getElementById("addDream").onclick = () => {
+      const i = document.getElementById("dreamIn");
+      if (!i.value.trim()) return;
+      state.dreams.unshift({ id: Date.now(), title: i.value.trim(), tag: "2027" });
+      i.value = ""; save(); render();
+    };
+
+    document.getElementById("wPlus").onclick = () => { state.water++; state.xp += 10; save(); render(); };
+    document.getElementById("wReset").onclick = () => { state.water = 0; save(); render(); };
+    document.querySelectorAll("[data-v]").forEach((cb) => {
+      cb.onchange = () => {
+        state.v[cb.dataset.v] = cb.checked;
+        const pts = cb.dataset.v === "walk" ? 20 : 15;
+        state.xp = Math.max(0, state.xp + (cb.checked ? pts : -pts));
+        save(); render();
+      };
+    });
+    document.getElementById("notesArea").oninput = (e) => { state.notes = e.target.value; save(); };
+    document.getElementById("backupBtn").onclick = backup;
+    document.getElementById("exportBtn").onclick = backup;
+    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
+    document.getElementById("importFile").onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try { state = { ...defaults, ...JSON.parse(await f.text()) }; save(); render(); notify("تم استيراد البيانات"); }
+      catch { notify("ملف JSON غير صالح"); }
+    };
+    document.getElementById("clearBtn").onclick = () => {
+      state = structuredClone(defaults); save(); render(); notify("تمت إعادة الضبط");
+    };
+
+    /* مشهد 3D تفاعلي مع دعم GLTFLoader */
     let scene, camera, renderer, activeMesh, defaultGroup;
-    function createDefaultGroup() {
+    function makeDefault() {
       const g = new THREE.Group();
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.95, 1),
-        new THREE.MeshPhysicalMaterial({ color: 0xd97ea5, roughness: 0.25, metalness: 0.12 })
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.88, 36, 36),
+        new THREE.MeshPhysicalMaterial({ color: 0xdf88ad, roughness: 0.22, metalness: 0.1 })
       );
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.03, 16, 90), new THREE.MeshBasicMaterial({ color: 0xc96b92 }));
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.02, 16, 90), new THREE.MeshBasicMaterial({ color: 0xe6a8c2 }));
-      ring1.rotation.x = Math.PI / 3;
-      ring2.rotation.y = Math.PI / 4;
-      g.add(core, ring1, ring2);
+      const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.028, 16, 90), new THREE.MeshBasicMaterial({ color: 0xc7648d }));
+      const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.018, 16, 90), new THREE.MeshBasicMaterial({ color: 0xe6a8c2 }));
+      r1.rotation.x = Math.PI / 3;
+      r2.rotation.y = Math.PI / 4;
+      g.add(sphere, r1, r2);
       return g;
     }
 
@@ -376,7 +760,7 @@
       const box = document.getElementById("stage3d");
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
-      camera.position.z = 3.3;
+      camera.position.z = 3.2;
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(box.clientWidth, box.clientHeight);
       box.appendChild(renderer.domElement);
@@ -386,7 +770,7 @@
       key.position.set(2, 3, 4);
       scene.add(key);
 
-      defaultGroup = createDefaultGroup();
+      defaultGroup = makeDefault();
       activeMesh = defaultGroup;
       scene.add(activeMesh);
 
@@ -430,7 +814,7 @@
       if (activeMesh && activeMesh !== defaultGroup) scene.remove(activeMesh);
       activeMesh = defaultGroup;
       if (!scene.children.includes(activeMesh)) scene.add(activeMesh);
-      document.getElementById("modelHint").textContent = "اسحبي بالماوس لتدوير المجسم • أو ارفعي ملف GLB/GLTF من جهازك";
+      document.getElementById("modelHint").textContent = "اسحبي بالماوس للتدوير • يدعم رفع ملفات GLB/GLTF عبر GLTFLoader.js";
       notify("تمت إعادة المجسم الافتراضي");
     };
 
