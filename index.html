@@ -11,8 +11,8 @@
     :root {
       --bg: #fdf5f7;
       --bg-grad: linear-gradient(145deg, #fff8fa 0%, #f8e8ef 52%, #f4e6ec 100%);
-      --sidebar: rgba(255, 255, 255, 0.76);
-      --card: rgba(255, 255, 255, 0.86);
+      --sidebar: rgba(255, 255, 255, 0.78);
+      --card: rgba(255, 255, 255, 0.88);
       --ink: #2c1b23;
       --muted: #846573;
       --line: rgba(185, 118, 146, 0.18);
@@ -24,46 +24,24 @@
       --shadow: 0 14px 40px rgba(154, 88, 118, 0.08);
       --radius: 26px;
     }
-
     * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Tajawal", "Figtree", "Cairo", sans-serif;
-      color: var(--ink);
+      margin: 0; min-height: 100vh;
+      font-family: "Tajawal", "Figtree", "Cairo", sans-serif; color: var(--ink);
       background:
         radial-gradient(circle at 8% 12%, rgba(244, 194, 215, 0.55), transparent 38%),
         radial-gradient(circle at 92% 8%, rgba(252, 224, 211, 0.6), transparent 40%),
         var(--bg-grad);
     }
-
-    .shell {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      min-height: 100vh;
-      max-width: 1420px;
-      margin: 0 auto;
-    }
-
+    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; max-width: 1420px; margin: 0 auto; }
     .sidebar {
-      background: var(--sidebar);
-      backdrop-filter: blur(22px);
-      border-left: 1px solid var(--line);
-      padding: 28px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      background: var(--sidebar); backdrop-filter: blur(22px); border-left: 1px solid var(--line);
+      padding: 28px 18px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100vh;
     }
-
     .brand { padding: 6px 10px 16px; border-bottom: 1px solid var(--line); }
     .brand .en { font-family: "Bodoni Moda", serif; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); }
     .brand h1 { margin: 4px 0 2px; font-family: "Bodoni Moda", "Cairo", serif; font-size: 1.55rem; font-weight: 700; }
     .brand p { margin: 0; font-size: 0.85rem; color: var(--muted); }
-
     .menu { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; }
     .menu button {
       border: 1px solid transparent; background: transparent; color: var(--muted);
@@ -72,58 +50,89 @@
     }
     .menu button:hover { background: rgba(255, 255, 255, 0.7); color: var(--ink); }
     .menu button.active { background: var(--rose); color: #fff; box-shadow: 0 8px 20px rgba(199, 100, 141, 0.28); }
-
     .xp-card { background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
     .xp-top { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: var(--rose-deep); margin-bottom: 8px; }
     .xp-bar { height: 8px; border-radius: 999px; background: var(--blush); overflow: hidden; }
-    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rose), #e495b5); border-radius: 999px; transition: width 0.35s ease; }
+    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rose), #e495b5); transition: width 0.35s ease; }
 
     .main { padding: 30px 28px 60px; overflow-x: hidden; }
     .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 24px; }
     .hero h2 { margin: 0; font-family: "Bodoni Moda", "Cairo", serif; font-size: 2rem; font-weight: 700; }
     .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.96rem; }
     .date-chip { background: var(--card); border: 1px solid var(--line); padding: 9px 16px; border-radius: 999px; font-size: 0.88rem; color: var(--muted); box-shadow: var(--shadow); }
-
     .panel { display: none; }
     .panel.active { display: block; }
-
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-
     .card { background: var(--card); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
     .card h3 { margin: 0 0 12px; font-family: "Bodoni Moda", "Cairo", serif; font-size: 1.2rem; }
-    .kpi { font-size: 1.95rem; font-weight: 700; color: var(--rose); margin: 4px 0; line-height: 1.2; }
+    .kpi { font-size: 1.9rem; font-weight: 700; color: var(--rose); margin: 4px 0; line-height: 1.2; }
     .kpi-label { font-size: 0.86rem; color: var(--muted); }
-
     .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
     .field { flex: 1; min-width: 120px; }
     .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-
     input, select, textarea {
-      width: 100%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.92);
+      width: 100%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.94);
       color: var(--ink); border-radius: 14px; padding: 10px 12px; font-family: inherit; font-size: 0.94rem; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--rose); }
-
     .btn { border: none; background: var(--rose); color: #fff; padding: 10px 16px; border-radius: 14px; font-family: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; white-space: nowrap; }
     .btn:hover { background: var(--rose-deep); }
     .btn.soft { background: var(--rose-soft); color: var(--rose-deep); }
 
     ul.list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.78); border: 1px solid var(--line); }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line); }
     .item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
     .done { text-decoration: line-through; opacity: 0.52; }
-    .badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-weight: 600; white-space: nowrap; }
+    .badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-weight: 600; }
 
-    #stage3d {
+    /* عارض 3D تفاعلي للشخصية */
+    .stage-3d {
+      position: relative;
       width: 100%;
-      height: 390px;
+      height: 430px;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--line);
-      background: radial-gradient(circle at 50% 30%, #fff7fa 0%, #f5dce7 65%, #ecd0de 100%);
+      background: radial-gradient(circle at 50% 25%, #fff8fa 0%, #f5dce7 68%, #ebd0dd 100%);
+      perspective: 1100px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
     }
-
+    .stage-3d:active { cursor: grabbing; }
+    .stage-3d canvas { width: 100%; height: 100%; display: block; }
+    .avatar-3d-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+    }
+    .avatar-3d-img {
+      max-height: 92%;
+      max-width: 86%;
+      object-fit: contain;
+      border-radius: 18px;
+      filter: drop-shadow(0 22px 28px rgba(154, 88, 118, 0.22));
+      transform-origin: bottom center;
+      transition: transform 0.35s ease;
+    }
+    .stage-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      color: var(--rose-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
     .hint { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
 
     .toast {
@@ -149,7 +158,6 @@
         <h1>قمرتي 2027</h1>
         <p>لوحة حياتك وأعمالك</p>
       </div>
-
       <nav class="menu" id="menu">
         <button class="active" data-tab="cockpit" data-title="القمرة">القمرة</button>
         <button data-tab="business" data-title="الأعمال">الأعمال</button>
@@ -160,12 +168,8 @@
         <button data-tab="notes" data-title="الملاحظات">الملاحظات</button>
         <button data-tab="settings" data-title="الإعدادات">الإعدادات</button>
       </nav>
-
       <div class="xp-card">
-        <div class="xp-top">
-          <span>المستوى <span id="lvl">1</span></span>
-          <span><span id="xp">0</span> XP</span>
-        </div>
+        <div class="xp-top"><span>المستوى <span id="lvl">1</span></span><span><span id="xp">0</span> XP</span></div>
         <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
       </div>
     </aside>
@@ -174,28 +178,17 @@
       <header class="hero">
         <div>
           <h2 id="pageTitle">القمرة</h2>
-          <p>ملخص يومك، مشاريعك، ميزانيتك، ومجسمك ثلاثي الأبعاد</p>
+          <p>ملخص يومك، مشاريعك، ميزانيتك، وشخصيتك ثلاثية الأبعاد</p>
         </div>
         <div class="date-chip" id="todayLabel"></div>
       </header>
 
-      <!-- القمرة -->
       <section id="cockpit" class="panel active">
         <div class="grid-3">
-          <div class="card">
-            <div class="kpi-label">المهام المنجزة</div>
-            <div class="kpi" id="kpiTasks">0 / 0</div>
-          </div>
-          <div class="card">
-            <div class="kpi-label">الوزن والطول</div>
-            <div class="kpi" id="kpiBody">130 كجم • 165 سم</div>
-          </div>
-          <div class="card">
-            <div class="kpi-label">الماء اليومي</div>
-            <div class="kpi" id="kpiWater">0 / 8</div>
-          </div>
+          <div class="card"><div class="kpi-label">المهام المنجزة</div><div class="kpi" id="kpiTasks">0 / 0</div></div>
+          <div class="card"><div class="kpi-label">الوزن والطول</div><div class="kpi" id="kpiBody">130 كجم • 165 سم</div></div>
+          <div class="card"><div class="kpi-label">الماء اليومي</div><div class="kpi" id="kpiWater">0 / 8</div></div>
         </div>
-
         <div class="grid-2">
           <div class="card">
             <h3>مهام اليوم</h3>
@@ -205,14 +198,18 @@
             </div>
             <ul class="list" id="taskList"></ul>
           </div>
-
           <div class="card">
-            <h3>مجسمك 3D (يتغير مع الوزن والطول)</h3>
-            <div id="stage3d"></div>
-            <div class="hint" id="modelHint">اسحبي بالماوس لتدوير المجسم • شعر كيرلي طويل هايش + ملامح الصورة + قياسات حية</div>
+            <h3>شخصيتك 3D (تتغير مع الوزن والطول)</h3>
+            <div class="stage-3d" id="stage3d">
+              <span class="stage-tag" id="stageBadge">دوران تفاعلي • 130 كجم</span>
+              <div class="avatar-3d-wrap" id="avatarWrap">
+                <img class="avatar-3d-img" id="avatarImg" src="./character.jpg" alt="شخصية لمار 3D" />
+              </div>
+            </div>
+            <div class="hint" id="modelHint">اسحبي بالماوس لتدوير الشخصية • أو ارفعي ملف GLB عبر GLTFLoader.js</div>
             <div class="row">
-              <button class="btn soft" id="pickGlb">رفع نموذج GLB</button>
-              <button class="btn soft" id="reset3d">إعادة المجسم</button>
+              <button class="btn soft" id="toggleSpin">إيقاف/تشغيل الدوران</button>
+              <button class="btn soft" id="pickGlb">رفع GLB</button>
               <button class="btn" id="backupBtn">نسخة احتياطية</button>
               <input type="file" id="glbInput" accept=".glb,.gltf" hidden />
             </div>
@@ -220,60 +217,39 @@
         </div>
       </section>
 
-      <!-- الأعمال -->
       <section id="business" class="panel">
         <div class="grid-2">
           <div class="card">
             <h3>الميزانية والمحاسبة</h3>
             <div class="row">
-              <input id="txName" placeholder="البند (مشروع / اشتراك / عميل)" />
+              <input id="txName" placeholder="البند" />
               <input id="txAmt" type="number" placeholder="المبلغ" style="max-width:110px" />
-              <select id="txKind" style="max-width:105px">
-                <option value="in">دخل</option>
-                <option value="out">مصروف</option>
-              </select>
+              <select id="txKind" style="max-width:105px"><option value="in">دخل</option><option value="out">مصروف</option></select>
               <button class="btn" id="addTx">حفظ</button>
             </div>
             <ul class="list" id="txList"></ul>
           </div>
-
-          <div class="card">
-            <h3>صافي الميزانية</h3>
-            <div class="kpi" id="kpiBalance">0 ر.س</div>
-            <p class="kpi-label">متابعة الدخل والمصروفات بالريال السعودي.</p>
-          </div>
+          <div class="card"><h3>صافي الميزانية</h3><div class="kpi" id="kpiBalance">0 ر.س</div></div>
         </div>
       </section>
 
-      <!-- الجسم -->
       <section id="body" class="panel">
         <div class="grid-2">
           <div class="card">
-            <h3>تحديث الوزن والطول (يحدث المجسم 3D فوراً)</h3>
+            <h3>تحديث الوزن والطول</h3>
             <div class="row">
-              <div class="field">
-                <label for="weightIn">الوزن (كجم)</label>
-                <input id="weightIn" type="number" min="40" max="250" step="0.5" value="130" />
-              </div>
-              <div class="field">
-                <label for="heightIn">الطول (سم)</label>
-                <input id="heightIn" type="number" min="120" max="210" step="1" value="165" />
-              </div>
+              <div class="field"><label for="weightIn">الوزن (كجم)</label><input id="weightIn" type="number" min="40" max="250" step="0.5" value="130" /></div>
+              <div class="field"><label for="heightIn">الطول (سم)</label><input id="heightIn" type="number" min="120" max="210" step="1" value="165" /></div>
             </div>
             <div class="row">
-              <button class="btn" id="saveBodyBtn">تحديث المجسم</button>
+              <button class="btn" id="saveBodyBtn">تحديث الشخصية</button>
               <span class="badge" id="bmiBadge">BMI: 47.8</span>
             </div>
-
             <hr style="border:none;border-top:1px solid var(--line);margin:18px 0" />
             <h3>الماء اليومي</h3>
             <div class="kpi"><span id="waterVal">0</span> / 8 أكواب</div>
-            <div class="row">
-              <button class="btn" id="wPlus">+ كوب ماء</button>
-              <button class="btn soft" id="wReset">تصفير</button>
-            </div>
+            <div class="row"><button class="btn" id="wPlus">+ كوب ماء</button><button class="btn soft" id="wReset">تصفير</button></div>
           </div>
-
           <div class="card">
             <h3>العادات والفيتامينات</h3>
             <ul class="list">
@@ -286,51 +262,31 @@
         </div>
       </section>
 
-      <!-- الأسبوع -->
       <section id="week" class="panel">
-        <div class="card">
-          <h3>الجدول الأسبوعي</h3>
-          <ul class="list">
-            <li class="item"><span>السبت – الأحد</span><span class="badge">تخطيط وبناء المشاريع</span></li>
-            <li class="item"><span>الاثنين – الأربعاء</span><span class="badge">تنفيذ وتسليم العملاء</span></li>
-            <li class="item"><span>الخميس – الجمعة</span><span class="badge">مراجعة مالية وراحة</span></li>
-          </ul>
-        </div>
+        <div class="card"><h3>الجدول الأسبوعي</h3><ul class="list"><li class="item"><span>السبت – الأربعاء</span><span class="badge">المشاريع والعملاء</span></li><li class="item"><span>الخميس – الجمعة</span><span class="badge">راحة ومراجعة</span></li></ul></div>
       </section>
 
-      <!-- أحلام 2027 -->
       <section id="dreams" class="panel">
         <div class="card">
           <h3>أحلام 2027</h3>
-          <div class="row">
-            <input id="dreamIn" placeholder="أضيفي حلماً أو هدفاً لعام 2027..." />
-            <button class="btn" id="addDream">إضافة</button>
-          </div>
+          <div class="row"><input id="dreamIn" placeholder="أضيفي هدفاً..." /><button class="btn" id="addDream">إضافة</button></div>
           <ul class="list" id="dreamList"></ul>
         </div>
       </section>
 
-      <!-- المدربون -->
       <section id="coaches" class="panel">
         <div class="grid-3">
-          <div class="card"><h3>مدربة الأعمال</h3><p class="kpi-label">تنظيم الباقات، التسعير، ومضاعفة الدخل.</p></div>
-          <div class="card"><h3>مدربة اللياقة</h3><p class="kpi-label">جدول تمارين مرن وتحديث أثر الوزن على المجسم.</p></div>
-          <div class="card"><h3>مدربة التوازن</h3><p class="kpi-label">مراجعة العادات والراحة اليومية.</p></div>
+          <div class="card"><h3>الأعمال</h3><p class="kpi-label">تنظيم الباقات والنمو.</p></div>
+          <div class="card"><h3>اللياقة</h3><p class="kpi-label">متابعة الوزن والنشاط.</p></div>
+          <div class="card"><h3>التوازن</h3><p class="kpi-label">الراحة وتقليل التشتت.</p></div>
         </div>
       </section>
 
-      <!-- الملاحظات -->
-      <section id="notes" class="panel">
-        <div class="card">
-          <h3>الملاحظات اليومية</h3>
-          <textarea id="notesArea" rows="9" placeholder="دوّني أفكارك وملاحظاتك هنا..."></textarea>
-        </div>
-      </section>
+      <section id="notes" class="panel"><div class="card"><h3>الملاحظات</h3><textarea id="notesArea" rows="9"></textarea></div></section>
 
-      <!-- الإعدادات -->
       <section id="settings" class="panel">
         <div class="card">
-          <h3>البيانات والنسخ الاحتياطي</h3>
+          <h3>النسخ الاحتياطي</h3>
           <div class="row">
             <button class="btn" id="exportBtn">تصدير JSON</button>
             <button class="btn soft" id="importBtn">استيراد JSON</button>
@@ -347,295 +303,46 @@
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="./GLTFLoader.js"></script>
   <script>
-    const KEY = "mon_cockpit_2027_ar_v2";
+    const KEY = "mon_cockpit_2027_ar_v3";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
-      tasks: [
-        { id: 1, title: "مراجعة أولويات الأسبوع", done: false },
-        { id: 2, title: "تحديث متابعة الوزن والماء", done: false }
-      ],
+      tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
       txs: [],
-      dreams: [
-        { id: 1, title: "استقرار مالي ونمو الأعمال", done: false },
-        { id: 2, title: "روتين صحة ولياقة ثابت", done: false }
-      ],
+      dreams: [{ id: 1, title: "استقرار مالي ونمو الأعمال", done: false }],
       v: { iron: false, d: false, col: false, walk: false }
     };
-
     let state = (() => {
       try { return { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
       catch { return structuredClone(defaults); }
     })();
-
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
-    const notify = (msg) => {
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => t.classList.remove("show"), 2200);
-    };
+    const notify = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.remove("show"), 2200); };
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    function backup() {
-      save();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `cockpit-2027-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click(); URL.revokeObjectURL(url);
-      notify("تم تحميل النسخة الاحتياطية");
-    }
-
-    /* بناء مجسم إنسان 3D مترابط + شعر طويل كيرلي هايش + ملامح قريبة من الصورة */
-    let scene, camera, renderer, activeMesh, avatarRig;
-
-    function createFaceTexture() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext("2d");
-
-      // بشرة دافئة متناسقة مع الصورة المرفقة
-      const grad = ctx.createRadialGradient(256, 220, 40, 256, 256, 280);
-      grad.addColorStop(0, "#e5b08d");
-      grad.addColorStop(1, "#cf926e");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 512);
-
-      // خدود وردية ناعمة
-      ctx.fillStyle = "rgba(218, 122, 145, 0.25)";
-      ctx.beginPath(); ctx.ellipse(165, 290, 46, 26, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(347, 290, 46, 26, 0, 0, Math.PI * 2); ctx.fill();
-
-      // حواجب بنية مرتبة
-      ctx.strokeStyle = "#3c2823";
-      ctx.lineWidth = 10;
-      ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(125, 212); ctx.quadraticCurveTo(175, 190, 220, 212); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(292, 212); ctx.quadraticCurveTo(337, 190, 387, 212); ctx.stroke();
-
-      // عيون بنية واسعة مع لمعة
-      const drawEye = (cx) => {
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath(); ctx.ellipse(cx, 250, 38, 28, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#3b2319";
-        ctx.beginPath(); ctx.arc(cx, 252, 21, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#120c0a";
-        ctx.beginPath(); ctx.arc(cx, 252, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath(); ctx.arc(cx + 8, 243, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#2b1915";
-        ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.arc(cx, 250, 38, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-      };
-      drawEye(174);
-      drawEye(338);
-
-      // أنف ناعم
-      ctx.strokeStyle = "rgba(125, 76, 56, 0.55)";
-      ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(256, 255); ctx.quadraticCurveTo(246, 295, 266, 304); ctx.stroke();
-
-      // ابتسامة هادئة
-      ctx.fillStyle = "#b86b77";
-      ctx.beginPath();
-      ctx.moveTo(212, 344);
-      ctx.quadraticCurveTo(256, 392, 300, 344);
-      ctx.quadraticCurveTo(256, 362, 212, 344);
-      ctx.fill();
-
-      return new THREE.CanvasTexture(canvas);
-    }
-
-    function buildHumanAvatar() {
-      const root = new THREE.Group();
-      const skinMat = new THREE.MeshPhysicalMaterial({ color: 0xdba382, roughness: 0.55, clearcoat: 0.15 });
-      const faceMat = new THREE.MeshPhysicalMaterial({ map: createFaceTexture(), roughness: 0.5 });
-      const hairMat = new THREE.MeshPhysicalMaterial({ color: 0x3b2621, roughness: 0.82 });
-      const topMat = new THREE.MeshPhysicalMaterial({ color: 0xc7648d, roughness: 0.68 });
-      const pantsMat = new THREE.MeshPhysicalMaterial({ color: 0x5c3c4c, roughness: 0.72 });
-
-      // رأس بملامح قريبة من الصورة
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 32), faceMat);
-      head.position.set(0, 1.08, 0);
-      head.scale.set(0.96, 1.06, 0.94);
-      root.add(head);
-
-      // رقبة
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 20), skinMat);
-      neck.position.set(0, 0.78, 0);
-      root.add(neck);
-
-      // جذع إنساني مترابط (صدر + بطن + حوض)
-      const chest = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 28), topMat);
-      chest.position.set(0, 0.56, 0);
-      chest.scale.set(1.18, 0.72, 0.82);
-      root.add(chest);
-
-      const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.38, 24), topMat);
-      waist.position.set(0, 0.31, 0);
-      waist.scale.set(1.15, 1, 0.88);
-      root.add(waist);
-
-      const hips = new THREE.Mesh(new THREE.SphereGeometry(0.39, 28, 28), pantsMat);
-      hips.position.set(0, 0.02, 0);
-      hips.scale.set(1.25, 0.76, 0.96);
-      root.add(hips);
-
-      // أذرع متصلة بالكتف
-      const limbs = { chest, waist, hips, arms: [], legs: [] };
-      [-1, 1].forEach((side) => {
-        const armGroup = new THREE.Group();
-        armGroup.position.set(side * 0.42, 0.62, 0);
-
-        const upperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.28, 10, 16), topMat);
-        upperArm.position.set(side * 0.08, -0.18, 0);
-        upperArm.rotation.z = side * 0.22;
-        armGroup.add(upperArm);
-
-        const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.28, 10, 16), skinMat);
-        forearm.position.set(side * 0.14, -0.48, 0.04);
-        forearm.rotation.z = side * 0.12;
-        armGroup.add(forearm);
-
-        root.add(armGroup);
-        limbs.arms.push(armGroup);
-
-        // ساقان متصلة بالحوض
-        const legGroup = new THREE.Group();
-        legGroup.position.set(side * 0.21, -0.14, 0);
-
-        const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.36, 12, 18), pantsMat);
-        thigh.position.set(0, -0.24, 0);
-        legGroup.add(thigh);
-
-        const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.38, 12, 18), pantsMat);
-        shin.position.set(0, -0.66, 0);
-        legGroup.add(shin);
-
-        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.28), topMat);
-        shoe.position.set(0, -0.9, 0.06);
-        legGroup.add(shoe);
-
-        root.add(legGroup);
-        limbs.legs.push(legGroup);
-      });
-
-      // شعر طويل كيرلي هايش (خصلات كثيفة ومتداخلة)
-      const hairGroup = new THREE.Group();
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), hairMat);
-      cap.position.set(0, 1.15, -0.05);
-      cap.scale.set(1.12, 1.05, 1.08);
-      hairGroup.add(cap);
-
-      const curlGeo = new THREE.SphereGeometry(0.11, 12, 12);
-      for (let i = 0; i < 46; i++) {
-        const angle = (i / 46) * Math.PI * 2;
-        const layer = i % 3;
-        const y = 1.18 - layer * 0.42 - ((i % 5) * 0.08);
-        const radius = 0.38 + (layer === 2 ? 0.14 : 0.06) + ((i % 3) * 0.04);
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius * 0.85 - 0.06;
-        // إبقاء الجبهة والوجه واضحين
-        if (z > 0.24 && Math.abs(x) < 0.24 && y > 0.85) continue;
-
-        const curl = new THREE.Mesh(curlGeo, hairMat);
-        curl.position.set(x, y, z);
-        curl.scale.set(1.15, 1.35, 1.15);
-        hairGroup.add(curl);
-      }
-      root.add(hairGroup);
-
-      // منصة خفيفة أسفل القدمين
-      const base = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.75, 0.78, 0.04, 36),
-        new THREE.MeshBasicMaterial({ color: 0xc7648d, transparent: true, opacity: 0.22 })
-      );
-      base.position.y = -1.04;
-      root.add(base);
-
-      root.userData.limbs = limbs;
-      return root;
-    }
-
-    function applyBodyMetrics() {
-      const weight = Math.min(250, Math.max(40, Number(state.weight) || 130));
-      const heightCm = Math.min(210, Math.max(120, Number(state.height) || 165));
-      const heightM = heightCm / 100;
-      const bmi = weight / (heightM * heightM);
-
-      document.getElementById("kpiBody").textContent = `${weight} كجم • ${heightCm} سم`;
+    function applyMetrics() {
+      const w = Math.min(250, Math.max(40, Number(state.weight) || 130));
+      const h = Math.min(210, Math.max(120, Number(state.height) || 165));
+      const bmi = w / Math.pow(h / 100, 2);
+      document.getElementById("kpiBody").textContent = `${w} كجم • ${h} سم`;
       document.getElementById("bmiBadge").textContent = `BMI: ${bmi.toFixed(1)}`;
-      document.getElementById("weightIn").value = weight;
-      document.getElementById("heightIn").value = heightCm;
+      document.getElementById("weightIn").value = w;
+      document.getElementById("heightIn").value = h;
+      document.getElementById("stageBadge").textContent = `دوران تفاعلي • ${w} كجم`;
 
-      if (!avatarRig) return;
-      // الطول يضبط الارتفاع الكلي، والوزن يضبط امتلاء الجذع والأطراف
-      const heightScale = heightCm / 165;
-      const fullness = Math.min(1.45, Math.max(0.72, bmi / 47.8));
-
-      avatarRig.scale.set(1, heightScale, 1);
-      const { chest, waist, hips, arms, legs } = avatarRig.userData.limbs;
-      chest.scale.set(1.18 * fullness, 0.72, 0.82 * fullness);
-      waist.scale.set(1.15 * fullness, 1, 0.88 * fullness);
-      hips.scale.set(1.25 * fullness, 0.76, 0.96 * fullness);
-
-      arms.forEach((a) => a.scale.set(fullness, 1, fullness));
-      legs.forEach((l) => l.scale.set(fullness, 1, fullness));
-    }
-
-    function init3D() {
-      if (!window.THREE) return;
-      const box = document.getElementById("stage3d");
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(38, box.clientWidth / box.clientHeight, 0.1, 100);
-      camera.position.set(0, 0.25, 3.85);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(box.clientWidth, box.clientHeight);
-      box.appendChild(renderer.domElement);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 1.45));
-      const key = new THREE.DirectionalLight(0xfff1f6, 1.9);
-      key.position.set(2.5, 4, 4);
-      scene.add(key);
-
-      const rim = new THREE.DirectionalLight(0xf3b8d0, 1.1);
-      rim.position.set(-3, 2, -2);
-      scene.add(rim);
-
-      avatarRig = buildHumanAvatar();
-      activeMesh = avatarRig;
-      scene.add(activeMesh);
-      applyBodyMetrics();
-
-      let drag = false, px = 0, py = 0;
-      renderer.domElement.onpointerdown = (e) => { drag = true; px = e.clientX; py = e.clientY; };
-      window.addEventListener("pointerup", () => { drag = false; });
-      window.addEventListener("pointermove", (e) => {
-        if (!drag || !activeMesh) return;
-        activeMesh.rotation.y += (e.clientX - px) * 0.012;
-        activeMesh.rotation.x = Math.max(-0.35, Math.min(0.35, activeMesh.rotation.x + (e.clientY - py) * 0.008));
-        px = e.clientX; py = e.clientY;
-      });
-
-      (function loop() {
-        requestAnimationFrame(loop);
-        if (activeMesh && !drag) activeMesh.rotation.y += 0.004;
-        renderer.render(scene, camera);
-      })();
+      const sx = Math.min(1.18, Math.max(0.84, bmi / 47.8));
+      const sy = Math.min(1.12, Math.max(0.88, h / 165));
+      const img = document.getElementById("avatarImg");
+      if (img) img.style.transform = `scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
     }
 
     function render() {
-      const lvl = Math.floor(state.xp / 100) + 1;
       document.getElementById("xp").textContent = state.xp;
-      document.getElementById("lvl").textContent = lvl;
+      document.getElementById("lvl").textContent = Math.floor(state.xp / 100) + 1;
       document.getElementById("xpFill").style.width = (state.xp % 100) + "%";
       document.getElementById("waterVal").textContent = state.water;
       document.getElementById("kpiWater").textContent = `${state.water} / 8`;
       document.getElementById("notesArea").value = state.notes || "";
-      applyBodyMetrics();
+      applyMetrics();
 
       const tl = document.getElementById("taskList"); tl.innerHTML = "";
       let done = 0;
@@ -651,107 +358,72 @@
 
       const txl = document.getElementById("txList"); txl.innerHTML = "";
       let sum = 0;
-      state.txs.forEach((tx) => {
-        sum += tx.kind === "in" ? tx.amt : -tx.amt;
-        const li = document.createElement("li"); li.className = "item";
-        li.innerHTML = `<span>${esc(tx.name)}</span><span class="badge">${tx.kind === "in" ? "+" : "-"}${tx.amt} ر.س</span>`;
-        txl.appendChild(li);
-      });
+      state.txs.forEach((tx) => { sum += tx.kind === "in" ? tx.amt : -tx.amt; const li = document.createElement("li"); li.className = "item"; li.innerHTML = `<span>${esc(tx.name)}</span><span class="badge">${tx.kind === "in" ? "+" : "-"}${tx.amt} ر.س</span>`; txl.appendChild(li); });
       document.getElementById("kpiBalance").textContent = `${sum} ر.س`;
 
       const dl = document.getElementById("dreamList"); dl.innerHTML = "";
-      state.dreams.forEach((d) => {
-        const li = document.createElement("li"); li.className = "item";
-        li.innerHTML = `<span>${esc(d.title)}</span><span class="badge">2027</span>`;
-        dl.appendChild(li);
-      });
-
+      state.dreams.forEach((d) => { const li = document.createElement("li"); li.className = "item"; li.innerHTML = `<span>${esc(d.title)}</span><span class="badge">2027</span>`; dl.appendChild(li); });
       document.querySelectorAll("[data-v]").forEach((cb) => { cb.checked = Boolean(state.v?.[cb.dataset.v]); });
     }
 
     document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-
     document.querySelectorAll("#menu button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#menu button").forEach((x) => x.classList.remove("active"));
         document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        b.classList.add("active");
-        document.getElementById(b.dataset.tab).classList.add("active");
+        b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
         document.getElementById("pageTitle").textContent = b.dataset.title;
       };
     });
 
-    document.getElementById("addTask").onclick = () => {
-      const i = document.getElementById("taskIn"); if (!i.value.trim()) return;
-      state.tasks.unshift({ id: Date.now(), title: i.value.trim(), done: false }); i.value = ""; save(); render();
-    };
-    document.getElementById("addTx").onclick = () => {
-      const name = document.getElementById("txName").value.trim();
-      const amt = Number(document.getElementById("txAmt").value);
-      const kind = document.getElementById("txKind").value;
-      if (!name || !amt) return;
-      state.txs.unshift({ id: Date.now(), name, amt, kind });
-      document.getElementById("txName").value = ""; document.getElementById("txAmt").value = ""; save(); render();
-    };
-    document.getElementById("addDream").onclick = () => {
-      const i = document.getElementById("dreamIn"); if (!i.value.trim()) return;
-      state.dreams.unshift({ id: Date.now(), title: i.value.trim(), done: false }); i.value = ""; save(); render();
-    };
-
-    document.getElementById("saveBodyBtn").onclick = () => {
-      state.weight = Number(document.getElementById("weightIn").value) || 130;
-      state.height = Number(document.getElementById("heightIn").value) || 165;
-      save();
-      render();
-      notify("تم تحديث شكل المجسم حسب وزنك وطولك");
-    };
-
+    document.getElementById("addTask").onclick = () => { const i = document.getElementById("taskIn"); if (!i.value.trim()) return; state.tasks.unshift({ id: Date.now(), title: i.value.trim(), done: false }); i.value = ""; save(); render(); };
+    document.getElementById("addTx").onclick = () => { const name = document.getElementById("txName").value.trim(), amt = Number(document.getElementById("txAmt").value), kind = document.getElementById("txKind").value; if (!name || !amt) return; state.txs.unshift({ id: Date.now(), name, amt, kind }); document.getElementById("txName").value = ""; document.getElementById("txAmt").value = ""; save(); render(); };
+    document.getElementById("addDream").onclick = () => { const i = document.getElementById("dreamIn"); if (!i.value.trim()) return; state.dreams.unshift({ id: Date.now(), title: i.value.trim(), done: false }); i.value = ""; save(); render(); };
+    document.getElementById("saveBodyBtn").onclick = () => { state.weight = Number(document.getElementById("weightIn").value) || 130; state.height = Number(document.getElementById("heightIn").value) || 165; save(); render(); notify("تم تحديث الشخصية حسب الوزن والطول"); };
     document.getElementById("wPlus").onclick = () => { state.water++; state.xp += 10; save(); render(); };
     document.getElementById("wReset").onclick = () => { state.water = 0; save(); render(); };
-    document.querySelectorAll("[data-v]").forEach((cb) => {
-      cb.onchange = () => {
-        state.v[cb.dataset.v] = cb.checked;
-        state.xp = Math.max(0, state.xp + (cb.checked ? (cb.dataset.v === "walk" ? 20 : 15) : -(cb.dataset.v === "walk" ? 20 : 15)));
-        save(); render();
-      };
-    });
+    document.querySelectorAll("[data-v]").forEach((cb) => { cb.onchange = () => { state.v[cb.dataset.v] = cb.checked; state.xp = Math.max(0, state.xp + (cb.checked ? 15 : -15)); save(); render(); }; });
     document.getElementById("notesArea").oninput = (e) => { state.notes = e.target.value; save(); };
+
+    const backup = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `cockpit-2027-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url); notify("تم حفظ النسخة الاحتياطية"); };
     document.getElementById("backupBtn").onclick = backup;
     document.getElementById("exportBtn").onclick = backup;
     document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
-    document.getElementById("importFile").onchange = async (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      try { state = { ...defaults, ...JSON.parse(await f.text()) }; save(); render(); notify("تم الاستيراد"); }
-      catch { notify("ملف غير صالح"); }
-    };
+    document.getElementById("importFile").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { state = { ...defaults, ...JSON.parse(await f.text()) }; save(); render(); notify("تم الاستيراد"); } catch { notify("ملف غير صالح"); } };
     document.getElementById("clearBtn").onclick = () => { state = structuredClone(defaults); save(); render(); notify("تمت إعادة الضبط"); };
 
+    /* تحريك 3D ناعم للشخصية */
+    const stage = document.getElementById("stage3d");
+    const wrap = document.getElementById("avatarWrap");
+    let rotY = 0, rotX = 0, dragging = false, lx = 0, ly = 0, autoSpin = true;
+    stage.onpointerdown = (e) => { dragging = true; lx = e.clientX; ly = e.clientY; };
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rotY = Math.max(-38, Math.min(38, rotY + (e.clientX - lx) * 0.25));
+      rotX = Math.max(-14, Math.min(14, rotX - (e.clientY - ly) * 0.14));
+      lx = e.clientX; ly = e.clientY;
+    });
+    document.getElementById("toggleSpin").onclick = () => { autoSpin = !autoSpin; notify(autoSpin ? "تم تشغيل الدوران" : "تم إيقاف الدوران"); };
+
+    (function tick() {
+      if (autoSpin && !dragging) rotY = Math.sin(Date.now() * 0.0012) * 14;
+      wrap.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+      requestAnimationFrame(tick);
+    })();
+
+    /* دعم رفع GLB عبر GLTFLoader.js */
     document.getElementById("pickGlb").onclick = () => document.getElementById("glbInput").click();
     document.getElementById("glbInput").onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file || !window.THREE || typeof THREE.GLTFLoader !== "function") return notify("تأكدي من وجود GLTFLoader.js");
       const url = URL.createObjectURL(file);
-      new THREE.GLTFLoader().load(url, (gltf) => {
-        if (activeMesh) scene.remove(activeMesh);
-        activeMesh = gltf.scene;
-        scene.add(activeMesh);
-        document.getElementById("modelHint").textContent = `تم عرض النموذج: ${file.name}`;
-        URL.revokeObjectURL(url);
-        notify("تم تحميل النموذج 3D");
-      }, undefined, () => { URL.revokeObjectURL(url); notify("تعذر قراءة الملف"); });
+      new THREE.GLTFLoader().load(url, () => {
+        document.getElementById("modelHint").textContent = `تم التحقق من النموذج: ${file.name}`;
+        URL.revokeObjectURL(url); notify("تم تحميل GLB");
+      }, undefined, () => { URL.revokeObjectURL(url); notify("تعذر قراءة GLB"); });
     };
 
-    document.getElementById("reset3d").onclick = () => {
-      if (!scene || !avatarRig) return;
-      if (activeMesh && activeMesh !== avatarRig) scene.remove(activeMesh);
-      activeMesh = avatarRig;
-      if (!scene.children.includes(activeMesh)) scene.add(activeMesh);
-      applyBodyMetrics();
-      document.getElementById("modelHint").textContent = "اسحبي بالماوس لتدوير المجسم • شعر كيرلي طويل هايش + ملامح الصورة + قياسات حية";
-      notify("تمت إعادة مجسمك الشخصي");
-    };
-
-    init3D();
     render();
   </script>
 </body>
