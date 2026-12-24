@@ -1,495 +1,629 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>وتيرة لمار — Game Life OS</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#F6F1EA;
-  --bg-2:#EDE3D6;
-  --glass:rgba(255,253,249,0.72);
-  --glass-hi:rgba(255,253,249,0.96);
-  --ink:#241F1C;
-  --mut:#756A61;
-  --line:rgba(60,46,35,0.11);
-  --ac:#8A5A3C;
-  --ac-2:#C69A72;
-  --ac-soft:rgba(138,90,60,0.13);
-  --ok:#3F785B;
-  --ok-soft:rgba(63,120,91,0.14);
-  --warn:#B87732;
-  --warn-soft:rgba(184,119,50,0.14);
-  --bad:#AD4646;
-  --bad-soft:rgba(173,70,70,0.13);
-  --r-xl:32px;
-  --r-lg:24px;
-  --r-md:16px;
-  --shadow:0 18px 46px rgba(45,34,24,0.08);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
-  margin:0;min-height:100vh;color:var(--ink);
-  font:400 15px/1.68 Tajawal,-apple-system,BlinkMacSystemFont,sans-serif;
-  background:
-    radial-gradient(circle at 10% 6%,#FCF9F4 0%,transparent 46%),
-    radial-gradient(circle at 90% 12%,#E7D7C4 0%,transparent 46%),
-    radial-gradient(circle at 52% 96%,#F2EAE0 0%,transparent 52%),
-    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
-  overflow-x:hidden;
-}
-button,input,select,textarea{
-  font:inherit;color:inherit;background:var(--glass-hi);
-  border:1px solid var(--line);border-radius:var(--r-md);
-  padding:9px 13px;outline:none;transition:.2s ease;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
-button{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-button:active{transform:scale(.96)}
-button.go{background:linear-gradient(135deg,var(--ac),var(--ac-2));border:0;color:#FFFDF9;box-shadow:0 8px 20px rgba(138,90,60,.24)}
-button.ghost{background:rgba(138,90,60,.09);border-color:transparent}
-button.pill{border-radius:999px;padding:6px 14px;font-size:.84rem}
-button.pill.on{background:var(--ink);color:#FFFDF9;border-color:var(--ink)}
-button.del{background:transparent;border:0;color:var(--mut);padding:4px 8px}
-button.del:hover{color:var(--bad);background:var(--bad-soft)}
-input[type=checkbox]{width:19px;height:19px;accent-color:var(--ac);flex:none;cursor:pointer}
-.done{text-decoration:line-through;color:var(--mut)}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قمرة لمار 2027 — لوحة القيادة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --ink: #17211d;
+      --muted: #5c6b64;
+      --line: rgba(23, 33, 29, 0.09);
+      --accent: #1f6f54;
+      --accent-soft: rgba(31, 111, 84, 0.11);
+      --radius: 20px;
+    }
 
-/* Layout */
-.shell{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:258px minmax(0,1fr);gap:22px;padding:22px}
-aside{
-  position:sticky;top:22px;height:calc(100vh - 44px);overflow-y:auto;
-  background:var(--glass);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
-  border:1px solid var(--line);border-radius:var(--r-xl);padding:16px 12px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;
-}
-.brand{display:flex;align-items:center;gap:11px;padding:6px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#241F1C,#8A5A3C);color:#FFFDF9;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
-.nav-sec{font-size:.7rem;font-weight:800;color:var(--mut);padding:11px 12px 4px}
-nav{display:flex;flex-direction:column;gap:2px}
-nav button{border:0;background:transparent;justify-content:flex-start;border-radius:13px;padding:9px 12px;color:var(--mut);font-size:.9rem;font-weight:600}
-nav button.on{background:var(--glass-hi);color:var(--ink);font-weight:800;box-shadow:0 4px 14px rgba(45,34,24,.06)}
-.side-footer{margin-top:auto;padding:12px;border-radius:18px;background:var(--glass-hi);border:1px solid var(--line);font-size:.82rem}
+    * { box-sizing: border-box; }
 
-main{min-width:0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.head h2{margin:0;font-size:1.78rem;font-weight:800;letter-spacing:-.4px}
-.head small{color:var(--mut);display:block}
-.kpis{display:flex;gap:8px;flex-wrap:wrap}
-.kpi{background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:800}
+    body {
+      margin: 0;
+      font-family: "Tajawal", "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(31, 111, 84, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(120, 175, 152, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
 
-/* Bento */
-.bento{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
-.span-12{grid-column:span 12}
-.span-8{grid-column:span 8}
-.span-6{grid-column:span 6}
-.span-4{grid-column:span 4}
-@media(max-width:1080px){.span-8,.span-6,.span-4{grid-column:span 12}}
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
 
-.card{
-  background:var(--glass);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);min-width:0;
-}
-.hero-card{
-  background:linear-gradient(135deg,rgba(255,253,249,.95),rgba(235,221,203,.78));
-  border-radius:var(--r-xl);padding:24px;
-}
-h3{margin:0 0 12px;font-size:1.05rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.r{display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap}
-.r>span{flex:1;min-width:110px}
-input[type=text],input:not([type]),textarea{width:100%}
-form.r input[name=t]{flex:1 1 150px;width:auto}
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
 
-.bar{height:9px;border-radius:999px;background:rgba(60,46,35,.10);overflow:hidden;margin:6px 0}
-.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac-2));transition:.35s ease}
-.bar.ok>i{background:linear-gradient(90deg,#3F785B,#6CA689)}
-.tag{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(138,90,60,.11);color:var(--mut)}
-.tag.ok{background:var(--ok-soft);color:var(--ok)}
-.tag.warn{background:var(--warn-soft);color:var(--warn)}
+    .brand h1 {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
 
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:10px}
-.stat{background:var(--glass-hi);border:1px solid var(--line);border-radius:18px;padding:12px}
-.stat small{color:var(--mut);font-size:.76rem;display:block}
-.stat b{font-size:1.22rem;font-weight:800}
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-/* Game Avatar Stage */
-.avatar-stage{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:center}
-@media(max-width:780px){.avatar-stage{grid-template-columns:minmax(0,1fr);text-align:center}}
-.avatar-frame{
-  background:radial-gradient(circle at 50% 20%,#FFFDF9 0%,#EFE5D8 65%,#E1D0BC 100%);
-  border:1px solid var(--line);border-radius:28px;padding:14px;position:relative;overflow:hidden;
-}
-.mood-badge{position:absolute;top:12px;right:12px;background:var(--glass-hi);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:800}
+    .xp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
 
-/* Quest Cards */
-.quest-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;background:var(--glass-hi);border:1px solid var(--line);margin:7px 0}
-.quest-row.done{opacity:.72}
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
 
-/* Vision Board */
-.vb-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));margin-top:14px}
-.vb-card{background:var(--glass-hi);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.vb-img{height:148px;background:linear-gradient(135deg,#ECE0D1,#D6C2AA);display:grid;place-items:center;font-size:2.6rem}
-.vb-img img{width:100%;height:100%;object-fit:cover;display:block}
-.vb-b{padding:13px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
 
-/* Lab Mixes */
-.mix{background:var(--glass-hi);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;margin:10px 0}
-.day{height:34px;padding:0;border-radius:9px;font-size:.78rem;background:rgba(138,90,60,.09);border-color:transparent}
-.day.on{background:var(--ok);color:#fff}
-.rates{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.rate.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-/* Timer & Garden */
-.ring{position:relative;width:176px;height:176px;margin:10px auto}
-.ring svg{transform:rotate(-90deg);width:100%;height:100%}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.1rem;direction:ltr}
-.garden{font-size:1.75rem;letter-spacing:4px;min-height:44px;overflow-wrap:anywhere}
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-/* Lock & Toast */
-.lock-overlay{position:fixed;inset:0;background:rgba(246,241,234,.9);backdrop-filter:blur(28px);z-index:200;display:grid;place-items:center;padding:20px}
-.lock-box{max-width:360px;width:100%;background:var(--glass-hi);border:1px solid var(--line);border-radius:28px;padding:28px;text-align:center;box-shadow:var(--shadow)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#241F1C;color:#FFFDF9;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.25s ease;z-index:150;pointer-events:none}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
 
-@media(max-width:860px){
-  .shell{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
-  aside{position:static;height:auto;border-radius:22px;padding:10px}
-  nav{flex-direction:row;overflow-x:auto;gap:4px}
-  .nav-sec,.side-footer{display:none}
-}
-</style>
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 12px;
+      font-family: "Cairo", "Tajawal", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .kpi {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface-solid);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button.btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button.btn.ghost {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    ul.list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .done { text-decoration: line-through; opacity: 0.55; }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .scene-box {
+      height: 220px;
+      border-radius: 16px;
+      border: 1px dashed rgba(31, 111, 84, 0.35);
+      background: linear-gradient(135deg, rgba(31, 111, 84, 0.08), rgba(255, 255, 255, 0.8));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
 </head>
 <body>
-<div class="toast" id="toast"></div>
-<div id="lockScreen" class="lock-overlay" style="display:none">
-  <div class="lock-box">
-    <div class="brand-mark" style="margin:0 auto 12px">ل</div>
-    <h3 style="justify-content:center">وتيرة لمار مقفلة</h3>
-    <small style="color:var(--mut);display:block;margin-bottom:14px">أدخلي رمز القفل السريع للفتح</small>
-    <input id="unlockPin" type="password" placeholder="رمز القفل" style="text-align:center;margin-bottom:10px">
-    <button type="button" class="go" id="unlockBtn" style="width:100%">فتح</button>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>قمرة لمار 2027</h1>
+        <p>مساحة عمل وتيرة — تصميم، متاجر سلة، أكاديمية سبيان، ونمط حياة</p>
+      </div>
+      <div class="xp-pill">
+        <span>المستوى <strong id="levelVal">1</strong></span>
+        <span>•</span>
+        <span><strong id="xpVal">0</strong> XP</span>
+      </div>
+    </header>
+
+    <nav id="tabs">
+      <button class="tab-btn active" data-tab="cockpit">القمرة</button>
+      <button class="tab-btn" data-tab="business">المشاريع</button>
+      <button class="tab-btn" data-tab="body">الجسم والعناية</button>
+      <button class="tab-btn" data-tab="week">الأسبوع</button>
+      <button class="tab-btn" data-tab="dreams">أحلام 2027</button>
+      <button class="tab-btn" data-tab="notes">الملاحظات</button>
+      <button class="tab-btn" data-tab="settings">الإعدادات</button>
+    </nav>
+
+    <!-- القمرة -->
+    <section id="cockpit" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h3>مهام اليوم</h3>
+          <div class="kpi" id="tasksDoneCount">0 / 0</div>
+          <div class="row">
+            <input id="taskInput" placeholder="أضف مهمة (مثال: مراجعة واجهة متجر أديب)" />
+            <button class="btn" id="addTaskBtn">إضافة</button>
+          </div>
+          <ul class="list" id="taskList"></ul>
+        </div>
+
+        <div class="card">
+          <h3>ملخص الإيرادات والمصروفات</h3>
+          <div class="kpi" id="netBalance">0 ر.س</div>
+          <div class="row">
+            <input id="txTitle" placeholder="البند (باقة سلة / اشتراك)" />
+            <input id="txAmount" type="number" placeholder="المبلغ" style="max-width:110px" />
+            <select id="txType" style="max-width:105px">
+              <option value="income">دخل</option>
+              <option value="expense">مصروف</option>
+            </select>
+            <button class="btn" id="addTxBtn">حفظ</button>
+          </div>
+          <ul class="list" id="txList"></ul>
+        </div>
+
+        <div class="card">
+          <h3>المعاينة ثلاثية الأبعاد (glTF)</h3>
+          <div class="scene-box" id="sceneStatus">
+            <strong>جاهز لربط GLTFLoader.js</strong>
+            <span id="gltfState">بانتظار توفر THREE.GLTFLoader أو ملف النموذج</span>
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="checkGltfBtn">فحص المحمّل</button>
+            <button class="btn" id="backupBtn">نسخة احتياطية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المشاريع -->
+    <section id="business" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3>المشاريع والعملاء النشطون</h3>
+          <ul class="list">
+            <li class="item"><span>أكاديمية سبيان (lamar.sayan.pro)</span><span class="badge">تعليمي</span></li>
+            <li class="item"><span>تطبيق وتيرة (wateerah.vercel.app)</span><span class="badge">منتج</span></li>
+            <li class="item"><span>أديب للعطور (saifparfums.com)</span><span class="badge">سلة</span></li>
+            <li class="item"><span>القوين للعود &amp; لونا ماتشا</span><span class="badge">هوية</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>الباقات والوثيقة</h3>
+          <p style="color:var(--muted);margin:0 0 10px">العمل عبر وثيقة العمل الحر مع ربط مدى، فيزا، stc bank، تابي، وتمارا.</p>
+          <div class="badge">350 / 550 / 1,200 ر.س</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الجسم والعناية -->
+    <section id="body" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3>الماء اليومي</h3>
+          <div class="kpi"><span id="waterVal">0</span> / 8 أكواب</div>
+          <div class="row">
+            <button class="btn" id="waterPlus">+ كوب ماء</button>
+            <button class="btn ghost" id="waterReset">تصفير</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>الفيتامينات والخلطات</h3>
+          <ul class="list" id="vitaList">
+            <li class="item"><label><input type="checkbox" data-vita="iron" /> حديد</label><span class="badge">+15 XP</span></li>
+            <li class="item"><label><input type="checkbox" data-vita="d3" /> فيتامين د</label><span class="badge">+15 XP</span></li>
+            <li class="item"><label><input type="checkbox" data-vita="collagen" /> كولاجين</label><span class="badge">+15 XP</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأسبوع -->
+    <section id="week" class="panel">
+      <div class="card">
+        <h3>التركيز الأسبوعي</h3>
+        <div class="grid">
+          <div class="card"><strong>السبت - الأحد</strong><p style="color:var(--muted)">تطوير وتيرة وتحديث الدروس</p></div>
+          <div class="card"><strong>الاثنين - الأربعاء</strong><p style="color:var(--muted)">تسليم متاجر سلة والهويات</p></div>
+          <div class="card"><strong>الخميس - الجمعة</strong><p style="color:var(--muted)">مراجعة الحسابات والراحة</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أحلام 2027 -->
+    <section id="dreams" class="panel">
+      <div class="card">
+        <h3>أهداف 2027</h3>
+        <div class="row">
+          <input id="dreamInput" placeholder="أضف هدفاً لعام 2027" />
+          <button class="btn" id="addDreamBtn">إضافة</button>
+        </div>
+        <ul class="list" id="dreamList"></ul>
+      </div>
+    </section>
+
+    <!-- الملاحظات -->
+    <section id="notes" class="panel">
+      <div class="card">
+        <h3>ملاحظات سريعة</h3>
+        <textarea id="notesArea" rows="7" placeholder="اكتب أفكارك أو تعديلات العملاء هنا..."></textarea>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="settings" class="panel">
+      <div class="card">
+        <h3>النسخ الاحتياطي والبيانات</h3>
+        <div class="row">
+          <button class="btn" id="exportBtn">تصدير JSON</button>
+          <button class="btn ghost" id="importBtn">استيراد JSON</button>
+          <input type="file" id="importFile" accept="application/json" hidden />
+        </div>
+      </div>
+    </section>
   </div>
-</div>
 
-<div class="shell">
-  <aside>
-    <div class="brand">
-      <div class="brand-mark">ل</div>
-      <div><b style="display:block;font-size:1.05rem">وتيرة لمار</b><small style="color:var(--mut);font-size:.76rem">Game Life OS</small></div>
-    </div>
-    <nav id="nav"></nav>
-    <div class="side-footer" id="sideFooter"></div>
-  </aside>
-  <main id="v"></main>
-</div>
+  <div class="toast" id="toast"></div>
 
-<script>
-const GROUPS=[
-  {l:'اللعبة والهوية',items:[['char','شخصيتي والمهام'],['body','الصحة والوزن'],['mind','الشخصية والاجتماعي']]},
-  {l:'الجمال والقلو أب',items:[['vision','لوحة الأحلام'],['lab','معمل الخلطات'],['closet','دولابي وإطلالتي']]},
-  {l:'الشغل والمال',items:[['home','يومي وحديقتي'],['work','العملاء والمشاريع'],['finance','توزيع الدخل والبنوك'],['goals','الادخار والأمنيات']]},
-  {l:'النظام والحياة',items:[['study','دراستي ومحتواي'],['focus','التركيز'],['house','بيتي'],['me','عباداتي ومزاجي'],['notes','مفكرتي والكانبان'],['ceo','شركة لمار'],['life','تفاصيلي']]}
-];
+  <script src="./GLTFLoader.js"></script>
+  <script>
+    const STORAGE_KEY = "lamar_cockpit_2027_v1";
 
-let S={f:{},l:{}};
-try{const x=JSON.parse(localStorage.getItem('planner'));if(x&&typeof x==='object')S={f:x.f||{},l:x.l||{}}}catch(e){}
-if(S.f.height===undefined)S.f.height=165;
-if(S.f.startWeight===undefined)S.f.startWeight=130;
-if(S.f.hairStyle===undefined)S.f.hairStyle='wavy';
-if(S.f.skinTone===undefined)S.f.skinTone='#C68B66';
-if(S.f.hairColor===undefined)S.f.hairColor='#161210';
-if(S.f.outfitColor===undefined)S.f.outfitColor='#8A5A3C';
-if(S.f.lipColor===undefined)S.f.lipColor='#B55D68';
-if(S.f.accessory===undefined)S.f.accessory='pearl';
-if(!S.f.splits)S.f.splits={needs:50,glow:30,save:20};
+    const defaultState = {
+      xp: 0,
+      water: 0,
+      notes: "",
+      tasks: [
+        { id: 1, title: "مراجعة روابط الفوتر في متجر أديب", done: false },
+        { id: 2, title: "تجهيز درس جديد على lamar.sayan.pro", done: false }
+      ],
+      txs: [],
+      dreams: [
+        { id: 1, title: "توسيع اشتراكات وتيرة", progress: 40 },
+        { id: 2, title: "إطلاق منصة التدريب المستقلة", progress: 20 }
+      ],
+      vita: { iron: false, d3: false, collagen: false }
+    };
 
-const save=()=>{try{localStorage.setItem('planner',JSON.stringify(S))}catch(e){toast('المساحة ممتلئة، احذفي صورة قديمة')}}
-const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const L=k=>S.l[k]||(S.l[k]=[]);
-const today=()=>new Date().toLocaleDateString('en-CA');
+    let state = loadState();
 
-let page='char',pick='',left=1500,totalSec=1500,timer=null,end=0,task='',vbCat='الكل',draft=[],labMsg='';
-let toastTimer;
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
 
-const xp=()=>Object.keys(S.f).filter(k=>/^g\d{4}-/.test(k)).reduce((a,k)=>a+(Number(S.f[k])||0),0);
-const streak=()=>{let n=0,d=new Date();if(!S.f['g'+today()])d.setDate(d.getDate()-1);while(S.f['g'+d.toLocaleDateString('en-CA')]){n++;d.setDate(d.getDate()-1)}return n};
-const grow=on=>{const k='g'+today();S.f[k]=Math.max(0,(S.f[k]||0)+(on?1:-1));if(on)toast('✨ +10 XP')};
-const latestWeight=()=>{const w=L('wt');return w.length?Number(w[w.length-1].v):Number(S.f.startWeight||130)};
-const bmi=()=>{const h=(Number(S.f.height)||165)/100;return (latestWeight()/(h*h)).toFixed(1)};
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-const DAILY_QUESTS=[
-  {id:'q1',t:'اشربي لترين موية اليوم',xp:10,cat:'صحة'},
-  {id:'q2',t:'امشي 15 دقيقة أو حركي جسمك',xp:15,cat:'جسم'},
-  {id:'q3',t:'قولي «لا» أو عبّري عن رأيك بوضوح',xp:15,cat:'اجتماعي'},
-  {id:'q4',t:'طبّقي خطوة عناية أو خلطة من المعمل',xp:10,cat:'قلو أب'},
-  {id:'q5',t:'أنجزي مهمة واحدة من أولوياتك',xp:20,cat:'إنتاجية'}
-];
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
 
-function avatarSVG(lv,happy){
-  const w=latestWeight(),h=Number(S.f.height)||165;
-  const ratio=Math.min(1.24,Math.max(0.88,w/130));
-  const hipRx=Math.round(54*ratio),chestRx=Math.round(43*ratio);
-  const skin=S.f.skinTone||'#C68B66',hair=S.f.hairColor||'#161210',cloth=S.f.outfitColor||'#8A5A3C';
-  const lip=S.f.lipColor||'#B55D68',style=S.f.hairStyle||'wavy',acc=S.f.accessory||'pearl';
+    /* بدائل آمنة للدوال التي كانت ناقصة في الملف الأصلي */
+    function later(fn, ms = 120) { setTimeout(fn, ms); }
+    function dcap(val) { return Math.max(0, Number(val) || 0); }
+    function show3D(modelUrl = "/_blob/489aa6caf8d6a03c268aed2104d906b8") {
+      const el = document.getElementById("gltfState");
+      const hasThree = typeof window.THREE !== "undefined";
+      const hasLoader = hasThree && typeof window.THREE.GLTFLoader === "function";
+      el.textContent = hasLoader
+        ? `THREE.GLTFLoader جاهز — المسار: ${modelUrl}`
+        : "حمّل مكتبة Three.js قبل GLTFLoader.js لتفعيل العرض ثلاثي الأبعاد";
+      toast(hasLoader ? "تم التحقق من GLTFLoader" : "ينقصك تضمين Three.js");
+    }
 
-  if(S.f.avatarPhoto){
-    return `<div style="position:relative;width:210px;height:255px;margin:0 auto;border-radius:26px;overflow:hidden;border:3px solid #FFFDF9;box-shadow:var(--shadow)">
-      <img src="${S.f.avatarPhoto}" alt="شخصية لمار" style="width:100%;height:100%;object-fit:cover">
-      <button type="button" class="pill ghost" data-clearphoto="1" style="position:absolute;bottom:8px;left:8px;font-size:.75rem">إزالة</button>
-    </div>`;
-  }
+    /* إصلاح دالة النسخ الاحتياطي المقطوعة */
+    function backup() {
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `lamar-cockpit-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("تم حفظ النسخة الاحتياطية");
+    }
 
-  const hairBack = style==='wavy'
-    ? `<path d="M52 84 C36 105,40 132,50 154 C36 176,42 204,54 228 L146 228 C158 204,164 176,150 154 C160 132,164 105,148 84 C136 52,64 52,52 84 Z" fill="${hair}"/>`
-    : style==='curly'
-    ? `<g fill="${hair}">${[[56,92],[42,122],[46,156],[52,192],[62,222],[144,92],[158,122],[154,156],[148,192],[138,222],[74,60],[100,48],[126,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="22"/>`).join('')}</g>`
-    : `<path d="M54 88 Q100 46 146 88 L150 156 L50 156 Z" fill="${hair}"/>`;
+    function render() {
+      const level = Math.floor(dcap(state.xp) / 100) + 1;
+      document.getElementById("xpVal").textContent = dcap(state.xp);
+      document.getElementById("levelVal").textContent = level;
+      document.getElementById("waterVal").textContent = dcap(state.water);
+      document.getElementById("notesArea").value = state.notes || "";
 
-  const accSvg = acc==='pearl'
-    ? `<circle cx="57" cy="121" r="4.5" fill="#FFFDF9" stroke="#D5C7B8" stroke-width="1"/><circle cx="143" cy="121" r="4.5" fill="#FFFDF9" stroke="#D5C7B8" stroke-width="1"/><path d="M78 164 Q100 176 122 164" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-dasharray="2 5"/>`
-    : acc==='gold'
-    ? `<circle cx="57" cy="122" r="5" fill="none" stroke="#D4AF37" stroke-width="2.2"/><circle cx="143" cy="122" r="5" fill="none" stroke="#D4AF37" stroke-width="2.2"/><path d="M80 164 Q100 175 120 164" fill="none" stroke="#D4AF37" stroke-width="2.5"/>`
-    : '';
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+      let doneCount = 0;
+      state.tasks.forEach((t) => {
+        if (t.done) doneCount++;
+        const li = document.createElement("li");
+        li.className = "item";
+        li.innerHTML = `
+          <label>
+            <input type="checkbox" ${t.done ? "checked" : ""} />
+            <span class="${t.done ? "done" : ""}">${escapeHtml(t.title)}</span>
+          </label>
+          <button class="btn ghost" style="padding:5px 10px">حذف</button>
+        `;
+        li.querySelector("input").addEventListener("change", () => {
+          t.done = !t.done;
+          state.xp = dcap(state.xp + (t.done ? 20 : -20));
+          saveState();
+          render();
+        });
+        li.querySelector("button").addEventListener("click", () => {
+          state.tasks = state.tasks.filter((x) => x.id !== t.id);
+          saveState();
+          render();
+        });
+        taskList.appendChild(li);
+      });
+      document.getElementById("tasksDoneCount").textContent = `${doneCount} / ${state.tasks.length}`;
 
-  return `<svg viewBox="0 0 200 278" style="width:100%;max-width:232px;display:block;margin:0 auto">
-    ${hairBack}
-    <!-- Body (realistic 165cm / 130kg game proportions) -->
-    <path d="M${100-chestRx} 174 Q100 160 ${100+chestRx} 174 L${100+hipRx} 266 L${100-hipRx} 266 Z" fill="${cloth}"/>
-    <path d="M76 164 L100 184 L124 164" fill="none" stroke="rgba(255,253,249,.45)" stroke-width="3" stroke-linecap="round"/>
-    <!-- Neck -->
-    <rect x="86" y="135" width="28" height="32" rx="12" fill="${skin}"/>
-    <!-- Face -->
-    <ellipse cx="100" cy="103" rx="40" ry="45" fill="${skin}"/>
-    <!-- Center-parted dark hair framing -->
-    <path d="M59 98 Q66 56 100 56 Q134 56 141 98 Q123 76 103 72 L100 84 L97 72 Q77 76 59 98 Z" fill="${hair}"/>
-    <!-- Brows -->
-    <path d="M72 91 Q82 86 92 90" fill="none" stroke="#362822" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M108 90 Q118 86 128 91" fill="none" stroke="#362822" stroke-width="2.4" stroke-linecap="round"/>
-    <!-- Eyes & lashes -->
-    <ellipse cx="83" cy="102" rx="6.2" ry="5" fill="#221713"/><circle cx="81.2" cy="100.3" r="2" fill="#fff"/>
-    <ellipse cx="117" cy="102" rx="6.2" ry="5" fill="#221713"/><circle cx="115.2" cy="100.3" r="2" fill="#fff"/>
-    <!-- Soft nose & rosy glow -->
-    <path d="M100 104 Q97 114 102 117" fill="none" stroke="rgba(75,46,35,.42)" stroke-width="2.2" stroke-linecap="round"/>
-    <ellipse cx="73" cy="117" rx="9" ry="5.5" fill="#E48E8B" opacity=".48"/>
-    <ellipse cx="127" cy="117" rx="9" ry="5.5" fill="#E48E8B" opacity=".48"/>
-    <!-- Full lips -->
-    <path d="M84 128 Q92 124 100 126 Q108 124 116 128 Q100 ${happy?141:135} 84 128 Z" fill="${lip}"/>
-    ${accSvg}
-    ${lv>=4?'<text x="14" y="64" font-size="19">✨</text><text x="166" y="84" font-size="19">✨</text>':''}
-    ${lv>=7?'<text x="100" y="34" font-size="28" text-anchor="middle">👑</text>':''}
-    <text x="100" y="275" text-anchor="middle" font-size="10.5" fill="#756A61">${h} سم · ${w} كجم · BMI ${bmi()}</text>
-  </svg>`;
-}
+      const txList = document.getElementById("txList");
+      txList.innerHTML = "";
+      let net = 0;
+      state.txs.forEach((tx) => {
+        net += tx.type === "income" ? tx.amount : -tx.amount;
+        const li = document.createElement("li");
+        li.className = "item";
+        li.innerHTML = `<span>${escapeHtml(tx.title)}</span><span class="badge">${tx.type === "income" ? "+" : "-"}${tx.amount} ر.س</span>`;
+        txList.appendChild(li);
+      });
+      document.getElementById("netBalance").textContent = `${net} ر.س`;
 
-const bar=(p,cls='')=>`<div class="bar ${cls}"><i style="width:${Math.min(100,Math.max(0,p))}%"></i></div>`;
-const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
-const box=(h,b,cls='')=>`<div class="card ${cls}"><h3>${h}</h3>${b}</div>`;
-const chk=(k,l)=>`<label class="r"><input type="checkbox" data-k="${k}" ${S.f[k]?'checked':''}><span>${l}</span></label>`;
-const area=(k,ph,n=4)=>`<textarea data-k="${k}" rows="${n}" placeholder="${ph}">${E(S.f[k])}</textarea>`;
-const del=(k,i)=>`<button type="button" class="del" data-del="${k}" data-i="${i}">✕</button>`;
-const form=(k,ph,extra='')=>`<form class="r" data-add="${k}"><input name="t" required placeholder="${ph}">${extra}<button class="go">إضافة</button></form>`;
-const DATE='<input type="date" name="d" style="width:auto">';
-const list=(k,ph,extra='')=>L(k).map((x,i)=>`<div class="r"><input type="checkbox" data-tg="${k}" data-i="${i}" ${x.d?'checked':''}><span class="${x.d?'done':''}">${E(x.t)} ${x.due?`<span class="tag">${E(x.due)}</span>`:''}</span>${del(k,i)}</div>`).join('')+form(k,ph,extra);
-const daily=(p,names)=>names.map((n,i)=>chk(today()+p+i,n)).join('');
+      const dreamList = document.getElementById("dreamList");
+      dreamList.innerHTML = "";
+      state.dreams.forEach((d) => {
+        const li = document.createElement("li");
+        li.className = "item";
+        li.innerHTML = `<span>${escapeHtml(d.title)}</span><span class="badge">${d.progress}%</span>`;
+        dreamList.appendChild(li);
+      });
 
-const VB_CATS=['الكل','صحة وجسم','شخصية واجتماعي','ستايل وجمال','شغل ومال','حياة'];
-const RATINGS=[['great','فادتني مرة 🌟'],['good','جيدة 👍'],['meh','ما حسيت بفرق 😐'],['bad','ما ناسبتني ❌']];
+      document.querySelectorAll("[data-vita]").forEach((cb) => {
+        cb.checked = Boolean(state.vita?.[cb.dataset.vita]);
+      });
+    }
 
-const V={
-  char(){
-    const n=xp(),lv=(n/10|0)+1,w=latestWeight(),diff=(w-Number(S.f.startWeight||130)).toFixed(1);
-    const doneQ=DAILY_QUESTS.filter(q=>S.f[today()+'_'+q.id]).length;
-    return `<div class="head"><div><h2>شخصيتي والمهام</h2><small>لعبة القلو أب اليومية — كل مهمة ترفع مستواك وتطورك</small></div><div class="kpis"><span class="kpi">LVL ${lv}</span><span class="kpi">${n*10} XP</span><span class="kpi">🔥 ${streak()}</span><button type="button" class="pill ghost" id="lockBtn">🔒 قفل</button></div></div>
-    <div class="bento">
-      <div class="card hero-card span-12">
-        <div class="avatar-stage">
-          <div class="avatar-frame">
-            <span class="mood-badge">${S.f[today()+'mood']||'✨ جاهزة'}</span>
-            ${avatarSVG(lv,S.f['g'+today()]>0)}
-          </div>
-          <div>
-            <span class="tag ok">المستوى ${lv} · ${doneQ}/${DAILY_QUESTS.length} كويستات</span>
-            <h3 style="margin-top:8px">لمار · رحلة القلو أب</h3>
-            ${bar((n%10)*10)}
-            <div class="stat-grid">
-              <div class="stat"><small>الطول</small><b>${E(S.f.height)} سم</b></div>
-              <div class="stat"><small>الوزن</small><b>${w} كجم</b></div>
-              <div class="stat"><small>BMI</small><b>${bmi()}</b></div>
-              <div class="stat"><small>الفرق</small><b dir="ltr">${diff>0?'+'+diff:diff} كجم</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
-      <div class="card span-7">
-        <h3>⚔️ كويستات اليوم التفاعلية <span class="tag ok">${doneQ}/${DAILY_QUESTS.length}</span></h3>
-        ${DAILY_QUESTS.map(q=>{
-          const k=today()+'_'+q.id,isD=!!S.f[k];
-          return `<div class="quest-row ${isD?'done':''}">
-            <label class="r" style="margin:0;flex:1"><input type="checkbox" data-qchk="${k}" ${isD?'checked':''}><span><b>${q.t}</b> <span class="tag">${q.cat}</span></span></label>
-            <span class="tag ok">+${q.xp} XP</span>
-          </div>`;
-        }).join('')}
-      </div>
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-      ${box('🎨 تخصيص شخصيتك',`
-        <div class="r"><small>الشعر</small>${[['wavy','مموج'],['curly','كيرلي'],['short','قصير']].map(([v,l])=>`<button type="button" class="pill ${S.f.hairStyle===v?'on':'ghost'}" data-set="hairStyle" data-val="${v}">${l}</button>`).join('')}</div>
-        <div class="r"><small>البشرة</small>${['#E9BA94','#D5A27B','#C68B66','#9D6949'].map(c=>`<button type="button" class="pill" data-set="skinTone" data-val="${c}" style="background:${c};width:28px;height:28px;padding:0;${S.f.skinTone===c?'outline:2px solid var(--ink)':''}"></button>`).join('')}</div>
-        <div class="r"><small>الروج</small>${['#B55D68','#C86D76','#9E4B56','#7D3B46'].map(c=>`<button type="button" class="pill" data-set="lipColor" data-val="${c}" style="background:${c};width:28px;height:28px;padding:0;${S.f.lipColor===c?'outline:2px solid var(--ink)':''}"></button>`).join('')}</div>
-        <div class="r"><small>اللبس</small>${['#8A5A3C','#5A7263','#756378','#241F1C'].map(c=>`<button type="button" class="pill" data-set="outfitColor" data-val="${c}" style="background:${c};width:28px;height:28px;padding:0;${S.f.outfitColor===c?'outline:2px solid var(--ink)':''}"></button>`).join('')}</div>
-        <div class="r"><small>الإكسسوار</small>${[['pearl','لولو'],['gold','ذهب'],['none','بدون']].map(([v,l])=>`<button type="button" class="pill ${S.f.accessory===v?'on':'ghost'}" data-set="accessory" data-val="${v}">${l}</button>`).join('')}</div>
-        <div class="r" style="margin-top:8px">
-          <small>الطول</small><input type="number" data-k="height" value="${E(S.f.height)}" style="width:82px">
-          <small>البداية</small><input type="number" step="0.1" data-k="startWeight" value="${E(S.f.startWeight)}" style="width:86px">
-          <label class="pill ghost" style="cursor:pointer">📷 صورتي <input type="file" id="avUpload" accept="image/*" style="display:none"></label>
-        </div>
-      `,'span-5')}
-    </div>`;
-  },
-  body(){
-    const wt=L('wt');
-    return `<div class="head"><div><h2>الصحة والوزن</h2><small>BMI الحالي: ${bmi()} · الطول: ${E(S.f.height)} سم</small></div></div>
-    <div class="bento">
-      ${box('⚖️ سجل الوزن',wt.slice(-6).map(x=>`<div class="r"><span>${E(x.day)}</span><b>${x.v} كجم</b></div>`).join('')+`<form class="r" data-f="wt"><input name="q" type="number" step="0.1" min="20" required placeholder="وزن اليوم" style="width:130px"><button class="go">سجلي</button></form>`,'span-4')}
-      ${box('🌿 عادات الصحة',daily('hl',['مشي أو حركة خفيفة','شرب موية كافية','نوم منتظم','وجبة متوازنة','عناية بالبشرة والشعر']),'span-4')}
-      ${box('🩺 مواعيد وتحاليل',list('med','موعد طبي أو تحليل',DATE),'span-4')}
-    </div>`;
-  },
-  mind(){
-    return `<div class="head"><div><h2>الشخصية والاجتماعي</h2><small>هدوء نفسي، ثقة، ومهارات تواصل يومية</small></div></div>
-    <div class="bento">
-      ${box('🧠 إعادة صياغة الأفكار',area('mind1','وش اللي مضايقك الحين؟',4)+area('mind2','وش أقول لصديقتي لو كانت مكاني؟',3),'span-6')}
-      ${box('💬 تحديات المهارات الاجتماعية',daily('soc',['قلت «لا» بلطف','سألت سؤال واضح','تواصلت مع شخص يهمني','شاركت رأيي بثقة'])+list('traits','صفة أو سلوك أبي أبنيها'),'span-6')}
-    </div>`;
-  },
-  vision(){
-    const items=L('vision'),shown=vbCat==='الكل'?items:items.map((x,i)=>({...x,_i:i})).filter(x=>x.cat===vbCat);
-    return `<div class="head"><div><h2>لوحة الأحلام</h2><small>تصوّري نسختك الجديدة</small></div></div>
-    <div class="card">
-      <form data-f="vision" style="display:grid;gap:10px">
-        <div class="r" style="margin:0"><input name="t" required placeholder="اسم الحلم أو الهدف"><select name="cat" style="width:160px">${VB_CATS.slice(1).map(c=>`<option>${c}</option>`).join('')}</select></div>
-        <div class="r" style="margin:0"><input name="why" placeholder="ليش أبيه؟"><label class="pill ghost" style="cursor:pointer">📷 صورة <input type="file" name="img" accept="image/*" style="display:none"></label><button class="go">أضيفي</button></div>
-      </form>
-      <div class="r" style="margin-top:12px">${VB_CATS.map(c=>`<button type="button" class="pill ${vbCat===c?'on':'ghost'}" data-vbcat="${c}">${c}</button>`).join('')}</div>
-      <div class="vb-grid">${shown.map((x,i)=>{const idx=vbCat==='الكل'?i:x._i;return`<div class="vb-card"><div class="vb-img">${x.img?`<img src="${x.img}" alt="">`:'✨'}</div><div class="vb-b"><span class="tag">${E(x.cat||'حلم')}</span><b class="${x.done?'done':''}">${E(x.t)}</b><small>${E(x.why||'')}</small><div class="r" style="margin-top:auto"><button type="button" class="pill ${x.done?'on':'ghost'}" data-vbdone="${idx}">${x.done?'تحقق ✓':'تحقق؟'}</button>${del('vision',idx)}</div></div></div>`}).join('')||'<small>ما أضفتِ أحلام بعد.</small>'}</div>
-    </div>`;
-  },
-  lab(){
-    const inv=L('inv'),mixes=L('mix');
-    return `<div class="head"><div><h2>معمل الخلطات</h2><small>مكونات، غرض، مربعات أيام، وتقييم النتيجة</small></div></div>
-    ${labMsg?`<div class="card" style="padding:12px 16px;margin-bottom:14px"><b>${E(labMsg)}</b></div>`:''}
-    <div class="bento">
-      ${box('🧴 المخزون',inv.map((x,i)=>`<div class="r"><span><b>${E(x.t)}</b> <small>${x.q} ${x.u}</small></span>${del('inv',i)}</div>`).join('')+`<form class="r" data-f="inv"><input name="t" required placeholder="مكوّن"><input name="q" type="number" step="any" required placeholder="الكمية" style="width:95px"><select name="u" style="width:78px"><option>مل</option><option>جم</option><option>حبة</option></select><button class="go">إضافة</button></form>`,'span-6')}
-      ${box('🧪 تكوين خلطة',`
-        <form class="r" data-f="ing-free"><input name="name" required placeholder="اسم المكوّن"><input name="q" placeholder="الكمية" style="width:105px"><button class="ghost">ضمّيه</button></form>
-        ${draft.length?`<div class="r">${draft.map((d,i)=>`<span class="tag">${E(d.n)} (${E(d.q)}) <a href="#" data-rmd="${i}" style="text-decoration:none;margin-right:4px">✕</a></span>`).join('')}</div>`:''}
-        <form data-f="mix" style="display:grid;gap:8px;margin-top:8px">
-          <div class="r" style="margin:0"><input name="t" required placeholder="اسم الخلطة"><select name="dur" style="width:110px"><option value="7">7 أيام</option><option value="14">14 يوم</option><option value="21">21 يوم</option><option value="30" selected>30 يوم</option></select></div>
-          <div class="r" style="margin:0"><input name="purpose" required placeholder="الغرض من الخلطة"><button class="go">حفظ</button></div>
-        </form>
-      `,'span-6')}
-    </div>
-    ${mixes.map((m,i)=>{
-      const dur=Number(m.dur)||14,days=m.days||{},done=Object.values(days).filter(Boolean).length;
-      return `<div class="mix"><div class="r" style="justify-content:space-between"><div><b>${E(m.t)}</b> <span class="tag ok">${E(m.purpose||'عناية')}</span></div>${del('mix',i)}</div>
-      <div class="r">${(m.ing||[]).map(d=>`<span class="tag">${E(d.n)} · ${E(d.q)}</span>`).join('')}</div>
-      <small>الاستمرار: ${done} / ${dur} (${pct(done,dur)}%)</small>${bar(pct(done,dur),'ok')}
-      <div class="days">${Array.from({length:dur},(_,di)=>`<button type="button" class="day ${days[di]?'on':''}" data-mday="${i}" data-d="${di}">${days[di]?'✓':di+1}</button>`).join('')}</div>
-      <div class="rates">${RATINGS.map(([id,lbl])=>`<button type="button" class="pill rate ${m.rate===id?'on':'ghost'}" data-mrate="${i}" data-rv="${id}">${lbl}</button>`).join('')}</div>
-      <textarea data-mnote="${i}" rows="2" placeholder="ملاحظاتك على النتيجة..." style="margin-top:8px">${E(m.note||'')}</textarea></div>`;
-    }).join('')}`;
-  },
-  finance(){
-    const sp=S.f.splits||{needs:50,glow:30,save:20},inc=Number(S.f.income||0),banks=L('banks');
-    return `<div class="head"><div><h2>توزيع الدخل والبنوك</h2><small>توزيع نسبي مثل وتيرة + متابعة الحسابات</small></div></div>
-    <div class="bento">
-      ${box('🧮 حاسبة النسب',`<div class="r"><small>الدخل الشهري (ر.س)</small><input type="number" data-k="income" value="${E(S.f.income||'')}" placeholder="0" style="width:140px"></div><div class="stat-grid"><div class="stat"><small>أساسيات (${sp.needs}%)</small><b>${Math.round(inc*sp.needs/100)}</b></div><div class="stat"><small>قلو أب (${sp.glow}%)</small><b>${Math.round(inc*sp.glow/100)}</b></div><div class="stat"><small>ادخار (${sp.save}%)</small><b>${Math.round(inc*sp.save/100)}</b></div></div>`,'span-6')}
-      ${box('🏦 حساباتي واشتراكاتي',banks.map((b,i)=>`<div class="r"><span><b>${E(b.t)}</b> <small>${E(b.due||'')}</small></span><b>${b.a} ر.س</b>${del('banks',i)}</div>`).join('')+form('banks','اسم الحساب أو الاشتراك','<input name="a" type="number" required placeholder="المبلغ" style="width:105px">'+DATE),'span-6')}
-    </div>`;
-  },
-  home(){const n=S.f['g'+today()]||0;return `<div class="head"><div><h2>يومي وحديقتي</h2></div></div><div class="bento"><div class="card hero-card span-12"><div class="r"><span><b>${E(pick||'اختاري مهمة تبدين فيها الحين')}</b></span><button type="button" class="go" data-pick="1">🎲 اختاري لي</button></div></div>${box('🌷 حديقة اليوم',`<div class="garden">${n?[...Array(n)].map((_,i)=>['🌱','🌷','🌼','🪻','🌳'][i%5]).join(''):'🪴'}</div>`,'span-4')}${box('✅ مهامي',list('tasks','مهمة جديدة',DATE),'span-4')}${box('⭐ أهم 3',[1,2,3].map(i=>`<div class="r"><input type="checkbox" data-k="${today()}c${i}" ${S.f[today()+'c'+i]?'checked':''}><input data-k="${today()}p${i}" value="${E(S.f[today()+'p'+i])}" placeholder="أولوية ${i}"></div>`).join(''),'span-4')}</div>`},
-  work(){const m=L('money'),s=m.reduce((a,x)=>a+x.a,0);return `<div class="head"><div><h2>العملاء والمشاريع</h2></div></div><div class="bento">${box('💰 الرصيد',`<div style="font-size:2rem;font-weight:800">${s.toLocaleString('en')} ر.س</div>`+m.map((x,i)=>`<div class="r"><span>${E(x.t)}</span><b>${x.a}</b>${del('money',i)}</div>`).join('')+`<form class="r" data-add="money"><input name="t" required placeholder="البند"><input name="a" type="number" step="any" required placeholder="المبلغ" style="width:110px"><button class="go">إضافة</button></form>`,'span-6')}${box('📅 المواعيد',list('appt','موعد',DATE),'span-6')}</div>`},
-  goals(){return `<div class="head"><div><h2>الادخار والأمنيات</h2></div></div><div class="bento">${box('🐷 أهداف الادخار',L('save').map((x,i)=>`<div class="r"><span><b>${E(x.t)}</b> <small>${x.have}/${x.goal}</small></span>${del('save',i)}</div>${bar(pct(x.have,x.goal),'ok')}<form class="r" data-f="dep" data-i="${i}"><input name="q" type="number" required placeholder="مبلغ" style="width:100px"><button class="ghost">ادخرت</button></form>`).join('')+`<form class="r" data-f="goal"><input name="t" required placeholder="هدف"><input name="g" type="number" required placeholder="المبلغ" style="width:100px"><button class="go">إضافة</button></form>`,'span-6')}${box('🎁 أمنياتي',list('wish','أمنية'),'span-6')}</div>`},
-  study(){return `<div class="head"><div><h2>دراستي ومحتواي</h2></div></div><div class="bento">${box('📖 مذاكرتي',list('study','درس أو دورة'),'span-6')}${box('🎬 المحتوى',list('content','فكرة محتوى'),'span-6')}</div>`},
-  focus(){const C=2*Math.PI*74,off=C*(1-left/totalSec);return `<div class="head"><div><h2>التركيز</h2></div></div><div class="card hero-card" style="text-align:center"><input id="tk" placeholder="وش بتخلصين؟" value="${E(task)}"><div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="74" fill="none" stroke="rgba(60,46,35,.10)" stroke-width="9"/><circle id="ring" cx="80" cy="80" r="74" fill="none" stroke="var(--ac)" stroke-width="9" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><b id="clock">${String(left/60|0).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</b></div><div class="r" style="justify-content:center"><button type="button" class="go" data-play="1">${timer?'إيقاف':'ابدئي'}</button><button type="button" class="ghost" data-reset="1">إعادة</button></div></div>`},
-  house(){return `<div class="head"><div><h2>بيتي</h2></div></div><div class="bento">${box('🛒 المشتريات',list('shop','ناقصنا'),'span-6')}${box('🧹 ترتيب اليوم',daily('cl',['السرير','الغسيل','المطبخ','المكتب']),'span-6')}</div>`},
-  me(){return `<div class="head"><div><h2>عباداتي ومزاجي</h2></div></div><div class="bento">${box('🕌 صلاتي',daily('pr',['الفجر','الظهر','العصر','المغرب','العشاء','الأذكار']),'span-6')}${box('💜 مزاجي ويومياتي',`<div class="r">${['😍','🙂','😐','😮‍💨','😢'].map(m=>`<button type="button" class="pill ${S.f[today()+'mood']===m?'on':'ghost'}" data-mood="${m}">${m}</button>`).join('')}</div>`+area(today()+'j','وش صار اليوم؟',5),'span-6')}</div>`},
-  notes(){return `<div class="head"><div><h2>مفكرتي والكانبان</h2></div></div><div class="bento">${box('🧠 فضفضة',area('quick','اكتبي كل شي',8),'span-6')}${box('📌 لوحة كانبان',L('kanban').map((x,i)=>`<div class="r"><span>${E(x.t)}</span><button type="button" class="pill ghost" data-kmv="${i}">${['إلى العمل','جاري','منجز'][x.s||0]}</button>${del('kanban',i)}</div>`).join('')+form('kanban','بطاقة جديدة'),'span-6')}</div>`},
-  ceo(){return `<div class="head"><div><h2>شركة لمار</h2></div></div><div class="bento">${box('🪑 مراجعة الأسبوع',area('mtw','وش نجح؟',3)+area('mtb','وش تعثر؟',3)+area('mtn','قرارات الأسبوع الجاي',3),'span-12')}</div>`},
-  closet(){return `<div class="head"><div><h2>دولابي وإطلالتي</h2></div></div><div class="bento">${box('👗 قطع الدولاب',list('wear','قطعة'),'span-6')}${box('🌸 عطوري',list('perf','عطر'),'span-6')}</div>`},
-  life(){return `<div class="head"><div><h2>تفاصيلي</h2></div></div><div class="bento">${box('🌍 تجارب',list('bucket','تجربة'),'span-6')}${box('📚 كتب',list('books','كتاب'),'span-6')}</div>`}
-};
+    document.getElementById("addTaskBtn").addEventListener("click", () => {
+      const input = document.getElementById("taskInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.tasks.unshift({ id: Date.now(), title, done: false });
+      input.value = "";
+      saveState();
+      render();
+    });
 
-function draw(){
-  document.getElementById('nav').innerHTML=GROUPS.map(g=>`<div class="nav-sec">${g.l}</div>`+g.items.map(([k,t])=>`<button type="button" class="${k===page?'on':''}" data-page="${k}">${t}</button>`).join('')).join('');
-  const n=xp(),lv=(n/10|0)+1;
-  document.getElementById('sideFooter').innerHTML=`<b>LVL ${lv} · ${n*10} XP</b>${bar((n%10)*10)}<small style="color:var(--mut)">BMI ${bmi()}</small>`;
-  document.getElementById('v').innerHTML=V[page]();
-  save();
-}
+    document.getElementById("addTxBtn").addEventListener("click", () => {
+      const title = document.getElementById("txTitle").value.trim();
+      const amount = Number(document.getElementById("txAmount").value);
+      const type = document.getElementById("txType").value;
+      if (!title || !amount) return;
+      state.txs.unshift({ id: Date.now(), title, amount, type });
+      document.getElementById("txTitle").value = "";
+      document.getElementById("txAmount").value = "";
+      saveState();
+      render();
+    });
 
-addEventListener('input',e=>{
-  const el=e.target;
-  if(el.id==='tk'){task=el.value;return}
-  if(el.dataset.mnote!==undefined){L('mix')[el.dataset.mnote].note=el.value;save();return}
-  if(el.dataset.k){S.f[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;if(el.type==='checkbox'){grow(el.checked);draw()}else save()}
-});
-addEventListener('change',e=>{
-  const el=e.target;
-  if(el.id==='avUpload'&&el.files[0]){const r=new FileReader();r.onload=()=>{S.f.avatarPhoto=r.result;draw()};r.readAsDataURL(el.files[0]);return}
-  if(el.dataset.qchk){const k=el.dataset.qchk;S.f[k]=el.checked;grow(el.checked);draw();return}
-  if(el.dataset.tg){L(el.dataset.tg)[el.dataset.i].d=el.checked;grow(el.checked);draw()}
-});
-addEventListener('click',e=>{
-  if(e.target.id==='lockBtn'){if(!S.f.pin){toast('حددي رمز قفل أول في إعدادات الشخصية');return}document.getElementById('lockScreen').style.display='grid';return}
-  if(e.target.id==='unlockBtn'){const p=document.getElementById('unlockPin').value;if(p===S.f.pin){document.getElementById('lockScreen').style.display='none';document.getElementById('unlockPin').value=''}else toast('الرمز غير صحيح');return}
-  const rmd=e.target.closest('[data-rmd]');if(rmd){e.preventDefault();draft.splice(+rmd.dataset.rmd,1);draw();return}
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.page)page=d.page;
-  else if(d.clearphoto)delete S.f.avatarPhoto;
-  else if(d.set)S.f[d.set]=d.val;
-  else if(d.mood)S.f[today()+'mood']=d.mood;
-  else if(d.del){L(d.del).splice(+d.i,1);toast('تم الحذف')}
-  else if(d.kmv){const x=L('kanban')[+d.i];x.s=((x.s||0)+1)%3}
-  else if(d.pick){const o=L('tasks').filter(x=>!x.d);pick=o.length?o[Math.random()*o.length|0].t+' — 5 دقايق بس!':'أضيفي مهمة أول'}
-  else if(d.play){if(timer){clearInterval(timer);timer=null}else{end=Date.now()+left*1000;timer=setInterval(tick,500)}}
-  else if(d.reset){clearInterval(timer);timer=null;left=totalSec}
-  else if(d.vbcat)vbCat=d.vbcat;
-  else if(d.vbdone!==undefined){const x=L('vision')[+d.vbdone];x.done=!x.done;if(x.done)grow(1)}
-  else if(d.mday!==undefined){const m=L('mix')[+d.mday];m.days=m.days||{};const was=!!m.days[d.d];m.days[d.d]=!was;if(!was)grow(1)}
-  else if(d.mrate!==undefined){L('mix')[+d.mrate].rate=d.rv;toast('تم حفظ التقييم')}
-  else return;
-  draw();
-});
-function tick(){
-  left=Math.max(0,Math.round((end-Date.now())/1000));
-  const c=document.getElementById('clock'),rg=document.getElementById('ring');
-  if(c)c.textContent=String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
-  if(rg)rg.setAttribute('stroke-dashoffset',2*Math.PI*74*(1-left/totalSec));
-  if(!left){clearInterval(timer);timer=null;left=totalSec;grow(1);draw()}
-}
-addEventListener('submit',e=>{
-  const f=e.target;
-  if(f.dataset.add){e.preventDefault();const x={t:f.t.value,id:Date.now(),s:0};if(f.d)x.due=f.d.value;if(f.a)x.a=+f.a.value;L(f.dataset.add).push(x);draw();return}
-  const a=f.dataset.f;if(!a)return;e.preventDefault();
-  if(a==='wt')L('wt').push({day:today(),v:+f.q.value});
-  if(a==='inv')L('inv').push({id:Date.now(),t:f.t.value,q:+f.q.value,u:f.u.value});
-  if(a==='ing-free')draft.push({n:f.name.value,q:f.q.value||'حسب الرغبة'});
-  if(a==='mix'){if(!draft.length){toast('أضيفي مكون أول');return}L('mix').push({t:f.t.value,purpose:f.purpose.value,dur:+f.dur.value,ing:[...draft],days:{},rate:'',note:''});draft=[];labMsg='تم حفظ الخلطة ✨'}
-  if(a==='goal')L('save').push({t:f.t.value,goal:+f.g.value,have:0});
-  if(a==='dep')L('save')[+f.dataset.i].have+=+f.q.value;
-  if(a==='vision'){
-    const file=f.img.files&&f.img.files[0];
-    const push=img=>{L('vision').push({t:f.t.value,cat:f.cat.value,why:f.why.value,img:img||'',done:false});draw()};
-    if(file){const r=new FileReader();r.onload=()=>push(r.result);r.readAsDataURL(file);return}
-    push('');return;
-  }
-  draw();
-});
-draw();
-</script>
+    document.getElementById("addDreamBtn").addEventListener("click", () => {
+      const input = document.getElementById("dreamInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.dreams.unshift({ id: Date.now(), title, progress: 0 });
+      input.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("waterPlus").addEventListener("click", () => {
+      state.water = dcap(state.water + 1);
+      state.xp = dcap(state.xp + 10);
+      saveState();
+      render();
+    });
+
+    document.getElementById("waterReset").addEventListener("click", () => {
+      state.water = 0;
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll("[data-vita]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.vita[cb.dataset.vita] = cb.checked;
+        state.xp = dcap(state.xp + (cb.checked ? 15 : -15));
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("notesArea").addEventListener("input", (e) => {
+      state.notes = e.target.value;
+      later(saveState, 150);
+    });
+
+    document.getElementById("backupBtn").addEventListener("click", backup);
+    document.getElementById("exportBtn").addEventListener("click", backup);
+    document.getElementById("checkGltfBtn").addEventListener("click", () => show3D());
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...defaultState, ...parsed };
+        saveState();
+        render();
+        toast("تم استيراد البيانات");
+      } catch {
+        toast("ملف JSON غير صالح");
+      }
+    });
+
+    render();
+    later(() => show3D(), 200);
+  </script>
 </body>
 </html>
