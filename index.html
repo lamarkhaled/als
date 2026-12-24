@@ -104,8 +104,8 @@
     .pin-dot {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 999px;
       border: 2px solid #fff;
       background: #c7648d;
@@ -115,6 +115,7 @@
       padding: 0;
       margin: 0;
     }
+    .pin-dot.butt-pin { background: #9b4d74; }
     .pin-dot:hover, .pin-dot.on { transform: translate(-50%, -50%) scale(1.32); background: #8c2f3f; }
     .pin-dot.has-pr::after {
       content: "";
@@ -304,7 +305,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "mon_cockpit_2027_ar_v8";
+    const KEY = "mon_cockpit_2027_ar_v9";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
       tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
@@ -448,25 +449,20 @@
       });
     }
 
-    let pos = {}, pinCoords = {};
+    let pos = {}, pinList = [];
     function renderPins() {
       pinsBox.innerHTML = '';
       if ((view[2] || 1) > 1.35) return;
-      const keys = st.backView
-        ? ['hair', 'butt', 'elbows', 'knees', 'legs', 'feet']
-        : ['face', 'hair', 'chest', 'body', 'under', 'elbows', 'arms', 'knees', 'legs', 'feet', 'private'];
-      keys.forEach((k) => {
-        const coord = pinCoords[k];
-        if (!coord) return;
+      pinList.forEach((pin) => {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.title = R[k][0];
-        dot.className = 'pin-dot' + (sel === k ? ' on' : '') + ((st.pr[k] || []).length ? ' has-pr' : '');
-        dot.style.left = (coord[0] / 400 * 100) + '%';
-        dot.style.top = (coord[1] / 720 * 100) + '%';
+        dot.title = R[pin.key][0];
+        dot.className = 'pin-dot' + (pin.key === 'butt' ? ' butt-pin' : '') + (sel === pin.key ? ' on' : '') + ((st.pr[pin.key] || []).length ? ' has-pr' : '');
+        dot.style.left = (pin.x / 400 * 100) + '%';
+        dot.style.top = (pin.y / 720 * 100) + '%';
         dot.onclick = (e) => {
           e.stopPropagation();
-          sel = sel === k ? null : k;
+          sel = sel === pin.key ? null : pin.key;
           if (sel === 'butt') st.backView = true;
           labels(); menu(); renderPins();
         };
@@ -485,24 +481,24 @@
       const hx = Math.max(20, hp * 0.42), c = st.col;
       const isBack = Boolean(st.backView);
 
-      /* شعر كيرلي ناعم من الجذور بدون كتل حادة */
+      /* شعر كامل بدون قرعة في الوسط */
       let back = '';
       if (st.hair === 'كيرلي') {
-        back += F(`M${200 - face - 10} ${hy - 12}C${200 - face - 18} ${hy - 98} ${200 + face + 18} ${hy - 98} ${200 + face + 10} ${hy - 12}C${200 + face + 26 + sw} ${hy + 70} ${200 + face + 22 + sw} ${hy + 148}Q200 ${hy + 178} ${200 - face - 22 + sw} ${hy + 148}C${200 - face - 26 + sw} ${hy + 70} ${200 - face - 10} ${hy - 12}Z`, c);
-        for (let i = 0; i < 9; i++) {
-          const y = hy - 68 + i * 24;
+        back += F(`M${200 - face - 12} ${hy - 4}C${200 - face - 22} ${hy - 118} ${200 + face + 22} ${hy - 118} ${200 + face + 12} ${hy - 4}C${200 + face + 28 + sw} ${hy + 74} ${200 + face + 22 + sw} ${hy + 152}Q200 ${hy + 182} ${200 - face - 22 + sw} ${hy + 152}C${200 - face - 28 + sw} ${hy + 74} ${200 - face - 12} ${hy - 4}Z`, c);
+        for (let i = 0; i < 10; i++) {
+          const y = hy - 86 + i * 24;
           const off = (i % 2 ? 1 : -1) * 5;
           const Xl = 200 - face - 8 + off + sw * (y - hy) / 150;
           const Xr = 200 + face + 8 - off + sw * (y - hy) / 150;
-          back += L(`M${Xl} ${y - 10}C${Xl - 14} ${y - 2} ${Xl + 10} ${y + 8} ${Xl - 4} ${y + 18}`, c, 15, 0.92);
-          back += L(`M${Xr} ${y - 10}C${Xr + 14} ${y - 2} ${Xr - 10} ${y + 8} ${Xr + 4} ${y + 18}`, c, 15, 0.92);
+          back += L(`M${Xl} ${y - 10}C${Xl - 15} ${y - 2} ${Xl + 11} ${y + 8} ${Xl - 4} ${y + 18}`, c, 16, 0.94);
+          back += L(`M${Xr} ${y - 10}C${Xr + 15} ${y - 2} ${Xr - 11} ${y + 8} ${Xr + 4} ${y + 18}`, c, 16, 0.94);
         }
       } else if (st.hair === 'ناعم') {
-        back = F(`M${200 - face - 14} ${hy - 10}C${200 - face - 6} ${hy - 96} ${200 + face + 6} ${hy - 96} ${200 + face + 14} ${hy - 10}L${218 + face + sw} ${hy + 156}Q200 ${hy + 174} ${182 - face + sw} ${hy + 156}Z`, c);
+        back = F(`M${200 - face - 16} ${hy - 4}C${200 - face - 10} ${hy - 112} ${200 + face + 10} ${hy - 112} ${200 + face + 16} ${hy - 4}L${218 + face + sw} ${hy + 156}Q200 ${hy + 174} ${182 - face + sw} ${hy + 156}Z`, c);
       } else if (st.hair === 'قصير') {
-        back = F(`M${200 - face - 10} ${hy - 10}C${200 - face} ${hy - 94} ${200 + face} ${hy - 94} ${200 + face + 10} ${hy - 10}L${212 + face + sw} ${hy + 60}Q200 ${hy + 78} ${188 - face + sw} ${hy + 60}Z`, c);
+        back = F(`M${200 - face - 12} ${hy - 4}C${200 - face - 6} ${hy - 108} ${200 + face + 6} ${hy - 108} ${200 + face + 12} ${hy - 4}L${212 + face + sw} ${hy + 60}Q200 ${hy + 78} ${188 - face + sw} ${hy + 60}Z`, c);
       } else if (st.hair === 'كعكة') {
-        back = O(200 + sw / 2, hy - 74, 30, 27, c) + O(200, hy - 42, face + 8, 48, c);
+        back = O(200 + sw / 2, hy - 78, 32, 28, c) + O(200, hy - 48, face + 10, 56, c);
       }
 
       let g = back;
@@ -512,11 +508,16 @@
         g += T(x, Y(448), 200 + d * (hx + 2), Y(558), leg + 6, leg * 0.68, pants) + T(200 + d * (hx + 2), Y(554), 200 + d * (hx + 4), Y(670), leg * 0.68, leg * 0.42, pants) + O(200 + d * (hx + 7), Y(682), 15 + f * 5, 9, '#8d7570');
       }
 
-      /* رقبة متصلة */
+      /* رقبة متصلة + ترقوة */
       g += F(`M183 ${hy + 24}Q200 ${hy + 32} 217 ${hy + 24}L224 ${Y(242)}Q200 ${Y(252)} 176 ${Y(242)}Z`, skin);
+      if (!isBack) {
+        g += L(`M170 ${Y(248)}Q186 ${Y(242)} 196 ${Y(252)}`, '#b06d55', 1.5, 0.55);
+        g += L(`M230 ${Y(248)}Q214 ${Y(242)} 204 ${Y(252)}`, '#b06d55', 1.5, 0.55);
+      }
 
-      /* جذع */
+      /* جذع + تفاصيل القماش */
       g += F(`M${200 - sh} ${Y(244)}Q200 ${Y(224)} ${200 + sh} ${Y(244)}C${200 + sh + 4} ${Y(298)} ${200 + wa} ${Y(320)} ${200 + wa} ${Y(356)}C${200 + wa + 6} ${Y(388)} ${200 + hp} ${Y(404)} ${200 + hp} ${Y(428)}L${200 - hp} ${Y(428)}C${200 - hp} ${Y(404)} ${200 - wa - 6} ${Y(388)} ${200 - wa} ${Y(356)}C${200 - wa} ${Y(320)} ${200 - sh - 4} ${Y(298)} ${200 - sh} ${Y(244)}Z`, shirt);
+      g += L(`M186 ${Y(330)}Q200 ${Y(338)} 214 ${Y(330)}`, '#8f4a58', 1.4, 0.35);
 
       const bOff = 24 + f * 10, bRx = 21 + f * 7, bRy = 18 + f * 6, bY = Y(286);
       const pOff = 27 + f * 12, pRx = 29 + f * 10, pRy = 24 + f * 8, pY = Y(424);
@@ -532,8 +533,8 @@
       g += F(`M${200 - hp} ${Y(414)}H${200 + hp}Q${200 + hp + 6} ${Y(454)} ${200 + hx + leg / 2} ${Y(484)}L200 ${Y(468)}L${200 - hx - leg / 2} ${Y(484)}Q${194 - hp} ${Y(454)} ${200 - hp} ${Y(414)}Z`, pants);
 
       if (isBack) {
-        g += O(200 - pOff, pY, pRx, pRy, '#4b455e', 0.92) + O(200 + pOff, pY, pRx, pRy, '#4b455e', 0.92);
-        g += L(`M200 ${pY - pRy * 0.55}Q204 ${pY + pRy * 0.25} 200 ${pY + pRy * 0.95}`, '#1e1b29', 2.6, 0.75);
+        g += O(200 - pOff, pY, pRx, pRy, '#4b455e', 0.94) + O(200 + pOff, pY, pRx, pRy, '#4b455e', 0.94);
+        g += L(`M200 ${pY - pRy * 0.55}Q204 ${pY + pRy * 0.25} 200 ${pY + pRy * 0.95}`, '#1e1b29', 2.6, 0.78);
       }
 
       /* ذراعان */
@@ -550,7 +551,7 @@
         pts['elbow' + d] = [ex, ey];
       }
 
-      /* رأس وملامح + اسمرار الشفايف */
+      /* رأس وملامح */
       const jw = face * (0.54 + Math.max(0, f) * 0.22), ch = hy + 64 + f * 6;
       const fx = 200 + lookX * 5;
       g += F(`M${fx - face} ${hy - 4}C${fx - face} ${hy - 74} ${fx + face} ${hy - 74} ${fx + face} ${hy - 4}C${fx + face} ${hy + 32} ${fx + jw} ${ch} ${fx} ${ch}C${fx - jw} ${ch} ${fx - face} ${hy + 32} ${fx - face} ${hy - 4}Z`, skin);
@@ -577,8 +578,8 @@
           : F(`M${fx - 13} ${hy + 32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`, lipFill) + F(`M${fx - 13} ${hy + 32}q13 4 26 0q-13 13 -26 0Z`, lipLower);
       }
 
-      /* غرة متصلة من الجذور */
-      g += F(`M${fx - face - 2} ${hy - 4}C${fx - face} ${hy - 96} ${fx + face} ${hy - 96} ${fx + face + 2} ${hy - 4}Q${fx + face * 0.72} ${hy - 48} ${fx - 12} ${hy - 44}Q${fx - face * 0.8} ${hy - 32} ${fx - face - 2} ${hy - 4}Z`, c);
+      /* قبة شعر كاملة تغطي الجذور في الأمام والخلف */
+      g += F(`M${fx - face - 6} ${hy + 4}C${fx - face - 10} ${hy - 114} ${fx + face + 10} ${hy - 114} ${fx + face + 6} ${hy + 4}Q${fx + face * 0.72} ${hy - 56} ${fx - 12} ${hy - 52}Q${fx - face * 0.8} ${hy - 36} ${fx - face - 6} ${hy + 4}Z`, c);
 
       const kneeY = Y(558);
       const A = {
@@ -614,14 +615,40 @@
       const defs = '<defs>' + grad('sk', '#e9b08a', '#c4825c') + grad('sh', '#d5909a', '#a85d69') + grad('pa', '#3b3f58', '#20222f') + '<filter id="skinBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter></defs>';
       c_.innerHTML = O(200, 695, 80 + f * 70, 10, '#784046', 0.18) + defs + g;
       pos = A;
-      pinCoords = {
-        face: [fx, hy + 18], hair: [200 + face + 4, hy - 35], chest: [200 + bOff * 0.5, bY],
-        body: [200, Y(355)], butt: [200, pY], under: [200 + sh - 4, Y(262)],
-        elbows: pts.elbow1 || [305, Y(336)], arms: pts.hand1 || [322, Y(418)],
-        knees: [200 + hx, kneeY], legs: [200 + hx, Y(630)], feet: [200 + hx, Y(682)],
-        private: [200, Y(468)]
-      };
-      if (Math.abs((view[2] || 1) - lastPinZoom) > 0.04) { lastPinZoom = view[2] || 1; renderPins(); }
+
+      pinList = isBack
+        ? [
+            { key: 'hair', x: 200, y: hy - 55 },
+            { key: 'butt', x: 200 - pOff * 0.72, y: pY },
+            { key: 'butt', x: 200 + pOff * 0.72, y: pY },
+            { key: 'elbows', x: (pts['elbow-1'] || [95, Y(336)])[0], y: (pts['elbow-1'] || [95, Y(336)])[1] },
+            { key: 'elbows', x: (pts.elbow1 || [305, Y(336)])[0], y: (pts.elbow1 || [305, Y(336)])[1] },
+            { key: 'knees', x: 200 - hx, y: kneeY },
+            { key: 'knees', x: 200 + hx, y: kneeY },
+            { key: 'legs', x: 200 + hx, y: Y(630) },
+            { key: 'feet', x: 200 + hx, y: Y(682) }
+          ]
+        : [
+            { key: 'face', x: fx, y: hy + 18 },
+            { key: 'hair', x: 200 + face + 4, y: hy - 35 },
+            { key: 'chest', x: 200 - bOff * 0.65, y: bY },
+            { key: 'chest', x: 200 + bOff * 0.65, y: bY },
+            { key: 'body', x: 200, y: Y(355) },
+            { key: 'under', x: 200 + sh - 4, y: Y(262) },
+            { key: 'elbows', x: (pts['elbow-1'] || [95, Y(336)])[0], y: (pts['elbow-1'] || [95, Y(336)])[1] },
+            { key: 'elbows', x: (pts.elbow1 || [305, Y(336)])[0], y: (pts.elbow1 || [305, Y(336)])[1] },
+            { key: 'arms', x: (pts.hand1 || [322, Y(418)])[0], y: (pts.hand1 || [322, Y(418)])[1] },
+            { key: 'knees', x: 200 - hx, y: kneeY },
+            { key: 'knees', x: 200 + hx, y: kneeY },
+            { key: 'legs', x: 200 + hx, y: Y(630) },
+            { key: 'feet', x: 200 + hx, y: Y(682) },
+            { key: 'private', x: 200, y: Y(468) }
+          ];
+
+      if (Math.abs((view[2] || 1) - lastPinZoom) > 0.04 || pinList.length !== pinsBox.children.length) {
+        lastPinZoom = view[2] || 1;
+        renderPins();
+      }
       requestAnimationFrame(draw);
     }
 
