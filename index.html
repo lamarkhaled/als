@@ -85,9 +85,8 @@
     .done { text-decoration: line-through; opacity: 0.52; }
     .badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-weight: 600; }
 
-    /* حاوية avatar.html المدمجة مكان الـ 3D */
     .avatar-box {
-      background: #f3dcdc;
+      background: linear-gradient(180deg, #fff5f8 0%, #f3dcdc 100%);
       color: #4a2c33;
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -97,7 +96,7 @@
     .avatar-box svg#c {
       width: 100%;
       max-width: 420px;
-      height: 440px;
+      height: 450px;
       touch-action: manipulation;
       display: block;
       margin: 0 auto;
@@ -280,7 +279,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "mon_cockpit_2027_ar_v4";
+    const KEY = "mon_cockpit_2027_ar_v5";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
       tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
@@ -296,7 +295,6 @@
     const notify = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.remove("show"), 2200); };
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    /* كود avatar.html المدمج */
     const R={face:['الوجه',[[183,140]],['حبوب','هالات','تصبغات','جفاف'],2.6],
     hair:['الشعر',[[85,190],[285,190]],['قشرة','تساقط','تقصف'],1.7],
     body:['الصدر والبطن',[[183,290],[183,390]],['حبوب','تشققات','جفاف'],1.8],
@@ -357,35 +355,60 @@
     function draw(t){
      H+=(st.h-H)*.1;W+=(st.w-W)*.1;
      const f=Math.sqrt((W/H)/(70/160))-1,k=H/160,sw=Math.sin(t/700)*3,br=Math.sin(t/600)*1.2;
-     const sh=52+f*40,wa=42+f*110+br,hp=56+f*100,arm=24+f*30,leg=34+f*48,face=50+f*28;
+     const sh=54+f*42,wa=38+f*98+br,hp=60+f*106,arm=23+f*28,leg=35+f*46,face=48+f*24;
      const Y=y=>690-(690-y)*k;
      const hy=Y(225)-90;
      const hx=Math.max(20,hp*.42),c=st.col;
+
+     /* شعر متصل بالرأس */
      let back='';
-     const curl=(x,y,r)=>{const X=x+sw*(y-hy)/120;return O(X,y,r*.85,r,c)+L(`M${X-r*.5} ${y-r*.6}q${r} ${r*.5} 0 ${r*1.1}`,'rgba(255,225,200,.16)',3)};
-     if(st.hair==='كيرلي')for(let i=0;i<9;i++){const y=hy-30+i*19;back+=curl(200-face-6-(i%2)*8,y,21)+curl(200+face+6+(i%2)*8,y,21)+curl(175+(i%3)*25,y,30)}
-     if(st.hair==='ناعم')back=F(`M${200-face-12} ${hy}Q200 ${hy-105} ${200+face+12} ${hy}L${218+face+sw} ${hy+150}Q200 ${hy+170} ${182-face+sw} ${hy+150}Z`,c);
-     if(st.hair==='قصير')back=F(`M${190-face} ${hy}Q200 ${hy-105} ${210+face} ${hy}L${212+face+sw} ${hy+55}Q200 ${hy+75} ${188-face+sw} ${hy+55}Z`,c);
-     if(st.hair==='كعكة')back=O(200+sw/2,hy-70,30,27,c);
+     const curl=(x,y,r)=>{const X=x+sw*(y-hy)/120;return O(X,y,r*.88,r*1.05,c)+L(`M${X-r*.45} ${y-r*.55}q${r*.9} ${r*.5} 0 ${r*1.05}`,'rgba(255,225,200,.18)',2.5)};
+     if(st.hair==='كيرلي'){
+       back+=F(`M${200-face-14} ${hy-8}C${200-face-10} ${hy-98} ${200+face+10} ${hy-98} ${200+face+14} ${hy-8}L${200+face+24+sw} ${hy+148}Q200 ${hy+174} ${200-face-24+sw} ${hy+148}Z`,c);
+       for(let i=0;i<8;i++){const y=hy-26+i*21;back+=curl(200-face-10-(i%2)*7,y,20)+curl(200+face+10+(i%2)*7,y,20)}
+     }
+     if(st.hair==='ناعم')back=F(`M${200-face-14} ${hy-10}C${200-face-6} ${hy-96} ${200+face+6} ${hy-96} ${200+face+14} ${hy-10}L${218+face+sw} ${hy+156}Q200 ${hy+174} ${182-face+sw} ${hy+156}Z`,c);
+     if(st.hair==='قصير')back=F(`M${200-face-10} ${hy-10}C${200-face} ${hy-94} ${200+face} ${hy-94} ${200+face+10} ${hy-10}L${212+face+sw} ${hy+60}Q200 ${hy+78} ${188-face+sw} ${hy+60}Z`,c);
+     if(st.hair==='كعكة')back=O(200+sw/2,hy-74,30,27,c)+O(200,hy-42,face+8,48,c);
+
      let g=back;
+     /* أرجل بمعالم أنثوية */
      for(const d of[-1,1]){const x=200+d*hx;
-      g+=T(x,Y(432),200+d*(hx+2),Y(555),leg+4,leg*.66,pants)+T(200+d*(hx+2),Y(550),200+d*(hx+4),Y(670),leg*.66,leg*.4,pants)+O(200+d*(hx+7),Y(682),15+f*6,9,'#8d7570')}
-     g+=F(`M186 ${hy+40}h28v45h-28Z`,skin);
-     g+=F(`M${200-sh} ${Y(240)}Q200 ${Y(215)} ${200+sh} ${Y(240)}C${200+sh} ${Y(300)} ${200+wa} ${Y(310)} ${200+wa} ${Y(360)}Q${200+wa} ${Y(395)} ${200+hp} ${Y(415)}L${200-hp} ${Y(415)}Q${200-wa} ${Y(395)} ${200-wa} ${Y(360)}C${200-wa} ${Y(310)} ${200-sh} ${Y(300)} ${200-sh} ${Y(240)}Z`,shirt);
-     g+=F(`M${200-hp} ${Y(412)}H${200+hp}Q${200+hp+4} ${Y(450)} ${200+hx+leg/2} ${Y(480)}L200 ${Y(462)}L${200-hx-leg/2} ${Y(480)}Q${196-hp} ${Y(450)} ${200-hp} ${Y(412)}Z`,pants);
-     g+=L(`M180 ${Y(227)}Q200 ${Y(243)} 220 ${Y(227)}`,'#a85d69',7)+L(`M${200-hp+4} ${Y(408)}H${196+hp}`,'#a85d69',9)+O(200,hy+64+f*8,17,5,'#7a4028',.18);
+      g+=T(x,Y(432),200+d*(hx+2),Y(555),leg+7,leg*.68,pants)+T(200+d*(hx+2),Y(550),200+d*(hx+4),Y(670),leg*.68,leg*.42,pants)+O(200+d*(hx+7),Y(682),15+f*5,9,'#8d7570')}
+
+     /* رقبة متصلة بالرأس والجذع */
+     g+=F(`M${183} ${hy+24}Q200 ${hy+32} ${217} ${hy+24}L${224} ${Y(242)}Q200 ${Y(252)} ${176} ${Y(242)}Z`,skin);
+
+     /* جذع أنثوي (أكتاف، خصر مرسوم، حوض) */
+     g+=F(`M${200-sh} ${Y(244)}Q200 ${Y(224)} ${200+sh} ${Y(244)}C${200+sh+4} ${Y(298)} ${200+wa} ${Y(320)} ${200+wa} ${Y(356)}C${200+wa+6} ${Y(388)} ${200+hp} ${Y(404)} ${200+hp} ${Y(422)}L${200-hp} ${Y(422)}C${200-hp} ${Y(404)} ${200-wa-6} ${Y(388)} ${200-wa} ${Y(356)}C${200-wa} ${Y(320)} ${200-sh-4} ${Y(298)} ${200-sh} ${Y(244)}Z`,shirt);
+
+     /* صدر منفصل بوضوح */
+     const bOff=24+f*10, bRx=21+f*7, bRy=18+f*6, bY=Y(282);
+     g+=O(200-bOff,bY,bRx,bRy,'rgba(122,48,74,.22)');
+     g+=O(200+bOff,bY,bRx,bRy,'rgba(122,48,74,.22)');
+     g+=O(200-bOff,bY-2,bRx*.94,bRy*.92,'#e2a3b0',.72);
+     g+=O(200+bOff,bY-2,bRx*.94,bRy*.92,'#e2a3b0',.72);
+     g+=L(`M${200-bOff-bRx*.55} ${bY+bRy*.35}Q${200-bOff} ${bY+bRy*1.12} ${200-bOff+bRx*.45} ${bY+bRy*.55}`,'#964862',2.4);
+     g+=L(`M${200+bOff+bRx*.55} ${bY+bRy*.35}Q${200+bOff} ${bY+bRy*1.12} ${200+bOff-bRx*.45} ${bY+bRy*.55}`,'#964862',2.4);
+
+     /* حوض وبنطال */
+     g+=F(`M${200-hp} ${Y(416)}H${200+hp}Q${200+hp+5} ${Y(452)} ${200+hx+leg/2} ${Y(482)}L200 ${Y(464)}L${200-hx-leg/2} ${Y(482)}Q${195-hp} ${Y(452)} ${200-hp} ${Y(416)}Z`,pants);
+     g+=L(`M182 ${Y(234)}Q200 ${Y(248)} 218 ${Y(234)}`,'#a85d69',6);
+
+     /* ذراعان */
      const age=(t-wave)/1600,up=age>=0&&age<1?Math.min(1,Math.sin(age*Math.PI)*2):0;
-     const out=Math.max(sh,wa*.8)+14;
-     for(const d of[-1,1]){const u=d>0?up:0,sx=200+d*(sh-6),sy=Y(248);
-      const ex=200+d*(out+u*30),ey=Y(335)-u*55*k;
-      const px=200+d*(out+8+u*45)+u*Math.sin(t/90)*14,py=Y(418)-u*205*k;
-      g+=T(sx,sy,ex,ey,arm+6,arm*.8,shirt)+T(ex,ey,px,py,arm*.8,arm*.5,shirt);
-      const hd=u>.5?-1:1;g+=O(px,py+hd*8,8+f*4,11+f*3,skin)+T(px-d*6,py+hd*4,px-d*12,py+hd*16,6,4,skin);
+     const out=Math.max(sh,wa*.82)+12;
+     for(const d of[-1,1]){const u=d>0?up:0,sx=200+d*(sh-6),sy=Y(250);
+      const ex=200+d*(out+u*28),ey=Y(336)-u*55*k;
+      const px=200+d*(out+8+u*44)+u*Math.sin(t/90)*14,py=Y(418)-u*205*k;
+      g+=T(sx,sy,ex,ey,arm+5,arm*.76,shirt)+T(ex,ey,px,py,arm*.76,arm*.48,shirt);
+      const hd=u>.5?-1:1;g+=O(px,py+hd*8,8+f*3,11+f*2.5,skin)+T(px-d*6,py+hd*4,px-d*12,py+hd*16,6,4,skin);
       for(let i=-1;i<2;i++)g+=T(px+i*4.5,py+hd*12,px+i*5,py+hd*(25-Math.abs(i)*3),5,3.5,skin);
       pts['hand'+d]=[px,py]}
-     const jw=face*(.55+Math.max(0,f)*.25),ch=hy+58+f*8;
-     g+=F(`M${200-face} ${hy-5}C${200-face} ${hy-74} ${200+face} ${hy-74} ${200+face} ${hy-5}C${200+face} ${hy+32} ${200+jw} ${ch} 200 ${ch}C${200-jw} ${ch} ${200-face} ${hy+32} ${200-face} ${hy-5}Z`,skin);
-     if(f>.25)g+=L(`M${200-face*.5} ${hy+48}Q200 ${hy+68+f*10} ${200+face*.5} ${hy+48}`,'#b97855',2.5);
+
+     /* رأس متصل بالرقبة */
+     const jw=face*(.54+Math.max(0,f)*.22),ch=hy+64+f*6;
+     g+=F(`M${200-face} ${hy-4}C${200-face} ${hy-74} ${200+face} ${hy-74} ${200+face} ${hy-4}C${200+face} ${hy+32} ${200+jw} ${ch} 200 ${ch}C${200-jw} ${ch} ${200-face} ${hy+32} ${200-face} ${hy-4}Z`,skin);
      const blink=t%3800<140;
      for(const d of[-1,1]){const x=200+d*22;
       g+=blink?L(`M${x-10} ${hy}q10 5 20 0`,'#3a2018',2.5):O(x,hy,10,6.5,'#fbf3ee')+O(x,hy,5.6,6,'#5a3320')+O(x,hy,2.8,3,'#160c08')+O(x+2,hy-2,1.6,1.6,'#fff')+L(`M${x-11} ${hy}Q${x} ${hy-11} ${x+11} ${hy-1}`,'#2a1710',2.5);
@@ -393,8 +416,10 @@
       g+=L(`M${x-12} ${hy-18}q12 -7 24 0`,c,4)+O(200+d*34,hy+20,11,6,'#e4646c',st.smile?.4:.18)}
      g+=L(`M203 ${hy+2}q1 10 3 15`,'rgba(150,85,55,.4)',2.5)+L(`M193 ${hy+18}q7 6 14 0`,'#a9684a',2);
      g+=st.smile?F(`M181 ${hy+28}Q200 ${hy+54} 219 ${hy+28}Z`,'#8c2f3f')+F(`M186 ${hy+29}h28l-4 6h-20Z`,'#fff'):F(`M187 ${hy+32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`,'#a85560')+F(`M187 ${hy+32}q13 4 26 0q-13 13 -26 0Z`,'#bd6870');
-     g+=F(`M${200-face-3} ${hy+4}C${200-face} ${hy-82} ${200+face} ${hy-82} ${203+face} ${hy+4}Q${200+face*.7} ${hy-42} 188 ${hy-40}Q${200-face*.8} ${hy-30} ${197-face} ${hy+4}Z`,c);
-     for(const d of[-1,1])g+=L(`M${200+d*8} ${hy-52}Q${200+d*face*.8} ${hy-48} ${200+d*(face-2)} ${hy-8}`,'rgba(255,225,200,.18)',4);
+
+     /* غرة متصلة بالرأس */
+     g+=F(`M${200-face-2} ${hy+4}C${200-face} ${hy-82} ${200+face} ${hy-82} ${202+face} ${hy+4}Q${200+face*.72} ${hy-42} 188 ${hy-40}Q${200-face*.8} ${hy-30} ${198-face} ${hy+4}Z`,c);
+
      const A={face:[[200,hy+18]],hair:[[200,hy-45]],body:[[200,Y(290)],[200,Y(375)]],arms:[pts['hand-1'],pts.hand1],
       legs:[[200-hx,Y(545)],[200+hx,Y(545)]],feet:[[191-hx,Y(682)],[209+hx,Y(682)]],under:[[200-sh+8,Y(262)],[192+sh,Y(262)]],private:[[200,Y(440)]]};
      for(const n in R){(st.pr[n]||[]).forEach((name,j)=>A[n].forEach((a,m)=>{
