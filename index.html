@@ -94,6 +94,27 @@
       text-align: center;
     }
     .avatar-stage { position: relative; max-width: 420px; margin: 0 auto; }
+    .zoom-back-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(140, 47, 63, 0.25);
+      background: rgba(255, 255, 255, 0.92);
+      color: #4a2c33;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(44, 27, 35, 0.14);
+    }
+    .zoom-back-btn.show { display: inline-flex; }
+    .zoom-back-btn:hover { background: #c7648d; color: #fff; }
     .avatar-box svg#c {
       width: 100%;
       height: 490px;
@@ -202,6 +223,7 @@
             <h3>شخصيتي التفاعلية</h3>
             <div class="avatar-box">
               <div class="avatar-stage" id="stage">
+                <button type="button" class="zoom-back-btn" id="zoomBackBtn">↩ رجوع للخلف</button>
                 <svg id="c" viewBox="0 0 400 720"></svg>
                 <div id="pins"></div>
               </div>
@@ -305,7 +327,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "mon_cockpit_2027_ar_v9";
+    const KEY = "mon_cockpit_2027_ar_v10";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
       tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
@@ -349,6 +371,7 @@
     const hEl = document.getElementById('h'), wEl = document.getElementById('w'), hv = document.getElementById('hv'), wv = document.getElementById('wv');
     const pinsBox = document.getElementById('pins'), panel = document.getElementById('panel'), stylesBox = document.getElementById('styles'), colorsBox = document.getElementById('colors');
     const smileBtn = document.getElementById('smile'), hiBtn = document.getElementById('hi'), backBtn = document.getElementById('back'), viewSideBtn = document.getElementById('viewSide');
+    const zoomBackBtn = document.getElementById('zoomBackBtn');
 
     for (const i of [hEl, wEl]) {
       i.value = st[i.id];
@@ -382,7 +405,9 @@
       list.forEach((v) => btn(panel, '✓ عالجت: ' + v, () => { delete st.img[sel + '|' + v]; list.splice(list.indexOf(v), 1); spark.push([sel, performance.now()]); saveMe(); menu(); renderPins(); }, true));
     }
 
-    backBtn.onclick = () => { sel = null; st.backView = false; labels(); menu(); renderPins(); };
+    const resetZoom = () => { sel = null; st.backView = false; labels(); menu(); renderPins(); };
+    backBtn.onclick = resetZoom;
+    zoomBackBtn.onclick = resetZoom;
     smileBtn.onclick = () => { st.smile = !st.smile; labels(); saveMe(); };
     viewSideBtn.onclick = () => { st.backView = !st.backView; labels(); saveMe(); renderPins(); };
 
@@ -481,7 +506,6 @@
       const hx = Math.max(20, hp * 0.42), c = st.col;
       const isBack = Boolean(st.backView);
 
-      /* شعر كامل بدون قرعة في الوسط */
       let back = '';
       if (st.hair === 'كيرلي') {
         back += F(`M${200 - face - 12} ${hy - 4}C${200 - face - 22} ${hy - 118} ${200 + face + 22} ${hy - 118} ${200 + face + 12} ${hy - 4}C${200 + face + 28 + sw} ${hy + 74} ${200 + face + 22 + sw} ${hy + 152}Q200 ${hy + 182} ${200 - face - 22 + sw} ${hy + 152}C${200 - face - 28 + sw} ${hy + 74} ${200 - face - 12} ${hy - 4}Z`, c);
@@ -502,20 +526,17 @@
       }
 
       let g = back;
-      /* أرجل */
       for (const d of [-1, 1]) {
         const x = 200 + d * hx;
         g += T(x, Y(448), 200 + d * (hx + 2), Y(558), leg + 6, leg * 0.68, pants) + T(200 + d * (hx + 2), Y(554), 200 + d * (hx + 4), Y(670), leg * 0.68, leg * 0.42, pants) + O(200 + d * (hx + 7), Y(682), 15 + f * 5, 9, '#8d7570');
       }
 
-      /* رقبة متصلة + ترقوة */
       g += F(`M183 ${hy + 24}Q200 ${hy + 32} 217 ${hy + 24}L224 ${Y(242)}Q200 ${Y(252)} 176 ${Y(242)}Z`, skin);
       if (!isBack) {
         g += L(`M170 ${Y(248)}Q186 ${Y(242)} 196 ${Y(252)}`, '#b06d55', 1.5, 0.55);
         g += L(`M230 ${Y(248)}Q214 ${Y(242)} 204 ${Y(252)}`, '#b06d55', 1.5, 0.55);
       }
 
-      /* جذع + تفاصيل القماش */
       g += F(`M${200 - sh} ${Y(244)}Q200 ${Y(224)} ${200 + sh} ${Y(244)}C${200 + sh + 4} ${Y(298)} ${200 + wa} ${Y(320)} ${200 + wa} ${Y(356)}C${200 + wa + 6} ${Y(388)} ${200 + hp} ${Y(404)} ${200 + hp} ${Y(428)}L${200 - hp} ${Y(428)}C${200 - hp} ${Y(404)} ${200 - wa - 6} ${Y(388)} ${200 - wa} ${Y(356)}C${200 - wa} ${Y(320)} ${200 - sh - 4} ${Y(298)} ${200 - sh} ${Y(244)}Z`, shirt);
       g += L(`M186 ${Y(330)}Q200 ${Y(338)} 214 ${Y(330)}`, '#8f4a58', 1.4, 0.35);
 
@@ -529,7 +550,6 @@
         g += L(`M${200 + bOff + bRx * 0.55} ${bY + bRy * 0.35}Q${200 + bOff} ${bY + bRy * 1.12} ${200 + bOff - bRx * 0.45} ${bY + bRy * 0.55}`, '#964862', 2.4);
       }
 
-      /* بنطال */
       g += F(`M${200 - hp} ${Y(414)}H${200 + hp}Q${200 + hp + 6} ${Y(454)} ${200 + hx + leg / 2} ${Y(484)}L200 ${Y(468)}L${200 - hx - leg / 2} ${Y(484)}Q${194 - hp} ${Y(454)} ${200 - hp} ${Y(414)}Z`, pants);
 
       if (isBack) {
@@ -537,7 +557,6 @@
         g += L(`M200 ${pY - pRy * 0.55}Q204 ${pY + pRy * 0.25} 200 ${pY + pRy * 0.95}`, '#1e1b29', 2.6, 0.78);
       }
 
-      /* ذراعان */
       const age = (t - wave) / 1600, up = age >= 0 && age < 1 ? Math.min(1, Math.sin(age * Math.PI) * 2) : 0;
       const out = Math.max(sh, wa * 0.82) + 12;
       for (const d of [-1, 1]) {
@@ -551,7 +570,6 @@
         pts['elbow' + d] = [ex, ey];
       }
 
-      /* رأس وملامح */
       const jw = face * (0.54 + Math.max(0, f) * 0.22), ch = hy + 64 + f * 6;
       const fx = 200 + lookX * 5;
       g += F(`M${fx - face} ${hy - 4}C${fx - face} ${hy - 74} ${fx + face} ${hy - 74} ${fx + face} ${hy - 4}C${fx + face} ${hy + 32} ${fx + jw} ${ch} ${fx} ${ch}C${fx - jw} ${ch} ${fx - face} ${hy + 32} ${fx - face} ${hy - 4}Z`, skin);
@@ -578,7 +596,6 @@
           : F(`M${fx - 13} ${hy + 32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`, lipFill) + F(`M${fx - 13} ${hy + 32}q13 4 26 0q-13 13 -26 0Z`, lipLower);
       }
 
-      /* قبة شعر كاملة تغطي الجذور في الأمام والخلف */
       g += F(`M${fx - face - 6} ${hy + 4}C${fx - face - 10} ${hy - 114} ${fx + face + 10} ${hy - 114} ${fx + face + 6} ${hy + 4}Q${fx + face * 0.72} ${hy - 56} ${fx - 12} ${hy - 52}Q${fx - face * 0.8} ${hy - 36} ${fx - face - 6} ${hy + 4}Z`, c);
 
       const kneeY = Y(558);
@@ -610,6 +627,8 @@
       let goal = [200, 360, 1];
       if (sel && A[sel] && A[sel][0]) { const a = A[sel][0]; goal = [a[0], sel === 'arms' ? Y(350) : a[1], Z[sel][0]]; }
       view = view.map((v, i) => v + (goal[i] - v) * 0.1);
+      zoomBackBtn.classList.toggle('show', Boolean(sel) || view[2] > 1.15);
+
       const vw = 400 / view[2], vh = 720 / view[2];
       c_.setAttribute('viewBox', [view[0] - vw / 2, view[1] - vh / 2, vw, vh].join(' '));
       const defs = '<defs>' + grad('sk', '#e9b08a', '#c4825c') + grad('sh', '#d5909a', '#a85d69') + grad('pa', '#3b3f58', '#20222f') + '<filter id="skinBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter></defs>';
