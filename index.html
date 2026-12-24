@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قمرتي 2027</title>
+  <title>قمرتي 2027 — لمار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cairo:wght@400;600;700&family=Figtree:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -11,7 +11,7 @@
     :root {
       --bg: #fdf5f7;
       --bg-grad: linear-gradient(145deg, #fff8fa 0%, #f8e8ef 52%, #f4e6ec 100%);
-      --sidebar: rgba(255, 255, 255, 0.72);
+      --sidebar: rgba(255, 255, 255, 0.75);
       --card: rgba(255, 255, 255, 0.84);
       --ink: #2c1b23;
       --muted: #846573;
@@ -46,7 +46,6 @@
       margin: 0 auto;
     }
 
-    /* الشريط الجانبي المطابق لتصميم Cockpit */
     .sidebar {
       background: var(--sidebar);
       backdrop-filter: blur(22px);
@@ -154,7 +153,6 @@
       transition: width 0.35s ease;
     }
 
-    /* المحتوى الرئيسي */
     .main {
       padding: 30px 28px 60px;
       overflow-x: hidden;
@@ -322,7 +320,7 @@
 
     #stage3d {
       width: 100%;
-      height: 290px;
+      height: 310px;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -450,9 +448,9 @@
           </div>
 
           <div class="card">
-            <h3>المجسم ثلاثي الأبعاد (3D)</h3>
+            <h3>مجسم لمار 3D (165 سم • 130 كجم)</h3>
             <div id="stage3d"></div>
-            <div class="hint" id="modelHint">اسحبي بالماوس للتدوير • يدعم رفع ملفات GLB/GLTF عبر GLTFLoader.js</div>
+            <div class="hint" id="modelHint">اسحبي بالماوس لتدوير المجسم • يعبّر عن مظهرك ومقاييسك</div>
             <div class="row">
               <button class="btn soft" id="pickGlb">رفع نموذج GLB</button>
               <button class="btn soft" id="reset3d">الافتراضي</button>
@@ -740,37 +738,133 @@
       state = structuredClone(defaults); save(); render(); notify("تمت إعادة الضبط");
     };
 
-    /* مشهد 3D تفاعلي مع دعم GLTFLoader */
+    /* مجسم ثلاثي الأبعاد تفاعلي يعبّر عن لمار: 165 سم، 130 كجم، شعر متموج */
     let scene, camera, renderer, activeMesh, defaultGroup;
-    function makeDefault() {
-      const g = new THREE.Group();
-      const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(0.88, 36, 36),
-        new THREE.MeshPhysicalMaterial({ color: 0xdf88ad, roughness: 0.22, metalness: 0.1 })
-      );
-      const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.028, 16, 90), new THREE.MeshBasicMaterial({ color: 0xc7648d }));
-      const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.018, 16, 90), new THREE.MeshBasicMaterial({ color: 0xe6a8c2 }));
-      r1.rotation.x = Math.PI / 3;
-      r2.rotation.y = Math.PI / 4;
-      g.add(sphere, r1, r2);
-      return g;
+    function makeLamarAvatar() {
+      const group = new THREE.Group();
+
+      // خامة مظهر هولوغرافي وردي ناعم بأسلوب Cockpit 2027
+      const skinMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe6a8c2,
+        roughness: 0.28,
+        metalness: 0.12,
+        clearcoat: 0.6,
+        clearcoatRoughness: 0.2
+      });
+      const hairMat = new THREE.MeshPhysicalMaterial({
+        color: 0x482b3a,
+        roughness: 0.45,
+        clearcoat: 0.3
+      });
+      const clothesMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc7648d,
+        roughness: 0.6,
+        clearcoat: 0.1
+      });
+      const baseMat = new THREE.MeshBasicMaterial({ color: 0xe6a8c2 });
+
+      // منصة أسفل القدمين مع حلقة مدارية
+      const platform = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.72, 0.05, 32), skinMat);
+      platform.position.y = -1.15;
+      group.add(platform);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.015, 12, 64), baseMat);
+      ring.position.y = -1.13;
+      ring.rotation.x = Math.PI / 2;
+      group.add(ring);
+
+      // الجسم (نسب ممتلئة متناسقة لوزن 130 كجم وطول 165 سم)
+      const bodyGroup = new THREE.Group();
+
+      // الرأس
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), skinMat);
+      head.position.set(0, 0.68, 0);
+      bodyGroup.add(head);
+
+      // الشعر المتموج (تموجات طويلة وجميلة حول الرأس والكتفين)
+      const hairMain = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 16), hairMat);
+      hairMain.position.set(0, 0.72, -0.04);
+      hairMain.scale.set(1.08, 1.05, 1.15);
+      bodyGroup.add(hairMain);
+
+      // خصلات متموجة على الجانبين والخلف
+      for (let i = -1; i <= 1; i += 2) {
+        const curl1 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), hairMat);
+        curl1.position.set(i * 0.18, 0.52, 0.02);
+        curl1.scale.set(1, 1.6, 1);
+        bodyGroup.add(curl1);
+
+        const curl2 = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 12), hairMat);
+        curl2.position.set(i * 0.16, 0.35, 0.04);
+        curl2.scale.set(1.1, 1.4, 1.1);
+        bodyGroup.add(curl2);
+      }
+
+      // الجذع (بنية ممتلئة مريحة وجميلة)
+      const torso = new THREE.Mesh(new THREE.SphereGeometry(0.44, 24, 24), clothesMat);
+      torso.position.set(0, 0.15, 0);
+      torso.scale.set(1.15, 1.35, 1.05);
+      bodyGroup.add(torso);
+
+      // الحوض والجزء السفلي
+      const hips = new THREE.Mesh(new THREE.SphereGeometry(0.48, 24, 24), clothesMat);
+      hips.position.set(0, -0.22, 0);
+      hips.scale.set(1.18, 1.1, 1.1);
+      bodyGroup.add(hips);
+
+      // الساقان (بنية ممتلئة متناسقة)
+      for (let i = -1; i <= 1; i += 2) {
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.42, 16), clothesMat);
+        thigh.position.set(i * 0.22, -0.58, 0);
+        bodyGroup.add(thigh);
+
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.10, 0.42, 16), clothesMat);
+        calf.position.set(i * 0.22, -0.92, 0);
+        bodyGroup.add(calf);
+
+        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), skinMat);
+        foot.position.set(i * 0.22, -1.1, 0.08);
+        foot.scale.set(1, 0.7, 1.4);
+        bodyGroup.add(foot);
+      }
+
+      // الذراعان
+      for (let i = -1; i <= 1; i += 2) {
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.10, 0.52, 16), clothesMat);
+        arm.position.set(i * 0.46, 0.18, 0.02);
+        arm.rotation.z = -i * 0.15;
+        bodyGroup.add(arm);
+
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.08, 0.42, 16), skinMat);
+        forearm.position.set(i * 0.52, -0.18, 0.06);
+        forearm.rotation.z = -i * 0.12;
+        bodyGroup.add(forearm);
+      }
+
+      group.add(bodyGroup);
+      return group;
     }
 
     if (window.THREE) {
       const box = document.getElementById("stage3d");
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
-      camera.position.z = 3.2;
+      camera = new THREE.PerspectiveCamera(42, box.clientWidth / box.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 3.1);
+
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(box.clientWidth, box.clientHeight);
       box.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-      const key = new THREE.DirectionalLight(0xffb6d1, 2.2);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+      const key = new THREE.DirectionalLight(0xffb6d1, 2.3);
       key.position.set(2, 3, 4);
       scene.add(key);
 
-      defaultGroup = makeDefault();
+      const fill = new THREE.DirectionalLight(0xffffff, 0.8);
+      fill.position.set(-2, 1, 2);
+      scene.add(fill);
+
+      defaultGroup = makeLamarAvatar();
       activeMesh = defaultGroup;
       scene.add(activeMesh);
 
@@ -786,7 +880,7 @@
 
       (function loop() {
         requestAnimationFrame(loop);
-        if (activeMesh && !drag) activeMesh.rotation.y += 0.006;
+        if (activeMesh && !drag) activeMesh.rotation.y += 0.005;
         renderer.render(scene, camera);
       })();
     }
@@ -814,7 +908,7 @@
       if (activeMesh && activeMesh !== defaultGroup) scene.remove(activeMesh);
       activeMesh = defaultGroup;
       if (!scene.children.includes(activeMesh)) scene.add(activeMesh);
-      document.getElementById("modelHint").textContent = "اسحبي بالماوس للتدوير • يدعم رفع ملفات GLB/GLTF عبر GLTFLoader.js";
+      document.getElementById("modelHint").textContent = "اسحبي بالماوس لتدوير المجسم • يعبّر عن مظهرك ومقاييسك";
       notify("تمت إعادة المجسم الافتراضي");
     };
 
