@@ -96,7 +96,7 @@
     .avatar-box svg#c {
       width: 100%;
       max-width: 420px;
-      height: 450px;
+      height: 470px;
       touch-action: manipulation;
       display: block;
       margin: 0 auto;
@@ -279,7 +279,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "mon_cockpit_2027_ar_v5";
+    const KEY = "mon_cockpit_2027_ar_v6";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
       tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
@@ -295,156 +295,250 @@
     const notify = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.remove("show"), 2200); };
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    const R={face:['الوجه',[[183,140]],['حبوب','هالات','تصبغات','جفاف'],2.6],
-    hair:['الشعر',[[85,190],[285,190]],['قشرة','تساقط','تقصف'],1.7],
-    body:['الصدر والبطن',[[183,290],[183,390]],['حبوب','تشققات','جفاف'],1.8],
-    arms:['اليدين',[[45,400],[322,400],[30,585],[338,585]],['جفاف','حبوب','اسمرار'],1.3],
-    legs:['الرجلين',[[115,690],[235,690]],['شعر تحت الجلد','جفاف','اسمرار'],1.5],
-    feet:['القدمين',[[130,895],[232,895]],['تشققات','جفاف'],2.4],
-    under:['تحت الإبط',[[105,285],[262,285]],['اسمرار','تهيج','شعر تحت الجلد'],2.2],
-    private:['المنطقة الحساسة',[[183,490]],['اسمرار','تهيج','حبوب','شعر تحت الجلد'],2.2]};
-    const Z={face:[2.8,[200,135]],hair:[2,[200,120]],body:[1.9,[200,300]],arms:[1.2,[200,330]],legs:[1.7,[200,540]],feet:[2.6,[200,665]],under:[2.3,[200,250]],private:[2.3,[200,420]]};
-    let st={h:state.height||165,w:state.weight||130,vol:100,col:'#3b2620',hair:'كيرلي',smile:false,pr:{},img:{}},sel=null;
-    try{Object.assign(st,JSON.parse(localStorage.getItem('me2')||'{}'))}catch(e){}
-    st.h=state.height||st.h; st.w=state.weight||st.w;
-    const saveMe=()=>{try{localStorage.setItem('me2',JSON.stringify(st))}catch(e){}};
-    const hEl=document.getElementById('h'),wEl=document.getElementById('w'),hv=document.getElementById('hv'),wv=document.getElementById('wv');
-    const areas=document.getElementById('areas'),panel=document.getElementById('panel'),stylesBox=document.getElementById('styles'),colorsBox=document.getElementById('colors');
-    const smileBtn=document.getElementById('smile'),hiBtn=document.getElementById('hi'),backBtn=document.getElementById('back');
-    for(const i of[hEl,wEl]){i.value=st[i.id];i.oninput=()=>{st[i.id]=+i.value;state.height=st.h;state.weight=st.w;save();labels();saveMe();syncBodyKPI()};i.onchange=()=>wave=performance.now()}
-    function labels(){hv.textContent=st.h;wv.textContent=st.w;smileBtn.className=st.smile?'on':''}
-    function btn(box,text,fn,on){const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(on)b.className='on';box.appendChild(b);return b}
-    function menu(){areas.innerHTML='';panel.innerHTML='';
-     for(const k in R){const n=(st.pr[k]||[]).length;btn(areas,R[k][0]+(n?' ('+n+')':''),()=>{sel=k;menu()},sel===k)}
-     if(!sel)return;const list=st.pr[sel]=st.pr[sel]||[];
-     const add=document.createElement('div');panel.appendChild(add);
-     const put=v=>{if(v&&!list.includes(v)){list.push(v);saveMe();menu()}};
-     R[sel][2].forEach(v=>btn(add,'+ '+v,()=>put(v)));
-     const inp=document.createElement('input');inp.type='text';inp.placeholder='مشكلة ثانية…';add.appendChild(inp);btn(add,'أضيفي',()=>put(inp.value.trim()));
-     list.forEach(v=>photos(sel,v));
-     list.forEach(v=>btn(panel,'✓ عالجت: '+v,()=>{delete st.img[sel+'|'+v];list.splice(list.indexOf(v),1);spark.push([sel,performance.now()]);saveMe();menu()},true))}
-    backBtn.onclick=()=>{sel=null;menu()};smileBtn.onclick=()=>{st.smile=!st.smile;labels();saveMe()};
-    let H=st.h,W=st.w,wave=-9999,view=[200,360,1],spark=[],pts={};
-    ['كيرلي','ناعم','قصير','كعكة'].forEach(n=>btn(stylesBox,n,()=>{st.hair=n;saveMe()}));
-    [['#1d1a1c','أسود'],['#3b2620','بني'],['#8a4b25','بني فاتح'],['#c99a4e','أشقر'],['#8c2f3f','عنابي']].forEach(a=>btn(colorsBox,a[1],()=>{st.col=a[0];saveMe()}));
-    hiBtn.onclick=()=>wave=performance.now();
-    const el=(t,a)=>'<'+t+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>';
-    const O=(x,y,rx,ry,fill,o=1)=>el('ellipse',{cx:x,cy:y,rx,ry,fill,opacity:o});
-    const L=(d,col,wd)=>el('path',{d,stroke:col,'stroke-width':wd,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
-    const F=(d,fill)=>el('path',{d,fill});
-    const grad=(id,c0,c1)=>`<radialGradient id="${id}" cx=".45" cy=".35" r=".75"><stop offset=".35" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
-    const T=(x1,y1,x2,y2,a,b,col)=>{const n=Math.hypot(x2-x1,y2-y1)||1,u=(y1-y2)/n/2,v=(x2-x1)/n/2;return F(`M${x1+u*a} ${y1+v*a}L${x2+u*b} ${y2+v*b}A${b/2} ${b/2} 0 0 0 ${x2-u*b} ${y2-v*b}L${x1-u*a} ${y1-v*a}A${a/2} ${a/2} 0 0 0 ${x1+u*a} ${y1+v*a}Z`,col)};
-    const skin='url(#sk)',shirt='url(#sh)',pants='url(#pa)';
-    function mark(n,x,y){
-     if(n==='حبوب')return O(x,y,4.5,4.5,'#d9404a',.45)+O(x,y,2.8,2.8,'#b92a38')+O(x-.6,y-.8,1.1,1.1,'#ffe9c9');
-     if(n==='تصبغات'||n==='اسمرار')return O(x,y,7,5,'#6e3c22',.45);
-     if(n==='تهيج')return O(x,y,9,6,'#e23b4e',.35)+O(x+2,y,1.5,1.5,'#b92a38');
-     if(n==='جفاف')return L(`M${x-4} ${y}l3 -2 2 3 3 -2`,'#fff0dc',1.4);
-     if(n==='تشققات')return L(`M${x-5} ${y-4}l4 3 -2 3 6 4`,'#f6d5d5',1.3);
-     if(n==='قشرة')return O(x,y,2.4,1.8,'#fff')+O(x+5,y+4,1.4,1.4,'#fff');
-     if(n==='تساقط')return L(`M${x} ${y}q9 10 2 22`,'#3b2620',1.3)+O(x,y,5,4,'#e8b48c',.8);
-     if(n==='تقصف')return L(`M${x} ${y}v8l-4 7m4 -7l4 7`,'#d9a441',1.4);
-     if(n==='شعر تحت الجلد')return O(x,y,3.5,3.5,'#c95a55',.6)+L(`M${x-2} ${y}q2 -3 4 0`,'#221410',1.2);
-     return O(x,y,4,4,'#8e44ad')+O(x,y,1.5,1.5,'#fff')}
-    function addPhoto(key,file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,500/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=im.width*k;o.height=im.height*k;o.getContext('2d').drawImage(im,0,0,o.width,o.height);
-     (st.img[key]=st.img[key]||[]).push(o.toDataURL('image/jpeg',.75));try{saveMe();menu()}catch(e){notify('تعذر حفظ الصورة')}};im.src=r.result};r.readAsDataURL(file)}
-    function photos(k,v){if(k==='private')return;const key=k+'|'+v,d=document.createElement('div');panel.appendChild(d);
-     const l=document.createElement('label');l.textContent='📷 صورة لـ'+v+' ';const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>f.files[0]&&addPhoto(key,f.files[0]);l.appendChild(f);d.appendChild(l);
-     (st.img[key]||[]).forEach((src,i)=>{const im=new Image();im.src=src;im.width=80;im.style.margin='4px';im.onclick=()=>im.width=im.width===80?320:80;d.appendChild(im);btn(d,'حذف',()=>{st.img[key].splice(i,1);saveMe();menu()})})}
-    const c_=document.getElementById('c');let pos={};
-    function draw(t){
-     H+=(st.h-H)*.1;W+=(st.w-W)*.1;
-     const f=Math.sqrt((W/H)/(70/160))-1,k=H/160,sw=Math.sin(t/700)*3,br=Math.sin(t/600)*1.2;
-     const sh=54+f*42,wa=38+f*98+br,hp=60+f*106,arm=23+f*28,leg=35+f*46,face=48+f*24;
-     const Y=y=>690-(690-y)*k;
-     const hy=Y(225)-90;
-     const hx=Math.max(20,hp*.42),c=st.col;
+    /* مناطق مستقلة بالكامل: الصدر والمؤخرة لكل منهما مشاكله الخاصة */
+    const R = {
+      face: ['الوجه', [[183, 140]], ['حبوب', 'هالات', 'تصبغات', 'جفاف'], 2.6],
+      hair: ['الشعر', [[85, 190], [285, 190]], ['قشرة', 'تساقط', 'تقصف'], 1.7],
+      chest: ['الصدر', [[178, 286], [222, 286]], ['حبوب', 'تشققات', 'جفاف', 'اسمرار'], 2.2],
+      body: ['البطن', [[200, 355]], ['تشققات', 'جفاف', 'اسمرار'], 1.9],
+      butt: ['المؤخرة', [[175, 424], [225, 424]], ['سيلوليت', 'تشققات', 'حبوب', 'اسمرار', 'جفاف'], 2.3],
+      arms: ['اليدين', [[45, 400], [322, 400], [30, 585], [338, 585]], ['جفاف', 'حبوب', 'اسمرار'], 1.3],
+      legs: ['الرجلين', [[115, 690], [235, 690]], ['شعر تحت الجلد', 'جفاف', 'اسمرار'], 1.5],
+      feet: ['القدمين', [[130, 895], [232, 895]], ['تشققات', 'جفاف'], 2.4],
+      under: ['تحت الإبط', [[105, 285], [262, 285]], ['اسمرار', 'تهيج', 'شعر تحت الجلد'], 2.2],
+      private: ['المنطقة الحساسة', [[200, 468]], ['اسمرار', 'تهيج', 'حبوب', 'شعر تحت الجلد'], 2.2]
+    };
+    const Z = {
+      face: [2.8, [200, 135]], hair: [2, [200, 120]], chest: [2.5, [200, 286]], body: [2.1, [200, 355]],
+      butt: [2.6, [200, 424]], arms: [1.2, [200, 330]], legs: [1.7, [200, 540]], feet: [2.6, [200, 665]],
+      under: [2.3, [200, 250]], private: [2.5, [200, 468]]
+    };
 
-     /* شعر متصل بالرأس */
-     let back='';
-     const curl=(x,y,r)=>{const X=x+sw*(y-hy)/120;return O(X,y,r*.88,r*1.05,c)+L(`M${X-r*.45} ${y-r*.55}q${r*.9} ${r*.5} 0 ${r*1.05}`,'rgba(255,225,200,.18)',2.5)};
-     if(st.hair==='كيرلي'){
-       back+=F(`M${200-face-14} ${hy-8}C${200-face-10} ${hy-98} ${200+face+10} ${hy-98} ${200+face+14} ${hy-8}L${200+face+24+sw} ${hy+148}Q200 ${hy+174} ${200-face-24+sw} ${hy+148}Z`,c);
-       for(let i=0;i<8;i++){const y=hy-26+i*21;back+=curl(200-face-10-(i%2)*7,y,20)+curl(200+face+10+(i%2)*7,y,20)}
-     }
-     if(st.hair==='ناعم')back=F(`M${200-face-14} ${hy-10}C${200-face-6} ${hy-96} ${200+face+6} ${hy-96} ${200+face+14} ${hy-10}L${218+face+sw} ${hy+156}Q200 ${hy+174} ${182-face+sw} ${hy+156}Z`,c);
-     if(st.hair==='قصير')back=F(`M${200-face-10} ${hy-10}C${200-face} ${hy-94} ${200+face} ${hy-94} ${200+face+10} ${hy-10}L${212+face+sw} ${hy+60}Q200 ${hy+78} ${188-face+sw} ${hy+60}Z`,c);
-     if(st.hair==='كعكة')back=O(200+sw/2,hy-74,30,27,c)+O(200,hy-42,face+8,48,c);
+    let st = { h: state.height || 165, w: state.weight || 130, vol: 100, col: '#3b2620', hair: 'كيرلي', smile: false, pr: {}, img: {} }, sel = null;
+    try { Object.assign(st, JSON.parse(localStorage.getItem('me2') || '{}')); } catch (e) {}
+    st.h = state.height || st.h; st.w = state.weight || st.w;
+    const saveMe = () => { try { localStorage.setItem('me2', JSON.stringify(st)); } catch (e) {} };
 
-     let g=back;
-     /* أرجل بمعالم أنثوية */
-     for(const d of[-1,1]){const x=200+d*hx;
-      g+=T(x,Y(432),200+d*(hx+2),Y(555),leg+7,leg*.68,pants)+T(200+d*(hx+2),Y(550),200+d*(hx+4),Y(670),leg*.68,leg*.42,pants)+O(200+d*(hx+7),Y(682),15+f*5,9,'#8d7570')}
+    const hEl = document.getElementById('h'), wEl = document.getElementById('w'), hv = document.getElementById('hv'), wv = document.getElementById('wv');
+    const areas = document.getElementById('areas'), panel = document.getElementById('panel'), stylesBox = document.getElementById('styles'), colorsBox = document.getElementById('colors');
+    const smileBtn = document.getElementById('smile'), hiBtn = document.getElementById('hi'), backBtn = document.getElementById('back');
 
-     /* رقبة متصلة بالرأس والجذع */
-     g+=F(`M${183} ${hy+24}Q200 ${hy+32} ${217} ${hy+24}L${224} ${Y(242)}Q200 ${Y(252)} ${176} ${Y(242)}Z`,skin);
-
-     /* جذع أنثوي (أكتاف، خصر مرسوم، حوض) */
-     g+=F(`M${200-sh} ${Y(244)}Q200 ${Y(224)} ${200+sh} ${Y(244)}C${200+sh+4} ${Y(298)} ${200+wa} ${Y(320)} ${200+wa} ${Y(356)}C${200+wa+6} ${Y(388)} ${200+hp} ${Y(404)} ${200+hp} ${Y(422)}L${200-hp} ${Y(422)}C${200-hp} ${Y(404)} ${200-wa-6} ${Y(388)} ${200-wa} ${Y(356)}C${200-wa} ${Y(320)} ${200-sh-4} ${Y(298)} ${200-sh} ${Y(244)}Z`,shirt);
-
-     /* صدر منفصل بوضوح */
-     const bOff=24+f*10, bRx=21+f*7, bRy=18+f*6, bY=Y(282);
-     g+=O(200-bOff,bY,bRx,bRy,'rgba(122,48,74,.22)');
-     g+=O(200+bOff,bY,bRx,bRy,'rgba(122,48,74,.22)');
-     g+=O(200-bOff,bY-2,bRx*.94,bRy*.92,'#e2a3b0',.72);
-     g+=O(200+bOff,bY-2,bRx*.94,bRy*.92,'#e2a3b0',.72);
-     g+=L(`M${200-bOff-bRx*.55} ${bY+bRy*.35}Q${200-bOff} ${bY+bRy*1.12} ${200-bOff+bRx*.45} ${bY+bRy*.55}`,'#964862',2.4);
-     g+=L(`M${200+bOff+bRx*.55} ${bY+bRy*.35}Q${200+bOff} ${bY+bRy*1.12} ${200+bOff-bRx*.45} ${bY+bRy*.55}`,'#964862',2.4);
-
-     /* حوض وبنطال */
-     g+=F(`M${200-hp} ${Y(416)}H${200+hp}Q${200+hp+5} ${Y(452)} ${200+hx+leg/2} ${Y(482)}L200 ${Y(464)}L${200-hx-leg/2} ${Y(482)}Q${195-hp} ${Y(452)} ${200-hp} ${Y(416)}Z`,pants);
-     g+=L(`M182 ${Y(234)}Q200 ${Y(248)} 218 ${Y(234)}`,'#a85d69',6);
-
-     /* ذراعان */
-     const age=(t-wave)/1600,up=age>=0&&age<1?Math.min(1,Math.sin(age*Math.PI)*2):0;
-     const out=Math.max(sh,wa*.82)+12;
-     for(const d of[-1,1]){const u=d>0?up:0,sx=200+d*(sh-6),sy=Y(250);
-      const ex=200+d*(out+u*28),ey=Y(336)-u*55*k;
-      const px=200+d*(out+8+u*44)+u*Math.sin(t/90)*14,py=Y(418)-u*205*k;
-      g+=T(sx,sy,ex,ey,arm+5,arm*.76,shirt)+T(ex,ey,px,py,arm*.76,arm*.48,shirt);
-      const hd=u>.5?-1:1;g+=O(px,py+hd*8,8+f*3,11+f*2.5,skin)+T(px-d*6,py+hd*4,px-d*12,py+hd*16,6,4,skin);
-      for(let i=-1;i<2;i++)g+=T(px+i*4.5,py+hd*12,px+i*5,py+hd*(25-Math.abs(i)*3),5,3.5,skin);
-      pts['hand'+d]=[px,py]}
-
-     /* رأس متصل بالرقبة */
-     const jw=face*(.54+Math.max(0,f)*.22),ch=hy+64+f*6;
-     g+=F(`M${200-face} ${hy-4}C${200-face} ${hy-74} ${200+face} ${hy-74} ${200+face} ${hy-4}C${200+face} ${hy+32} ${200+jw} ${ch} 200 ${ch}C${200-jw} ${ch} ${200-face} ${hy+32} ${200-face} ${hy-4}Z`,skin);
-     const blink=t%3800<140;
-     for(const d of[-1,1]){const x=200+d*22;
-      g+=blink?L(`M${x-10} ${hy}q10 5 20 0`,'#3a2018',2.5):O(x,hy,10,6.5,'#fbf3ee')+O(x,hy,5.6,6,'#5a3320')+O(x,hy,2.8,3,'#160c08')+O(x+2,hy-2,1.6,1.6,'#fff')+L(`M${x-11} ${hy}Q${x} ${hy-11} ${x+11} ${hy-1}`,'#2a1710',2.5);
-      if(!blink)g+=L(`M${x-9} ${hy-11}q9 -5 18 0`,'rgba(120,65,45,.45)',1.5);
-      g+=L(`M${x-12} ${hy-18}q12 -7 24 0`,c,4)+O(200+d*34,hy+20,11,6,'#e4646c',st.smile?.4:.18)}
-     g+=L(`M203 ${hy+2}q1 10 3 15`,'rgba(150,85,55,.4)',2.5)+L(`M193 ${hy+18}q7 6 14 0`,'#a9684a',2);
-     g+=st.smile?F(`M181 ${hy+28}Q200 ${hy+54} 219 ${hy+28}Z`,'#8c2f3f')+F(`M186 ${hy+29}h28l-4 6h-20Z`,'#fff'):F(`M187 ${hy+32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`,'#a85560')+F(`M187 ${hy+32}q13 4 26 0q-13 13 -26 0Z`,'#bd6870');
-
-     /* غرة متصلة بالرأس */
-     g+=F(`M${200-face-2} ${hy+4}C${200-face} ${hy-82} ${200+face} ${hy-82} ${202+face} ${hy+4}Q${200+face*.72} ${hy-42} 188 ${hy-40}Q${200-face*.8} ${hy-30} ${198-face} ${hy+4}Z`,c);
-
-     const A={face:[[200,hy+18]],hair:[[200,hy-45]],body:[[200,Y(290)],[200,Y(375)]],arms:[pts['hand-1'],pts.hand1],
-      legs:[[200-hx,Y(545)],[200+hx,Y(545)]],feet:[[191-hx,Y(682)],[209+hx,Y(682)]],under:[[200-sh+8,Y(262)],[192+sh,Y(262)]],private:[[200,Y(440)]]};
-     for(const n in R){(st.pr[n]||[]).forEach((name,j)=>A[n].forEach((a,m)=>{
-      if(name==='هالات'){for(const d of[-1,1])g+=O(200+d*22,hy+11,11,4.5,'#6b4a7a',.55);return}
-      for(let i=0;i<5;i++){const q=i*2.4+j*1.7+m,r=n==='face'?14+i*6:5+i*3;g+=mark(name,a[0]+Math.cos(q)*r,a[1]+Math.sin(q)*r*.6+(n==='face'?4:0))}}))}
-     spark=spark.filter(p=>t-p[1]<900);
-     for(const p of spark){const q=(t-p[1])/900;for(const a of A[p[0]])for(let i=0;i<6;i++)g+=O(a[0]+Math.cos(i)*50*q,a[1]+Math.sin(i)*50*q,4*(1-q),4*(1-q),'#e8b23a')}
-     let goal=[200,360,1];
-     if(sel){const a=A[sel];goal=[200,sel==='arms'?Y(350):a[0][1],Z[sel][0]]}
-     view=view.map((v,i)=>v+(goal[i]-v)*.1);
-     const vw=400/view[2],vh=720/view[2];c_.setAttribute('viewBox',[view[0]-vw/2,view[1]-vh/2,vw,vh].join(' '));
-     c_.innerHTML=O(200,695,80+f*70,10,'#784046',.18)+'<defs>'+grad('sk','#e9b08a','#c4825c')+grad('sh','#d5909a','#a85d69')+grad('pa','#3b3f58','#20222f')+'</defs>'+g;pos=A;
-     requestAnimationFrame(draw);
+    for (const i of [hEl, wEl]) {
+      i.value = st[i.id];
+      i.oninput = () => { st[i.id] = +i.value; state.height = st.h; state.weight = st.w; save(); labels(); saveMe(); syncBodyKPI(); };
+      i.onchange = () => { wave = performance.now(); };
     }
-    c_.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(c_.getScreenCTM().inverse());let best=null,d=75;
-     for(const n in pos)for(const a of pos[n]){const m=Math.hypot(a[0]-p.x,a[1]-p.y);if(m<d){d=m;best=n}}sel=best;menu()};
+    function labels() { hv.textContent = st.h; wv.textContent = st.w; smileBtn.className = st.smile ? 'on' : ''; }
+    function btn(box, text, fn, on) { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; if (on) b.className = 'on'; box.appendChild(b); return b; }
 
-    function syncBodyKPI(){
-      const w=Number(state.weight)||130, h=Number(state.height)||165;
-      const bmi=w/Math.pow(h/100,2);
-      document.getElementById("kpiBody").textContent=`${w} كجم • ${h} سم`;
-      document.getElementById("bmiBadge").textContent=`BMI: ${bmi.toFixed(1)}`;
-      document.getElementById("weightIn").value=w;
-      document.getElementById("heightIn").value=h;
-      st.w=w; st.h=h; wEl.value=w; hEl.value=h; labels(); saveMe();
+    function menu() {
+      areas.innerHTML = ''; panel.innerHTML = '';
+      for (const k in R) { const n = (st.pr[k] || []).length; btn(areas, R[k][0] + (n ? ' (' + n + ')' : ''), () => { sel = k; menu(); }, sel === k); }
+      if (!sel) return;
+      const list = st.pr[sel] = st.pr[sel] || [];
+      const add = document.createElement('div'); panel.appendChild(add);
+      const put = (v) => { if (v && !list.includes(v)) { list.push(v); saveMe(); menu(); } };
+      R[sel][2].forEach((v) => btn(add, '+ ' + v, () => put(v)));
+      const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'مشكلة ثانية…'; add.appendChild(inp);
+      btn(add, 'أضيفي', () => put(inp.value.trim()));
+      list.forEach((v) => photos(sel, v));
+      list.forEach((v) => btn(panel, '✓ عالجت: ' + v, () => { delete st.img[sel + '|' + v]; list.splice(list.indexOf(v), 1); spark.push([sel, performance.now()]); saveMe(); menu(); }, true));
+    }
+    backBtn.onclick = () => { sel = null; menu(); };
+    smileBtn.onclick = () => { st.smile = !st.smile; labels(); saveMe(); };
+
+    let H = st.h, W = st.w, wave = -9999, view = [200, 360, 1], spark = [], pts = {};
+    let lookX = 0, lookY = 0;
+    const c_ = document.getElementById('c');
+    c_.onpointermove = (e) => {
+      const r = c_.getBoundingClientRect();
+      lookX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      lookY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+    };
+    c_.onpointerleave = () => { lookX = 0; lookY = 0; };
+
+    ['كيرلي', 'ناعم', 'قصير', 'كعكة'].forEach((n) => btn(stylesBox, n, () => { st.hair = n; saveMe(); }));
+    [['#1d1a1c', 'أسود'], ['#3b2620', 'بني'], ['#8a4b25', 'بني فاتح'], ['#c99a4e', 'أشقر'], ['#8c2f3f', 'عنابي']].forEach((a) => btn(colorsBox, a[1], () => { st.col = a[0]; saveMe(); }));
+    hiBtn.onclick = () => { wave = performance.now(); };
+
+    const el = (t, a) => '<' + t + ' ' + Object.entries(a).map(([k, v]) => k + '="' + v + '"').join(' ') + '/>';
+    const O = (x, y, rx, ry, fill, o = 1, extra = '') => el('ellipse', { cx: x, cy: y, rx, ry, fill, opacity: o }) + extra;
+    const L = (d, col, wd, o = 1) => el('path', { d, stroke: col, 'stroke-width': wd, opacity: o, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const F = (d, fill, o = 1) => el('path', { d, fill, opacity: o });
+    const grad = (id, c0, c1) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".75"><stop offset=".35" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
+    const T = (x1, y1, x2, y2, a, b, col) => { const n = Math.hypot(x2 - x1, y2 - y1) || 1, u = (y1 - y2) / n / 2, v = (x2 - x1) / n / 2; return F(`M${x1 + u * a} ${y1 + v * a}L${x2 + u * b} ${y2 + v * b}A${b / 2} ${b / 2} 0 0 0 ${x2 - u * b} ${y2 - v * b}L${x1 - u * a} ${y1 - v * a}A${a / 2} ${a / 2} 0 0 0 ${x1 + u * a} ${y1 + v * a}Z`, col); };
+    const skin = 'url(#sk)', shirt = 'url(#sh)', pants = 'url(#pa)';
+
+    /* علامات جلدية واقعية تزداد وضوحاً عند التكبير بدون تضاريس زائفة */
+    function mark(n, x, y, zoomLevel) {
+      const z = Math.min(1.6, Math.max(0.75, zoomLevel / 1.4));
+      if (n === 'سيلوليت') return el('ellipse', { cx: x, cy: y, rx: 11 * z, ry: 5.5 * z, fill: '#9d6c68', opacity: 0.24 * z, filter: 'url(#skinBlur)' });
+      if (n === 'حبوب') return O(x, y, 4.2 * z, 4.2 * z, '#cf4452', 0.34 * z) + O(x, y, 1.9 * z, 1.9 * z, '#a82a3b', 0.45 * z);
+      if (n === 'تصبغات' || n === 'اسمرار') return el('ellipse', { cx: x, cy: y, rx: 12 * z, ry: 8 * z, fill: '#6e3f28', opacity: 0.28 * z, filter: 'url(#skinBlur)' });
+      if (n === 'تهيج') return el('ellipse', { cx: x, cy: y, rx: 13 * z, ry: 8.5 * z, fill: '#df4558', opacity: 0.26 * z, filter: 'url(#skinBlur)' });
+      if (n === 'جفاف') return el('ellipse', { cx: x, cy: y, rx: 10 * z, ry: 6 * z, fill: '#fff3e4', opacity: 0.32 * z, filter: 'url(#skinBlur)' });
+      if (n === 'تشققات') return L(`M${x - 6 * z} ${y}Q${x} ${y - 2 * z} ${x + 6 * z} ${y + 1.5 * z}`, '#8a4c56', 1.1 * z, 0.36 * z);
+      if (n === 'قشرة') return O(x, y, 2.2 * z, 1.4 * z, '#ffffff', 0.72 * z);
+      if (n === 'تساقط') return O(x, y, 6 * z, 4.5 * z, '#e3b393', 0.35 * z);
+      if (n === 'تقصف') return L(`M${x} ${y}L${x - 2 * z} ${y + 5 * z}M${x} ${y}L${x + 2 * z} ${y + 5 * z}`, '#c6933c', 1.1 * z, 0.55 * z);
+      if (n === 'شعر تحت الجلد') return O(x, y, 3.2 * z, 3.2 * z, '#9a4347', 0.42 * z);
+      return O(x, y, 4.5 * z, 4.5 * z, '#8e44ad', 0.38 * z);
+    }
+
+    function addPhoto(key, file) {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, 500 / Math.max(im.width, im.height)), o = document.createElement('canvas');
+          o.width = im.width * k; o.height = im.height * k; o.getContext('2d').drawImage(im, 0, 0, o.width, o.height);
+          (st.img[key] = st.img[key] || []).push(o.toDataURL('image/jpeg', 0.75));
+          try { saveMe(); menu(); } catch (e) { notify('تعذر حفظ الصورة'); }
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function photos(k, v) {
+      if (k === 'private') return;
+      const key = k + '|' + v, d = document.createElement('div'); panel.appendChild(d);
+      const l = document.createElement('label'); l.textContent = '📷 صورة لـ' + v + ' ';
+      const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = () => f.files[0] && addPhoto(key, f.files[0]);
+      l.appendChild(f); d.appendChild(l);
+      (st.img[key] || []).forEach((src, i) => {
+        const im = new Image(); im.src = src; im.width = 80; im.style.margin = '4px'; im.onclick = () => { im.width = im.width === 80 ? 320 : 80; };
+        d.appendChild(im); btn(d, 'حذف', () => { st.img[key].splice(i, 1); saveMe(); menu(); });
+      });
+    }
+
+    let pos = {};
+    function draw(t) {
+      H += (st.h - H) * 0.1; W += (st.w - W) * 0.1;
+      const f = Math.sqrt((W / H) / (70 / 160)) - 1, k = H / 160;
+      const sw = Math.sin(t / 700) * 3 + lookX * 5, br = Math.sin(t / 600) * 1.4;
+      const sh = 55 + f * 42, wa = 38 + f * 96 + br, hp = 62 + f * 106, arm = 23 + f * 28, leg = 36 + f * 46, face = 48 + f * 22;
+      const Y = (y) => 690 - (690 - y) * k;
+      const hy = Y(225) - 90 + lookY * 3;
+      const hx = Math.max(20, hp * 0.42), c = st.col;
+
+      /* شعر متصل بالرأس */
+      let back = '';
+      const curl = (x, y, r) => { const X = x + sw * (y - hy) / 120; return O(X, y, r * 0.88, r * 1.05, c) + L(`M${X - r * 0.45} ${y - r * 0.55}q${r * 0.9} ${r * 0.5} 0 ${r * 1.05}`, 'rgba(255,225,200,.18)', 2.5); };
+      if (st.hair === 'كيرلي') {
+        back += F(`M${200 - face - 14} ${hy - 8}C${200 - face - 10} ${hy - 98} ${200 + face + 10} ${hy - 98} ${200 + face + 14} ${hy - 8}L${200 + face + 24 + sw} ${hy + 148}Q200 ${hy + 174} ${200 - face - 24 + sw} ${hy + 148}Z`, c);
+        for (let i = 0; i < 8; i++) { const y = hy - 26 + i * 21; back += curl(200 - face - 10 - (i % 2) * 7, y, 20) + curl(200 + face + 10 + (i % 2) * 7, y, 20); }
+      }
+      if (st.hair === 'ناعم') back = F(`M${200 - face - 14} ${hy - 10}C${200 - face - 6} ${hy - 96} ${200 + face + 6} ${hy - 96} ${200 + face + 14} ${hy - 10}L${218 + face + sw} ${hy + 156}Q200 ${hy + 174} ${182 - face + sw} ${hy + 156}Z`, c);
+      if (st.hair === 'قصير') back = F(`M${200 - face - 10} ${hy - 10}C${200 - face} ${hy - 94} ${200 + face} ${hy - 94} ${200 + face + 10} ${hy - 10}L${212 + face + sw} ${hy + 60}Q200 ${hy + 78} ${188 - face + sw} ${hy + 60}Z`, c);
+      if (st.hair === 'كعكة') back = O(200 + sw / 2, hy - 74, 30, 27, c) + O(200, hy - 42, face + 8, 48, c);
+
+      let g = back;
+      /* أرجل */
+      for (const d of [-1, 1]) {
+        const x = 200 + d * hx;
+        g += T(x, Y(448), 200 + d * (hx + 2), Y(558), leg + 6, leg * 0.68, pants) + T(200 + d * (hx + 2), Y(554), 200 + d * (hx + 4), Y(670), leg * 0.68, leg * 0.42, pants) + O(200 + d * (hx + 7), Y(682), 15 + f * 5, 9, '#8d7570');
+      }
+
+      /* رقبة متصلة */
+      g += F(`M183 ${hy + 24}Q200 ${hy + 32} 217 ${hy + 24}L224 ${Y(242)}Q200 ${Y(252)} 176 ${Y(242)}Z`, skin);
+
+      /* جذع */
+      g += F(`M${200 - sh} ${Y(244)}Q200 ${Y(224)} ${200 + sh} ${Y(244)}C${200 + sh + 4} ${Y(298)} ${200 + wa} ${Y(320)} ${200 + wa} ${Y(356)}C${200 + wa + 6} ${Y(388)} ${200 + hp} ${Y(404)} ${200 + hp} ${Y(428)}L${200 - hp} ${Y(428)}C${200 - hp} ${Y(404)} ${200 - wa - 6} ${Y(388)} ${200 - wa} ${Y(356)}C${200 - wa} ${Y(320)} ${200 - sh - 4} ${Y(298)} ${200 - sh} ${Y(244)}Z`, shirt);
+
+      /* صدر منفصل */
+      const bOff = 24 + f * 10, bRx = 21 + f * 7, bRy = 18 + f * 6, bY = Y(286);
+      g += O(200 - bOff, bY + 2, bRx, bRy, '#7a304a', 0.22) + O(200 + bOff, bY + 2, bRx, bRy, '#7a304a', 0.22);
+      g += O(200 - bOff, bY - 2, bRx * 0.94, bRy * 0.92, '#e2a3b0', 0.72) + O(200 + bOff, bY - 2, bRx * 0.94, bRy * 0.92, '#e2a3b0', 0.72);
+      g += L(`M${200 - bOff - bRx * 0.55} ${bY + bRy * 0.35}Q${200 - bOff} ${bY + bRy * 1.12} ${200 - bOff + bRx * 0.45} ${bY + bRy * 0.55}`, '#964862', 2.4);
+      g += L(`M${200 + bOff + bRx * 0.55} ${bY + bRy * 0.35}Q${200 + bOff} ${bY + bRy * 1.12} ${200 + bOff - bRx * 0.45} ${bY + bRy * 0.55}`, '#964862', 2.4);
+
+      /* مؤخرة واضحة ومنفصلة */
+      const pOff = 27 + f * 12, pRx = 29 + f * 10, pRy = 24 + f * 8, pY = Y(424);
+      g += F(`M${200 - hp} ${Y(414)}H${200 + hp}Q${200 + hp + 6} ${Y(454)} ${200 + hx + leg / 2} ${Y(484)}L200 ${Y(468)}L${200 - hx - leg / 2} ${Y(484)}Q${194 - hp} ${Y(454)} ${200 - hp} ${Y(414)}Z`, pants);
+      g += O(200 - pOff, pY, pRx, pRy, '#4b455e', 0.88) + O(200 + pOff, pY, pRx, pRy, '#4b455e', 0.88);
+      g += L(`M200 ${pY - pRy * 0.55}Q204 ${pY + pRy * 0.25} 200 ${pY + pRy * 0.95}`, '#1e1b29', 2.6, 0.72);
+
+      /* ذراعان */
+      const age = (t - wave) / 1600, up = age >= 0 && age < 1 ? Math.min(1, Math.sin(age * Math.PI) * 2) : 0;
+      const out = Math.max(sh, wa * 0.82) + 12;
+      for (const d of [-1, 1]) {
+        const u = d > 0 ? up : 0, sx = 200 + d * (sh - 6), sy = Y(250);
+        const ex = 200 + d * (out + u * 28), ey = Y(336) - u * 55 * k;
+        const px = 200 + d * (out + 8 + u * 44) + u * Math.sin(t / 90) * 14, py = Y(418) - u * 205 * k;
+        g += T(sx, sy, ex, ey, arm + 5, arm * 0.76, shirt) + T(ex, ey, px, py, arm * 0.76, arm * 0.48, shirt);
+        const hd = u > 0.5 ? -1 : 1; g += O(px, py + hd * 8, 8 + f * 3, 11 + f * 2.5, skin) + T(px - d * 6, py + hd * 4, px - d * 12, py + hd * 16, 6, 4, skin);
+        for (let i = -1; i < 2; i++) g += T(px + i * 4.5, py + hd * 12, px + i * 5, py + hd * (25 - Math.abs(i) * 3), 5, 3.5, skin);
+        pts['hand' + d] = [px, py];
+      }
+
+      /* رأس بملامح أوضح */
+      const jw = face * (0.54 + Math.max(0, f) * 0.22), ch = hy + 64 + f * 6;
+      const fx = 200 + lookX * 5;
+      g += F(`M${fx - face} ${hy - 4}C${fx - face} ${hy - 74} ${fx + face} ${hy - 74} ${fx + face} ${hy - 4}C${fx + face} ${hy + 32} ${fx + jw} ${ch} ${fx} ${ch}C${fx - jw} ${ch} ${fx - face} ${hy + 32} ${fx - face} ${hy - 4}Z`, skin);
+      const blink = t % 3800 < 140;
+      for (const d of [-1, 1]) {
+        const x = fx + d * 22 + lookX * 2.2, ey = hy + lookY * 1.6;
+        g += blink
+          ? L(`M${x - 10} ${ey}q10 5 20 0`, '#3a2018', 2.6)
+          : O(x, ey, 10.5, 6.8, '#fcf6f2') + O(x + lookX * 2, ey + lookY * 1.2, 5.8, 6.2, '#54301f') + O(x + lookX * 2.5, ey + lookY * 1.5, 2.9, 3.2, '#140b08') + O(x + 2.2, ey - 2, 1.8, 1.8, '#fff') + L(`M${x - 11.5} ${ey - 0.5}Q${x} ${ey - 11.5} ${x + 11.5} ${ey - 1.5}`, '#26140f', 2.8);
+        if (!blink) g += L(`M${x - 9.5} ${ey - 11}q9.5 -5.5 19 0`, 'rgba(110,55,38,.48)', 1.5);
+        g += L(`M${x - 12.5} ${ey - 18.5}q12.5 -7.5 25 0`, c, 4.2) + O(fx + d * 34, hy + 20, 11, 6, '#e4646c', st.smile ? 0.42 : 0.2);
+      }
+      g += L(`M${fx + 3} ${hy + 2}q1.5 10 3.5 15`, 'rgba(140,75,48,.45)', 2.4) + L(`M${fx - 7} ${hy + 18}q7 6 14 0`, '#a9684a', 2.2);
+      g += st.smile
+        ? F(`M${fx - 19} ${hy + 28}Q${fx} ${hy + 54} ${fx + 19} ${hy + 28}Z`, '#8c2f3f') + F(`M${fx - 14} ${hy + 29}h28l-4 6h-20Z`, '#fff')
+        : F(`M${fx - 13} ${hy + 32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`, '#a85560') + F(`M${fx - 13} ${hy + 32}q13 4 26 0q-13 13 -26 0Z`, '#bd6870');
+
+      /* غرة متصلة */
+      g += F(`M${fx - face - 2} ${hy + 4}C${fx - face} ${hy - 82} ${fx + face} ${hy - 82} ${fx + face + 2} ${hy + 4}Q${fx + face * 0.72} ${hy - 42} ${fx - 12} ${hy - 40}Q${fx - face * 0.8} ${hy - 30} ${fx - face - 2} ${hy + 4}Z`, c);
+
+      const A = {
+        face: [[fx, hy + 18]], hair: [[fx, hy - 45]], chest: [[200 - bOff, bY], [200 + bOff, bY]],
+        body: [[200, Y(355)]], butt: [[200 - pOff, pY], [200 + pOff, pY]], arms: [pts['hand-1'], pts.hand1],
+        legs: [[200 - hx, Y(545)], [200 + hx, Y(545)]], feet: [[191 - hx, Y(682)], [209 + hx, Y(682)]],
+        under: [[200 - sh + 8, Y(262)], [192 + sh, Y(262)]], private: [[200, Y(468)]]
+      };
+
+      const zoomNow = view[2] || 1;
+      for (const n in R) {
+        (st.pr[n] || []).forEach((name, j) => A[n].forEach((a, m) => {
+          if (name === 'هالات') { for (const d of [-1, 1]) g += O(fx + d * 22, hy + 11, 11, 4.5, '#6b4a7a', 0.45); return; }
+          for (let i = 0; i < 5; i++) {
+            const q = i * 2.4 + j * 1.7 + m, r = n === 'face' ? 14 + i * 5.5 : 6 + i * 3.2;
+            g += mark(name, a[0] + Math.cos(q) * r, a[1] + Math.sin(q) * r * 0.62 + (n === 'face' ? 4 : 0), zoomNow);
+          }
+        }));
+      }
+
+      spark = spark.filter((p) => t - p[1] < 900);
+      for (const p of spark) { const q = (t - p[1]) / 900; for (const a of A[p[0]]) for (let i = 0; i < 6; i++) g += O(a[0] + Math.cos(i) * 50 * q, a[1] + Math.sin(i) * 50 * q, 4 * (1 - q), 4 * (1 - q), '#e8b23a'); }
+
+      let goal = [200, 360, 1];
+      if (sel) { const a = A[sel]; goal = [a[0][0], sel === 'arms' ? Y(350) : a[0][1], Z[sel][0]]; }
+      view = view.map((v, i) => v + (goal[i] - v) * 0.1);
+      const vw = 400 / view[2], vh = 720 / view[2];
+      c_.setAttribute('viewBox', [view[0] - vw / 2, view[1] - vh / 2, vw, vh].join(' '));
+      const defs = '<defs>' + grad('sk', '#e9b08a', '#c4825c') + grad('sh', '#d5909a', '#a85d69') + grad('pa', '#3b3f58', '#20222f') + '<filter id="skinBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter></defs>';
+      c_.innerHTML = O(200, 695, 80 + f * 70, 10, '#784046', 0.18) + defs + g;
+      pos = A;
+      requestAnimationFrame(draw);
+    }
+
+    c_.onclick = (e) => {
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(c_.getScreenCTM().inverse());
+      let best = null, d = 75;
+      for (const n in pos) for (const a of pos[n]) { const m = Math.hypot(a[0] - p.x, a[1] - p.y); if (m < d) { d = m; best = n; } }
+      sel = best; menu();
+    };
+
+    function syncBodyKPI() {
+      const w = Number(state.weight) || 130, h = Number(state.height) || 165;
+      const bmi = w / Math.pow(h / 100, 2);
+      document.getElementById("kpiBody").textContent = `${w} كجم • ${h} سم`;
+      document.getElementById("bmiBadge").textContent = `BMI: ${bmi.toFixed(1)}`;
+      document.getElementById("weightIn").value = w;
+      document.getElementById("heightIn").value = h;
+      st.w = w; st.h = h; wEl.value = w; hEl.value = h; labels(); saveMe();
     }
 
     function render() {
