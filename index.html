@@ -93,24 +93,46 @@
       padding: 12px;
       text-align: center;
     }
+    .avatar-stage { position: relative; max-width: 420px; margin: 0 auto; }
     .avatar-box svg#c {
       width: 100%;
-      max-width: 420px;
-      height: 470px;
+      height: 490px;
       touch-action: manipulation;
       display: block;
-      margin: 0 auto;
       cursor: pointer;
     }
+    .pin-dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: #c7648d;
+      box-shadow: 0 0 0 4px rgba(199, 100, 141, 0.25), 0 4px 10px rgba(44, 27, 35, 0.25);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+      padding: 0;
+      margin: 0;
+    }
+    .pin-dot:hover, .pin-dot.on { transform: translate(-50%, -50%) scale(1.32); background: #8c2f3f; }
+    .pin-dot.has-pr::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 999px;
+      border: 1.5px solid #8c2f3f;
+    }
+
     .avatar-box #p { max-width: 420px; margin: 8px auto 0; }
     .avatar-box label { display: block; max-width: 360px; margin: 10px auto; font-size: 0.88rem; }
     .avatar-box input[type="range"] { width: 100%; accent-color: #b96b78; padding: 0; border: none; background: transparent; }
     .avatar-box input[type="text"] { width: 140px; display: inline-block; margin: 4px; padding: 6px 10px; }
-    .avatar-box button {
+    .avatar-box button.ctrl {
       font: inherit; margin: 3px; padding: 7px 12px; border-radius: 20px;
       border: 1px solid #b96b78; background: transparent; color: inherit; cursor: pointer;
     }
-    .avatar-box button.on { background: #b96b78; color: #fff; }
+    .avatar-box button.ctrl.on { background: #b96b78; color: #fff; }
 
     .toast {
       position: fixed; bottom: 20px; left: 20px; background: var(--ink); color: #fff;
@@ -178,18 +200,20 @@
           <div class="card">
             <h3>شخصيتي التفاعلية</h3>
             <div class="avatar-box">
-              <svg id="c" viewBox="0 0 400 720"></svg>
+              <div class="avatar-stage" id="stage">
+                <svg id="c" viewBox="0 0 400 720"></svg>
+                <div id="pins"></div>
+              </div>
               <div id="p">
-                <div id="areas"></div>
                 <div id="panel"></div>
                 <label>الطول: <b id="hv"></b> سم<input id="h" type="range" min="140" max="190"></label>
                 <label>الوزن: <b id="wv"></b> كجم<input id="w" type="range" min="40" max="200"></label>
                 <div>التسريحة: <span id="styles"></span></div>
                 <div>لون الشعر: <span id="colors"></span></div>
-                <button id="viewSide">أمام / خلف</button>
-                <button id="smile">ابتسامة</button>
-                <button id="hi">سلّمي</button>
-                <button id="back">عرض كامل</button>
+                <button class="ctrl" id="viewSide">أمام / خلف</button>
+                <button class="ctrl" id="smile">ابتسامة</button>
+                <button class="ctrl" id="hi">سلّمي</button>
+                <button class="ctrl" id="back">عرض كامل</button>
               </div>
             </div>
           </div>
@@ -280,7 +304,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "mon_cockpit_2027_ar_v7";
+    const KEY = "mon_cockpit_2027_ar_v8";
     const defaults = {
       xp: 0, water: 0, weight: 130, height: 165, notes: "",
       tasks: [{ id: 1, title: "مراجعة أولويات الأسبوع", done: false }],
@@ -297,21 +321,23 @@
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     const R = {
-      face: ['الوجه والشفاه', [[183, 140]], ['حبوب', 'هالات', 'تصبغات', 'اسمرار الشفايف', 'جفاف'], 2.7],
-      hair: ['الشعر', [[85, 190], [285, 190]], ['قشرة', 'تساقط', 'تقصف'], 1.7],
-      chest: ['الصدر', [[178, 286], [222, 286]], ['حبوب', 'تشققات', 'جفاف', 'اسمرار'], 2.2],
-      body: ['البطن', [[200, 355]], ['تشققات', 'جفاف', 'اسمرار'], 1.9],
-      butt: ['المؤخرة', [[175, 424], [225, 424]], ['سيلوليت', 'تشققات', 'حبوب', 'اسمرار', 'جفاف'], 2.4],
-      arms: ['اليدين', [[45, 400], [322, 400], [30, 585], [338, 585]], ['جفاف', 'حبوب', 'اسمرار'], 1.3],
-      legs: ['الرجلين', [[115, 690], [235, 690]], ['شعر تحت الجلد', 'جفاف', 'اسمرار'], 1.5],
-      feet: ['القدمين', [[130, 895], [232, 895]], ['تشققات', 'جفاف'], 2.4],
-      under: ['تحت الإبط', [[105, 285], [262, 285]], ['اسمرار', 'تهيج', 'شعر تحت الجلد'], 2.2],
+      face: ['الوجه والشفاه', [[183, 140]], ['حبوب', 'هالات', 'تصبغات', 'اسمرار الشفايف', 'جفاف'], 2.8],
+      hair: ['الشعر', [[85, 190], [285, 190]], ['قشرة', 'تساقط', 'تقصف'], 1.9],
+      chest: ['الصدر', [[178, 286], [222, 286]], ['حبوب', 'تشققات', 'جفاف', 'اسمرار'], 2.3],
+      body: ['البطن', [[200, 355]], ['تشققات', 'جفاف', 'اسمرار'], 2.0],
+      butt: ['المؤخرة', [[175, 424], [225, 424]], ['سيلوليت', 'تشققات', 'حبوب', 'اسمرار', 'جفاف'], 2.5],
+      under: ['تحت الإبط', [[105, 285], [262, 285]], ['اسمرار', 'تهيج', 'شعر تحت الجلد'], 2.3],
+      elbows: ['الكوع', [[95, 345], [305, 345]], ['اسمرار', 'جفاف', 'تشققات'], 2.6],
+      arms: ['اليدين', [[45, 400], [322, 400], [30, 585], [338, 585]], ['جفاف', 'حبوب', 'اسمرار'], 1.6],
+      knees: ['الركب', [[158, 558], [242, 558]], ['اسمرار', 'جفاف', 'تشققات'], 2.7],
+      legs: ['الرجلين', [[115, 690], [235, 690]], ['شعر تحت الجلد', 'جفاف', 'اسمرار'], 1.7],
+      feet: ['القدمين', [[130, 895], [232, 895]], ['تشققات', 'جفاف'], 2.5],
       private: ['المنطقة الحساسة', [[200, 468]], ['اسمرار', 'تهيج', 'حبوب', 'شعر تحت الجلد'], 2.5]
     };
     const Z = {
-      face: [2.9, [200, 142]], hair: [2, [200, 120]], chest: [2.5, [200, 286]], body: [2.1, [200, 355]],
-      butt: [2.6, [200, 424]], arms: [1.2, [200, 330]], legs: [1.7, [200, 540]], feet: [2.6, [200, 665]],
-      under: [2.3, [200, 250]], private: [2.5, [200, 468]]
+      face: [2.9, [200, 142]], hair: [2.0, [200, 120]], chest: [2.5, [200, 286]], body: [2.1, [200, 355]],
+      butt: [2.6, [200, 424]], under: [2.3, [200, 250]], elbows: [2.8, [200, 345]], arms: [1.6, [200, 390]],
+      knees: [2.9, [200, 558]], legs: [1.8, [200, 560]], feet: [2.6, [200, 665]], private: [2.5, [200, 468]]
     };
 
     let st = { h: state.height || 165, w: state.weight || 130, vol: 100, col: '#3b2620', hair: 'كيرلي', smile: false, backView: false, pr: {}, img: {} }, sel = null;
@@ -320,7 +346,7 @@
     const saveMe = () => { try { localStorage.setItem('me2', JSON.stringify(st)); } catch (e) {} };
 
     const hEl = document.getElementById('h'), wEl = document.getElementById('w'), hv = document.getElementById('hv'), wv = document.getElementById('wv');
-    const areas = document.getElementById('areas'), panel = document.getElementById('panel'), stylesBox = document.getElementById('styles'), colorsBox = document.getElementById('colors');
+    const pinsBox = document.getElementById('pins'), panel = document.getElementById('panel'), stylesBox = document.getElementById('styles'), colorsBox = document.getElementById('colors');
     const smileBtn = document.getElementById('smile'), hiBtn = document.getElementById('hi'), backBtn = document.getElementById('back'), viewSideBtn = document.getElementById('viewSide');
 
     for (const i of [hEl, wEl]) {
@@ -330,28 +356,34 @@
     }
     function labels() {
       hv.textContent = st.h; wv.textContent = st.w;
-      smileBtn.className = st.smile ? 'on' : '';
-      viewSideBtn.className = st.backView ? 'on' : '';
+      smileBtn.className = 'ctrl' + (st.smile ? ' on' : '');
+      viewSideBtn.className = 'ctrl' + (st.backView ? ' on' : '');
       viewSideBtn.textContent = st.backView ? 'عرض أمامي' : 'عرض خلفي';
     }
-    function btn(box, text, fn, on) { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; if (on) b.className = 'on'; box.appendChild(b); return b; }
+    function btn(box, text, fn, on, cls = 'ctrl') { const b = document.createElement('button'); b.className = cls + (on ? ' on' : ''); b.textContent = text; b.onclick = fn; box.appendChild(b); return b; }
 
     function menu() {
-      areas.innerHTML = ''; panel.innerHTML = '';
-      for (const k in R) { const n = (st.pr[k] || []).length; btn(areas, R[k][0] + (n ? ' (' + n + ')' : ''), () => { sel = k; if (k === 'butt') st.backView = true; menu(); }, sel === k); }
+      panel.innerHTML = '';
       if (!sel) return;
+      const head = document.createElement('div');
+      head.style.fontWeight = '700';
+      head.style.marginBottom = '6px';
+      head.textContent = R[sel][0];
+      panel.appendChild(head);
+
       const list = st.pr[sel] = st.pr[sel] || [];
       const add = document.createElement('div'); panel.appendChild(add);
-      const put = (v) => { if (v && !list.includes(v)) { list.push(v); saveMe(); menu(); } };
+      const put = (v) => { if (v && !list.includes(v)) { list.push(v); saveMe(); menu(); renderPins(); } };
       R[sel][2].forEach((v) => btn(add, '+ ' + v, () => put(v)));
       const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'مشكلة ثانية…'; add.appendChild(inp);
       btn(add, 'أضيفي', () => put(inp.value.trim()));
       list.forEach((v) => photos(sel, v));
-      list.forEach((v) => btn(panel, '✓ عالجت: ' + v, () => { delete st.img[sel + '|' + v]; list.splice(list.indexOf(v), 1); spark.push([sel, performance.now()]); saveMe(); menu(); }, true));
+      list.forEach((v) => btn(panel, '✓ عالجت: ' + v, () => { delete st.img[sel + '|' + v]; list.splice(list.indexOf(v), 1); spark.push([sel, performance.now()]); saveMe(); menu(); renderPins(); }, true));
     }
-    backBtn.onclick = () => { sel = null; st.backView = false; labels(); menu(); };
+
+    backBtn.onclick = () => { sel = null; st.backView = false; labels(); menu(); renderPins(); };
     smileBtn.onclick = () => { st.smile = !st.smile; labels(); saveMe(); };
-    viewSideBtn.onclick = () => { st.backView = !st.backView; labels(); saveMe(); };
+    viewSideBtn.onclick = () => { st.backView = !st.backView; labels(); saveMe(); renderPins(); };
 
     let H = st.h, W = st.w, wave = -9999, view = [200, 360, 1], spark = [], pts = {};
     let lookX = 0, lookY = 0;
@@ -416,27 +448,54 @@
       });
     }
 
-    let pos = {};
+    let pos = {}, pinCoords = {};
+    function renderPins() {
+      pinsBox.innerHTML = '';
+      if ((view[2] || 1) > 1.35) return;
+      const keys = st.backView
+        ? ['hair', 'butt', 'elbows', 'knees', 'legs', 'feet']
+        : ['face', 'hair', 'chest', 'body', 'under', 'elbows', 'arms', 'knees', 'legs', 'feet', 'private'];
+      keys.forEach((k) => {
+        const coord = pinCoords[k];
+        if (!coord) return;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = R[k][0];
+        dot.className = 'pin-dot' + (sel === k ? ' on' : '') + ((st.pr[k] || []).length ? ' has-pr' : '');
+        dot.style.left = (coord[0] / 400 * 100) + '%';
+        dot.style.top = (coord[1] / 720 * 100) + '%';
+        dot.onclick = (e) => {
+          e.stopPropagation();
+          sel = sel === k ? null : k;
+          if (sel === 'butt') st.backView = true;
+          labels(); menu(); renderPins();
+        };
+        pinsBox.appendChild(dot);
+      });
+    }
+
+    let lastPinZoom = -1;
     function draw(t) {
       H += (st.h - H) * 0.1; W += (st.w - W) * 0.1;
       const f = Math.sqrt((W / H) / (70 / 160)) - 1, k = H / 160;
-      const sw = Math.sin(t / 700) * 3 + lookX * 5, br = Math.sin(t / 600) * 1.4;
+      const sw = Math.sin(t / 700) * 2.5 + lookX * 4, br = Math.sin(t / 600) * 1.4;
       const sh = 55 + f * 42, wa = 38 + f * 96 + br, hp = 62 + f * 106, arm = 23 + f * 28, leg = 36 + f * 46, face = 48 + f * 22;
       const Y = (y) => 690 - (690 - y) * k;
       const hy = Y(225) - 90 + lookY * 3;
       const hx = Math.max(20, hp * 0.42), c = st.col;
       const isBack = Boolean(st.backView);
 
-      /* شعر كيرلي من الجذور */
+      /* شعر كيرلي ناعم من الجذور بدون كتل حادة */
       let back = '';
       if (st.hair === 'كيرلي') {
-        back += F(`M${200 - face - 12} ${hy - 18}C${200 - face - 6} ${hy - 108} ${200 + face + 6} ${hy - 108} ${200 + face + 12} ${hy - 18}L${200 + face + 26 + sw} ${hy + 154}Q200 ${hy + 176} ${200 - face - 26 + sw} ${hy + 154}Z`, c);
-        for (let i = 0; i < 10; i++) {
-          const y = hy - 78 + i * 24;
-          const Xl = 200 - face - 12 - (i % 2) * 8 + sw * (y - hy) / 140;
-          const Xr = 200 + face + 12 + (i % 2) * 8 + sw * (y - hy) / 140;
-          back += O(Xl, y, 16, 15, c) + L(`M${Xl - 7} ${y - 6}q8 7 0 14`, 'rgba(255,225,200,.18)', 2.2);
-          back += O(Xr, y, 16, 15, c) + L(`M${Xr + 7} ${y - 6}q-8 7 0 14`, 'rgba(255,225,200,.18)', 2.2);
+        back += F(`M${200 - face - 10} ${hy - 12}C${200 - face - 18} ${hy - 98} ${200 + face + 18} ${hy - 98} ${200 + face + 10} ${hy - 12}C${200 + face + 26 + sw} ${hy + 70} ${200 + face + 22 + sw} ${hy + 148}Q200 ${hy + 178} ${200 - face - 22 + sw} ${hy + 148}C${200 - face - 26 + sw} ${hy + 70} ${200 - face - 10} ${hy - 12}Z`, c);
+        for (let i = 0; i < 9; i++) {
+          const y = hy - 68 + i * 24;
+          const off = (i % 2 ? 1 : -1) * 5;
+          const Xl = 200 - face - 8 + off + sw * (y - hy) / 150;
+          const Xr = 200 + face + 8 - off + sw * (y - hy) / 150;
+          back += L(`M${Xl} ${y - 10}C${Xl - 14} ${y - 2} ${Xl + 10} ${y + 8} ${Xl - 4} ${y + 18}`, c, 15, 0.92);
+          back += L(`M${Xr} ${y - 10}C${Xr + 14} ${y - 2} ${Xr - 10} ${y + 8} ${Xr + 4} ${y + 18}`, c, 15, 0.92);
         }
       } else if (st.hair === 'ناعم') {
         back = F(`M${200 - face - 14} ${hy - 10}C${200 - face - 6} ${hy - 96} ${200 + face + 6} ${hy - 96} ${200 + face + 14} ${hy - 10}L${218 + face + sw} ${hy + 156}Q200 ${hy + 174} ${182 - face + sw} ${hy + 156}Z`, c);
@@ -463,7 +522,6 @@
       const pOff = 27 + f * 12, pRx = 29 + f * 10, pRy = 24 + f * 8, pY = Y(424);
 
       if (!isBack) {
-        /* صدر منفصل في الأمام */
         g += O(200 - bOff, bY + 2, bRx, bRy, '#7a304a', 0.22) + O(200 + bOff, bY + 2, bRx, bRy, '#7a304a', 0.22);
         g += O(200 - bOff, bY - 2, bRx * 0.94, bRy * 0.92, '#e2a3b0', 0.72) + O(200 + bOff, bY - 2, bRx * 0.94, bRy * 0.92, '#e2a3b0', 0.72);
         g += L(`M${200 - bOff - bRx * 0.55} ${bY + bRy * 0.35}Q${200 - bOff} ${bY + bRy * 1.12} ${200 - bOff + bRx * 0.45} ${bY + bRy * 0.55}`, '#964862', 2.4);
@@ -474,7 +532,6 @@
       g += F(`M${200 - hp} ${Y(414)}H${200 + hp}Q${200 + hp + 6} ${Y(454)} ${200 + hx + leg / 2} ${Y(484)}L200 ${Y(468)}L${200 - hx - leg / 2} ${Y(484)}Q${194 - hp} ${Y(454)} ${200 - hp} ${Y(414)}Z`, pants);
 
       if (isBack) {
-        /* المؤخرة في الخلف فقط (مو قدام) */
         g += O(200 - pOff, pY, pRx, pRy, '#4b455e', 0.92) + O(200 + pOff, pY, pRx, pRy, '#4b455e', 0.92);
         g += L(`M200 ${pY - pRy * 0.55}Q204 ${pY + pRy * 0.25} 200 ${pY + pRy * 0.95}`, '#1e1b29', 2.6, 0.75);
       }
@@ -490,6 +547,7 @@
         const hd = u > 0.5 ? -1 : 1; g += O(px, py + hd * 8, 8 + f * 3, 11 + f * 2.5, skin) + T(px - d * 6, py + hd * 4, px - d * 12, py + hd * 16, 6, 4, skin);
         for (let i = -1; i < 2; i++) g += T(px + i * 4.5, py + hd * 12, px + i * 5, py + hd * (25 - Math.abs(i) * 3), 5, 3.5, skin);
         pts['hand' + d] = [px, py];
+        pts['elbow' + d] = [ex, ey];
       }
 
       /* رأس وملامح + اسمرار الشفايف */
@@ -519,20 +577,24 @@
           : F(`M${fx - 13} ${hy + 32}q7 -7 13 -2q6 -5 13 2q-13 4 -26 0Z`, lipFill) + F(`M${fx - 13} ${hy + 32}q13 4 26 0q-13 13 -26 0Z`, lipLower);
       }
 
-      /* غرة/شعر علوي من الجذور */
+      /* غرة متصلة من الجذور */
       g += F(`M${fx - face - 2} ${hy - 4}C${fx - face} ${hy - 96} ${fx + face} ${hy - 96} ${fx + face + 2} ${hy - 4}Q${fx + face * 0.72} ${hy - 48} ${fx - 12} ${hy - 44}Q${fx - face * 0.8} ${hy - 32} ${fx - face - 2} ${hy - 4}Z`, c);
 
+      const kneeY = Y(558);
       const A = {
-        face: [[fx, hy + 18]], hair: [[fx, hy - 45]], chest: [[200 - bOff, bY], [200 + bOff, bY]],
-        body: [[200, Y(355)]], butt: [[200 - pOff, pY], [200 + pOff, pY]], arms: [pts['hand-1'], pts.hand1],
-        legs: [[200 - hx, Y(545)], [200 + hx, Y(545)]], feet: [[191 - hx, Y(682)], [209 + hx, Y(682)]],
-        under: [[200 - sh + 8, Y(262)], [192 + sh, Y(262)]], private: [[200, Y(468)]]
+        face: [[fx, hy + 18]], hair: [[fx, hy - 55]], chest: [[200 - bOff, bY], [200 + bOff, bY]],
+        body: [[200, Y(355)]], butt: [[200 - pOff, pY], [200 + pOff, pY]],
+        under: [[200 - sh + 8, Y(262)], [192 + sh, Y(262)]],
+        elbows: [pts['elbow-1'], pts.elbow1], arms: [pts['hand-1'], pts.hand1],
+        knees: [[200 - hx, kneeY], [200 + hx, kneeY]],
+        legs: [[200 - hx, Y(635)], [200 + hx, Y(635)]], feet: [[191 - hx, Y(682)], [209 + hx, Y(682)]],
+        private: [[200, Y(468)]]
       };
 
       const zoomNow = view[2] || 1;
       for (const n in R) {
         (st.pr[n] || []).forEach((name, j) => A[n].forEach((a, m) => {
-          if (name === 'اسمرار الشفايف') return;
+          if (!a || name === 'اسمرار الشفايف') return;
           if (name === 'هالات') { for (const d of [-1, 1]) g += O(fx + d * 22, hy + 11, 11, 4.5, '#6b4a7a', 0.45); return; }
           for (let i = 0; i < 5; i++) {
             const q = i * 2.4 + j * 1.7 + m, r = n === 'face' ? 14 + i * 5.5 : 6 + i * 3.2;
@@ -542,26 +604,34 @@
       }
 
       spark = spark.filter((p) => t - p[1] < 900);
-      for (const p of spark) { const q = (t - p[1]) / 900; for (const a of A[p[0]]) for (let i = 0; i < 6; i++) g += O(a[0] + Math.cos(i) * 50 * q, a[1] + Math.sin(i) * 50 * q, 4 * (1 - q), 4 * (1 - q), '#e8b23a'); }
+      for (const p of spark) { const q = (t - p[1]) / 900; for (const a of A[p[0]] || []) if (a) for (let i = 0; i < 6; i++) g += O(a[0] + Math.cos(i) * 50 * q, a[1] + Math.sin(i) * 50 * q, 4 * (1 - q), 4 * (1 - q), '#e8b23a'); }
 
       let goal = [200, 360, 1];
-      if (sel) { const a = A[sel]; goal = [a[0][0], sel === 'arms' ? Y(350) : a[0][1], Z[sel][0]]; }
+      if (sel && A[sel] && A[sel][0]) { const a = A[sel][0]; goal = [a[0], sel === 'arms' ? Y(350) : a[1], Z[sel][0]]; }
       view = view.map((v, i) => v + (goal[i] - v) * 0.1);
       const vw = 400 / view[2], vh = 720 / view[2];
       c_.setAttribute('viewBox', [view[0] - vw / 2, view[1] - vh / 2, vw, vh].join(' '));
       const defs = '<defs>' + grad('sk', '#e9b08a', '#c4825c') + grad('sh', '#d5909a', '#a85d69') + grad('pa', '#3b3f58', '#20222f') + '<filter id="skinBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.6"/></filter></defs>';
       c_.innerHTML = O(200, 695, 80 + f * 70, 10, '#784046', 0.18) + defs + g;
       pos = A;
+      pinCoords = {
+        face: [fx, hy + 18], hair: [200 + face + 4, hy - 35], chest: [200 + bOff * 0.5, bY],
+        body: [200, Y(355)], butt: [200, pY], under: [200 + sh - 4, Y(262)],
+        elbows: pts.elbow1 || [305, Y(336)], arms: pts.hand1 || [322, Y(418)],
+        knees: [200 + hx, kneeY], legs: [200 + hx, Y(630)], feet: [200 + hx, Y(682)],
+        private: [200, Y(468)]
+      };
+      if (Math.abs((view[2] || 1) - lastPinZoom) > 0.04) { lastPinZoom = view[2] || 1; renderPins(); }
       requestAnimationFrame(draw);
     }
 
     c_.onclick = (e) => {
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(c_.getScreenCTM().inverse());
       let best = null, d = 75;
-      for (const n in pos) for (const a of pos[n]) { const m = Math.hypot(a[0] - p.x, a[1] - p.y); if (m < d) { d = m; best = n; } }
+      for (const n in pos) for (const a of (pos[n] || [])) { if (!a) continue; const m = Math.hypot(a[0] - p.x, a[1] - p.y); if (m < d) { d = m; best = n; } }
       sel = best;
       if (sel === 'butt') st.backView = true;
-      labels(); menu();
+      labels(); menu(); renderPins();
     };
 
     function syncBodyKPI() {
@@ -630,7 +700,7 @@
     document.getElementById("importFile").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { state = { ...defaults, ...JSON.parse(await f.text()) }; save(); render(); notify("تم الاستيراد"); } catch { notify("ملف غير صالح"); } };
     document.getElementById("clearBtn").onclick = () => { state = structuredClone(defaults); save(); render(); notify("تمت إعادة الضبط"); };
 
-    labels(); menu(); render(); requestAnimationFrame(draw);
+    labels(); menu(); renderPins(); render(); requestAnimationFrame(draw);
   </script>
 </body>
 </html>
